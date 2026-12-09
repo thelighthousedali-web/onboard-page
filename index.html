@@ -1137,6 +1137,8 @@ function nav(page, sub=null, replace=false){
   else history.pushState(state, '', location.pathname);
   render();
 }
+// 본문·CMS 콘텐츠의 onclick="navigate('points')" 등 링크용 별칭(nav와 동일)
+function navigate(page){ nav(page); }
 
 window.addEventListener('popstate', (e) => {
   if (!e.state) return;
