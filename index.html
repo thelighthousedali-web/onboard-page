@@ -1312,8 +1312,11 @@ function render(){
   const user = DB.getCurrent();
   const app  = document.getElementById('app');
 
+  // 최고관리자 대행 로그인 중에는 대상자의 '임시 비밀번호 변경'·'승인 대기' 화면을 건너뛰고 바로 본문으로(2026-12-09).
+  // 대상자 계정의 비밀번호·상태는 그대로 두므로, 본인이 직접 로그인할 때는 원래대로 변경 화면이 뜬다.
+  const imp = !!sessionStorage.getItem('hq_impersonating');
   mountChatWidget();
-  setChatVisible(!!user && user.status==='approved' && !user.mustChangePw);
+  setChatVisible(!!user && (imp || (user.status==='approved' && !user.mustChangePw)));
   PrivacyConsent.ensure(); // 최초 로그인 개인정보 동의(이미 했으면 바로 통과)
 
   if(!user){
@@ -1322,13 +1325,13 @@ function render(){
     return;
   }
 
-  if(user.status==='pending'){
+  if(user.status==='pending' && !imp){
     app.innerHTML = renderPending();
     bindAuth();
     return;
   }
 
-  if(user.mustChangePw){
+  if(user.mustChangePw && !imp){
     app.innerHTML = renderChangePassword();
     bindChangePw();
     return;
