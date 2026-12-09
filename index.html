@@ -3863,7 +3863,8 @@ function renderUserPage(user){
   if(p==='goals' && pmAllowed()) return renderGoals(user);
   if(p==='reviews' && (pmAllowed() || prAllowed() || _prMe === null)) return renderReviews(user);
   if(p==='oneonone' && pmAllowed()) return renderOneOnOne(user);
-  if(_pageContent[p]) return _pageContent[p].content_html;
+  // CMS 저장본은 고정 HTML이라 드시모네몰 신청 칸(로그인 사용자별)이 없음 → 복지제도는 저장본 뒤에 붙여 줌
+  if(_pageContent[p]) return _pageContent[p].content_html + (p === 'benefits' && user.email ? dsmBlockHtml(user) : '');
   if(p==='firstday')    return renderFirstDay(user);
   if(p==='mission')     return renderMission(user);
   if(p==='company')     return renderCompany();
@@ -4628,7 +4629,7 @@ function dsmRefresh(){
   if(el && user) el.outerHTML = dsmBlockHtml(user);
 }
 function dsmBlockHtml(user){
-  if(!_dsm || _dsm.email !== user.email || (!_dsm.loading && Date.now() - _dsm.at > 60000 && !_dsm.editing)) setTimeout(() => dsmLoad(user.email), 0);
+  if(!_dsm || _dsm.email !== user.email || (!_dsm.loading && Date.now() - _dsm.at > 60000 && !_dsm.editing && !_dsm.draft)) setTimeout(() => dsmLoad(user.email), 0);
   const s = _dsm && _dsm.email === user.email ? _dsm : { loading: true, rows: [] };
   const latest = (s.rows || []).filter(r => r.status !== 'canceled')[0];
   const head = `<div class="sec-title">🛒 드시모네몰 임직원 등록 신청</div>
@@ -4656,16 +4657,21 @@ function dsmBlockHtml(user){
     body = `
   <div style="display:grid;gap:10px;max-width:420px">
     <div><label style="font-size:13px;font-weight:600">드시모네몰 아이디</label>
-      <input class="finput" id="dsm-id" maxlength="100" autocomplete="off" placeholder="예: kakao_1234567890" value="${escapeHtml(dv.mall_id)}">
+      <input class="finput" id="dsm-id" maxlength="100" autocomplete="off" oninput="dsmDraft()" placeholder="예: kakao_1234567890" value="${escapeHtml(dv.mall_id)}">
       <div style="color:var(--gray);font-size:12px;margin-top:4px">카카오·네이버 간편가입이면 kakao_숫자, naver_숫자 형태입니다</div></div>
     <div><label style="font-size:13px;font-weight:600">연락처</label>
-      <input class="finput" id="dsm-phone" type="tel" maxlength="20" placeholder="010-0000-0000" value="${escapeHtml(dv.phone)}"></div>
+      <input class="finput" id="dsm-phone" type="tel" maxlength="20" oninput="dsmDraft()" placeholder="010-0000-0000" value="${escapeHtml(dv.phone)}"></div>
     ${s.msg ? `<div style="color:#c0392b;font-size:13px">${escapeHtml(s.msg)}</div>` : ''}
     <div><button class="btn btn-primary btn-sm" onclick="dsmSubmit()" ${s.busy ? 'disabled' : ''}>${s.busy ? '보내는 중…' : (cur ? '수정 저장' : '신청하기')}</button>
       ${s.editing ? `<button class="btn btn-sm" onclick="dsmCancelEdit()">취소</button>` : ''}</div>
   </div>`;
   }
   return `<div class="content-block" id="dsm-block">${head}${body}</div>`;
+}
+// 화면 전체가 다시 그려져도(알림 새로고침 등) 입력 중인 값이 남도록 타이핑할 때마다 보관
+function dsmDraft(){
+  if(!_dsm) return;
+  _dsm.draft = { mall_id: document.getElementById('dsm-id')?.value || '', phone: document.getElementById('dsm-phone')?.value || '' };
 }
 function dsmEdit(){ if(_dsm){ _dsm.editing = true; _dsm.msg = ''; _dsm.draft = null; } dsmRefresh(); }
 function dsmCancelEdit(){ if(_dsm){ _dsm.editing = false; _dsm.msg = ''; _dsm.draft = null; } dsmRefresh(); }
