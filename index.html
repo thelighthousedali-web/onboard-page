@@ -4652,13 +4652,14 @@ function dsmBlockHtml(user){
   <button class="btn btn-sm" style="margin-top:10px" onclick="dsmEdit()">다시 신청</button> <span style="color:var(--gray);font-size:12px">아이디를 잘못 적었거나 다시 요청이 필요할 때</span>`;
   else {
     const cur = latest && latest.status === 'requested' ? latest : null;
+    const dv = s.draft || (cur ? { mall_id: cur.mall_id, phone: cur.phone } : { mall_id: '', phone: '' }); // 저장 중·오류 때 입력값 유지
     body = `
   <div style="display:grid;gap:10px;max-width:420px">
     <div><label style="font-size:13px;font-weight:600">드시모네몰 아이디</label>
-      <input class="finput" id="dsm-id" maxlength="100" autocomplete="off" placeholder="예: kakao_1234567890" value="${cur ? escapeHtml(cur.mall_id) : ''}">
+      <input class="finput" id="dsm-id" maxlength="100" autocomplete="off" placeholder="예: kakao_1234567890" value="${escapeHtml(dv.mall_id)}">
       <div style="color:var(--gray);font-size:12px;margin-top:4px">카카오·네이버 간편가입이면 kakao_숫자, naver_숫자 형태입니다</div></div>
     <div><label style="font-size:13px;font-weight:600">연락처</label>
-      <input class="finput" id="dsm-phone" type="tel" maxlength="20" placeholder="010-0000-0000" value="${cur ? escapeHtml(cur.phone) : ''}"></div>
+      <input class="finput" id="dsm-phone" type="tel" maxlength="20" placeholder="010-0000-0000" value="${escapeHtml(dv.phone)}"></div>
     ${s.msg ? `<div style="color:#c0392b;font-size:13px">${escapeHtml(s.msg)}</div>` : ''}
     <div><button class="btn btn-primary btn-sm" onclick="dsmSubmit()" ${s.busy ? 'disabled' : ''}>${s.busy ? '보내는 중…' : (cur ? '수정 저장' : '신청하기')}</button>
       ${s.editing ? `<button class="btn btn-sm" onclick="dsmCancelEdit()">취소</button>` : ''}</div>
@@ -4666,12 +4667,13 @@ function dsmBlockHtml(user){
   }
   return `<div class="content-block" id="dsm-block">${head}${body}</div>`;
 }
-function dsmEdit(){ if(_dsm){ _dsm.editing = true; _dsm.msg = ''; } dsmRefresh(); }
-function dsmCancelEdit(){ if(_dsm){ _dsm.editing = false; _dsm.msg = ''; } dsmRefresh(); }
+function dsmEdit(){ if(_dsm){ _dsm.editing = true; _dsm.msg = ''; _dsm.draft = null; } dsmRefresh(); }
+function dsmCancelEdit(){ if(_dsm){ _dsm.editing = false; _dsm.msg = ''; _dsm.draft = null; } dsmRefresh(); }
 async function dsmSubmit(){
   if(!_dsm || _dsm.busy) return;
   const mall_id = (document.getElementById('dsm-id')?.value || '').trim();
   const phone = (document.getElementById('dsm-phone')?.value || '').trim();
+  _dsm.draft = { mall_id, phone };
   const fail = m => { _dsm.msg = m; _dsm.busy = false; dsmRefresh(); };
   if(!/^[A-Za-z0-9_.@-]{1,100}$/.test(mall_id)) return fail('드시모네몰 아이디를 확인해주세요(영문·숫자·_ . @ - 만 가능)');
   if(!/^01\d{8,9}$/.test(phone.replace(/\D/g, ''))) return fail('연락처를 010-0000-0000 형식으로 입력해주세요');
