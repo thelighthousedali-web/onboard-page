@@ -211,8 +211,6 @@ body.impersonating .layout{margin-top:38px}
 .wb-hero-img{position:absolute;right:0;bottom:0;height:130%;opacity:.18;z-index:0;pointer-events:none;overflow:hidden}
 .wb-hero-img img{height:100%;width:auto;display:block}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:24px}
-.cards-3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.cards-3{grid-template-columns:repeat(2,1fr)}}
 .card{background:#fff;border-radius:12px;padding:22px;border:1px solid var(--border);cursor:pointer;transition:all .2s}
 .card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.1);border-color:var(--primary)}
 .card-icon{font-size:26px;margin-bottom:10px}
@@ -3961,36 +3959,38 @@ function renderUserPageBody(user){
    DASHBOARD
 ════════════════════════════════════════ */
 function renderDashboard(user){
-  // 임직원 허브 홈(2026-12-10): 메뉴 카드 21개 나열 → 할 일 배너 + 자주 찾는 메뉴 6개 + 메뉴 묶음 카드
   const isRegular = user.employeeType==='regular';
-  const newbie = isNewbie(user);
-  const card = (nav, icon, title, desc) => `<div class="card" data-nav="${nav}"><div class="card-icon">${icon}</div><div class="card-title">${title}</div><div class="card-desc">${desc}</div></div>`;
-  const newbieCards = newbie ? `
-<div class="page-head">
-  <div class="page-title">🌱 신규입사자 가이드</div>
-  <div class="page-sub">입사 후 90일 동안 이 칸이 보입니다</div>
-</div>
-<div class="cards">
-  ${card('firstday', '🎉', '입사 첫날 안내', '필수 앱 설치·로그인 방법, 첫날 진행되는 행정 절차 안내')}
-  ${card('mission', '🚀', '온보딩 미션', '입사 후 90일간의 시점별 미션과 README 작성 가이드')}
-</div>` : '';
-  const quick = [
-    ['leave', '📅', '연차 신청', '연차·반차·반반차 신청 방법'],
-    ['certificate', '📄', '증명서 신청', '재직증명서 등 각종 증명서 발급'],
-    ['benefits', '🎁', '복지제도', '경조사, 명절선물 등 복지 혜택'],
-    ['work-rules', '📘', '취업규칙', '근로시간·휴가·휴직·퇴직 등 기본 규칙'],
-    ['meal-parking', '🍱', '식대 &amp; 주차비', '외근·휴일 식대 기준과 주차비'],
-    ['eapproval', '✍️', '전자결재', '품의서 작성 및 결재 요청 방법'],
-  ];
-  const groupCards = NAV_GROUPS.filter(g => !g.newbieOnly).map(g => {
-    const tabs = navTabsFor(user, g);
-    return card(tabs[0][0], g.icon, g.label, tabs.map(t => t[1]).join(' · '));
-  }).join('');
+  const firstDayCard = `
+    <div class="card" data-nav="firstday"><div class="card-icon">🎉</div><div class="card-title">입사 첫날 안내</div><div class="card-desc">필수 앱 설치·로그인 방법, 첫날 진행되는 행정 절차 안내</div></div>
+    <div class="card" data-nav="mission"><div class="card-icon">🚀</div><div class="card-title">온보딩 미션</div><div class="card-desc">입사 후 90일간의 시점별 미션과 README 작성 가이드</div></div>`;
+  const commonCards = `
+    <div class="card" data-nav="company"><div class="card-icon">🏢</div><div class="card-title">헥토큐앤엠 소개</div><div class="card-desc">회사 개요, 핵심 가치, 서비스, 주요 고객사</div></div>
+    <div class="card" data-nav="hectogroup"><div class="card-icon">🌐</div><div class="card-title">헥토 그룹 소개</div><div class="card-desc">헥토 그룹 비전·미션, 주요 계열사 사업 소개</div></div>
+    <div class="card" data-nav="benefits"><div class="card-icon">🎁</div><div class="card-title">복지제도 안내</div><div class="card-desc">4대보험, 경조사, 명절선물 등 복지 혜택 안내</div></div>`;
+  const regularCards = isRegular ? `
+    <div class="card" data-nav="points"><div class="card-icon">💰</div><div class="card-title">현금성 포인트</div><div class="card-desc">헥토코인, 웰니스코인 등 연간 혜택 안내</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>
+    <div class="card" data-nav="loan"><div class="card-icon">🏦</div><div class="card-title">사내 대출제도</div><div class="card-desc">주택구입·전월세 무이자 대출 안내</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>
+    <div class="card" data-nav="longservice"><div class="card-icon">🏆</div><div class="card-title">장기 근속 포상</div><div class="card-desc">5년·10년·20년 근속 포상 안내</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>` : '';
+  const welfareCards = `
+    <div class="card" data-nav="maternity"><div class="card-icon">🤰</div><div class="card-title">모성보호 제도</div><div class="card-desc">출산휴가·육아휴직·임신기 근로시간 단축 안내</div></div>
+    <div class="card" data-nav="funeral"><div class="card-icon">🕊️</div><div class="card-title">상조서비스</div><div class="card-desc">헥토그룹 장례서비스 (프리드라이프) 지원 안내</div></div>`;
+  const sysCards = `
+    <div class="card" data-nav="wifi"><div class="card-icon">📶</div><div class="card-title">Wi-Fi</div><div class="card-desc">오피스별 Wi-Fi SSID 및 비밀번호 안내</div></div>
+    <div class="card" data-nav="workthru"><div class="card-icon">💻</div><div class="card-title">워크쓰루 안내</div><div class="card-desc">그룹웨어 접속 및 기본 사용 방법</div></div>
+    <div class="card" data-nav="eapproval"><div class="card-icon">✍️</div><div class="card-title">전자결재 작성</div><div class="card-desc">품의서 작성 및 결재 요청 방법</div></div>
+    <div class="card" data-nav="leave"><div class="card-icon">📅</div><div class="card-title">연차 신청</div><div class="card-desc">연차·반차·반반차 신청 방법 안내</div></div>
+    <div class="card" data-nav="welfare"><div class="card-icon">💊</div><div class="card-title">복지물품 신청</div><div class="card-desc">유산균(드시모네/오투부스터) 신청 방법</div></div>
+    <div class="card" data-nav="certificate"><div class="card-icon">📄</div><div class="card-title">증명서 신청</div><div class="card-desc">재직증명서 등 각종 증명서 발급 방법</div></div>`;
+  const ruleCards = isRegular ? `
+    <div class="card" data-nav="vacation-rules"><div class="card-icon">🌴</div><div class="card-title">휴가 사용 규정</div><div class="card-desc">시간 단위 휴가(2·4·8시간) 신청 규정</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>
+    <div class="card" data-nav="meal-parking"><div class="card-icon">🍱</div><div class="card-title">식대 &amp; 주차비</div><div class="card-desc">외근·휴일 식대 기준 및 주차비 지원 조건</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>
+    <div class="card" data-nav="expense-rules"><div class="card-icon">💳</div><div class="card-title">협업비 &amp; 직무비</div><div class="card-desc">협업비·소통비 사용 목적 및 유의사항</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>
+    <div class="card" data-nav="biztrip"><div class="card-icon">✈️</div><div class="card-title">출장 경비 기준</div><div class="card-desc">숙박비·일비·식비·교통비 기준표</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>` : '';
   return `
 <div class="welcome-banner">
   <div class="wb-title">환영합니다, ${user.name}님! 👋</div>
   <div class="wb-sub">헥토큐앤엠 임직원 허브에 오신 것을 환영합니다.</div>
-  <div class="wb-badge">${newbie ? `${isRegular?'정규직':'계약직'} 입사자 가이드` : `헥토큐앤엠 ${isRegular?'정규직':'계약직'}`}</div>
+  <div class="wb-badge">${isRegular?'정규직':'계약직'} 입사자 가이드</div>
   <div class="wb-slogan"><img src="slogan.png" alt="Perfecting Forward"></div>
 </div>
 ${(() => {
@@ -4003,15 +4003,11 @@ ${(() => {
 ${renderNtCard()}
 ${renderOoCard()}
 ${renderGoalBanner()}
-${newbieCards}
 <div class="page-head">
-  <div class="page-title">자주 찾는 메뉴</div>
+  <div class="page-title">빠른 메뉴</div>
+  <div class="page-sub">아래 항목을 클릭하여 원하는 정보를 확인하세요</div>
 </div>
-<div class="cards cards-3">${quick.map(q => card(...q)).join('')}</div>
-<div class="page-head">
-  <div class="page-title">전체 메뉴</div>
-</div>
-<div class="cards">${groupCards}</div>`;
+<div class="cards">${firstDayCard}${commonCards}${regularCards}${welfareCards}${sysCards}${ruleCards}</div>`;
 }
 
 /* ── 온보딩 미션: 완료/발송 상태 (hr-hub의 ONB_MISSIONS·상태 로직과 동일 기준) ── */
