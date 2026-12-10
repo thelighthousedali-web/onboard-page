@@ -18,6 +18,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
   --border:#E5E7EB;--success:#10B981;--warn:#F59E0B;--error:#EF4444;
 }
 body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','맑은 고딕',sans-serif;background:var(--light);color:var(--dark);min-height:100vh}
+button,input,select,textarea{font-family:inherit} /* 입력칸·버튼도 Pretendard(2026-12-10) */
 
 /* ── AUTH ── */
 .auth-wrap{min-height:100vh;display:flex}
@@ -834,7 +835,7 @@ body{background:#fff;color:#1A2128}
      원본은 이 파일 — 고치면 두 허브 index.html의 BEGIN~END 사이를 같이 바꾼다. VERSION은 서버 함수 privacy-consent의
      CONSENT_VERSION과 같아야 한다(문안을 바꾸면 둘 다 올려서 전원 재동의). 허브별 연결은 각 index.html의 PrivacyConsent.init({...}). -->
 <style>
-#pc-overlay{position:fixed;inset:0;z-index:99999;background:#f3f4f6;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:6vh 20px;font-family:'Malgun Gothic','맑은 고딕',-apple-system,sans-serif;color:#1f2937}
+#pc-overlay{position:fixed;inset:0;z-index:99999;background:#f3f4f6;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:6vh 20px;font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕',-apple-system,sans-serif;color:#1f2937}
 #pc-page{width:100%;max-width:640px;background:#fff;border-radius:16px;padding:40px 40px 32px;box-shadow:0 2px 16px rgba(0,0,0,.06)}
 #pc-page h1{margin:0 0 6px;font-size:24px;font-weight:700;color:#111318}
 #pc-page .pc-sub{margin:0 0 26px;font-size:14px;color:#6b7280;line-height:1.6}
