@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HectoQ&M 온보딩 허브</title>
+<title>HectoQ&M 임직원 허브</title>
 <link rel="icon" type="image/png" href="logo-vertical.png">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -755,7 +755,7 @@ const PrivacyConsent = (() => {
       const o = document.getElementById('pc-overlay');
       o.innerHTML = `<div id="pc-page" role="dialog" aria-labelledby="pc-title">
         <h1 id="pc-title">개인정보 수집·이용 동의</h1>
-        <p class="pc-sub">HR 허브·온보딩 허브를 이용하기 전에 확인해 주세요. 입사 시 동의하신 내용은 그대로 적용됩니다.</p>
+        <p class="pc-sub">HR 허브·임직원 허브를 이용하기 전에 확인해 주세요. 입사 시 동의하신 내용은 그대로 적용됩니다.</p>
         <table><thead><tr><th>구분</th><th>수집·이용 항목</th><th>이용 목적</th></tr></thead><tbody>
           <tr><td>계정·로그인</td><td>이메일(ID), 비밀번호(암호화 저장), 네이버웍스 연동 이메일</td><td>본인 확인, 권한 관리</td></tr>
         </tbody></table>
@@ -1615,7 +1615,7 @@ ${impersonating ? `
 <div class="mob-header">
   <button class="mob-hamburger" id="mob-menu-btn">☰</button>
   <img class="mob-logo" src="logo-wide.png" alt="Hecto Q&M">
-  <span class="mob-title">온보딩 허브</span>
+  <span class="mob-title">임직원 허브</span>
   ${ntBellHtml('nt-bell-m')}
 </div>
 <div class="sidebar-overlay" id="sidebar-overlay"></div>
@@ -1625,7 +1625,7 @@ ${impersonating ? `
       <div class="sb-logo-wrap" onclick="nav('dashboard')" style="cursor:pointer">
         <img src="logo-wide.png" alt="Hecto Q&M">
       </div>
-      <div class="sb-tagline">온보딩 허브</div>
+      <div class="sb-tagline">임직원 허브</div>
     </div>
     <div class="sb-user">
       <div class="sb-user-name">${user.name}</div>
@@ -3917,7 +3917,7 @@ function renderDashboard(user){
   return `
 <div class="welcome-banner">
   <div class="wb-title">환영합니다, ${user.name}님! 👋</div>
-  <div class="wb-sub">헥토큐앤엠 온보딩 허브에 오신 것을 환영합니다.</div>
+  <div class="wb-sub">헥토큐앤엠 임직원 허브에 오신 것을 환영합니다.</div>
   <div class="wb-badge">${isRegular?'정규직':'계약직'} 입사자 가이드</div>
   <div class="wb-slogan"><img src="slogan.png" alt="Perfecting Forward"></div>
 </div>
