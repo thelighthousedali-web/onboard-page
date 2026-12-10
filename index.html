@@ -740,6 +740,62 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pm-sublist{border:1px solid var(--border);border-radius:10px;margin-bottom:12px}.pm-subitem{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #F3F4F6;cursor:pointer}.pm-subitem:last-child{border-bottom:none}.pm-subitem:hover{background:#F9FAFB}
 @media(max-width:600px){.pm-props>div{grid-template-columns:96px 1fr}.pm-mcard{flex-direction:column;align-items:stretch}.pm-mcard-r{min-width:0}}
 @media(max-width:768px){.pm-metric{grid-template-columns:1fr 1fr}.pm-metric .pm-in:first-child{grid-column:1/-1}.pm-row2{grid-template-columns:1fr}}
+
+/* ════ 레몬베이스풍 흰색 화면(2026-12-10) — 상단 바(로고·MY|리더용·벨·이름) + 흰 좌측 메뉴 + 선 아이콘 ════ */
+.topbar{display:none}
+.sidebar{background:#fff;color:#374151;border-right:1px solid #ECEEF1}
+.sb-head{border-bottom-color:#ECEEF1}
+.sb-logo-mask,.tb-logo,.mob-logo-mask{display:block;background:#FF6114;-webkit-mask:url(logo-wide-tight.png) no-repeat left center/contain;mask:url(logo-wide-tight.png) no-repeat left center/contain}
+.sb-logo-mask{height:24px;width:123px;margin-left:19px}
+.sb-tagline{color:#9CA3AF}
+.sb-user{background:#F9FAFB;border-bottom-color:#ECEEF1}
+.sb-user-name{color:#111318}
+.sb-nav{padding:14px 0}
+.nav-sec{color:#9CA3AF}
+.nav-item,.nav-grp-h{margin:2px 12px;padding:9px 12px;border-radius:8px;border-left:0;color:#374151;font-size:14px;gap:10px}
+.nav-item:hover,.nav-grp-h:hover{background:#F5F6F8;color:#111318}
+.nav-item.active{background:#FFF1EA;color:var(--primary);font-weight:600;border-left:0}
+.nav-grp.has-active .nav-grp-h{color:#111318;font-weight:600}
+.nav-item .ni,.nav-grp-h .ni{width:18px;display:flex;align-items:center;justify-content:center;color:#6B7280}
+.nav-item.active .ni{color:var(--primary)}
+.nav-grp-h .nav-chev{opacity:1;color:#9CA3AF;display:flex}
+.nav-grp.open .nav-grp-h .nav-chev{transform:rotate(180deg)}
+.nav-item.nav-sub{padding:8px 12px 8px 40px;font-size:13.5px;color:#4B5563}
+.nav-item.nav-sub .ni{display:none}
+.nav-item.nav-sub.active{color:var(--primary)}
+.sb-foot{border-top:1px solid #ECEEF1;padding:10px 12px}
+.logout-btn{background:none;color:#6B7280;font-size:13.5px;padding:9px 12px;gap:10px}
+.logout-btn:hover{background:#F5F6F8;color:#111318}
+.logout-btn svg{color:#9CA3AF}
+.mob-header{background:#fff;border-bottom:1px solid #ECEEF1}
+.mob-hamburger{color:#374151}
+.mob-logo-mask{height:20px;width:102px}
+.mob-title{color:#111318}
+.nt-bell-m{color:#374151;display:flex;align-items:center}
+.tb-bell,.nt-bell-m{position:relative}
+@media(min-width:769px){
+  .topbar{display:flex;align-items:center;position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:1px solid #ECEEF1;z-index:120;padding:0 20px}
+  body.impersonating .topbar{top:38px}
+  .tb-left{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:220px}
+  .tb-logo{height:20px;width:102px}
+  .tb-name{font-size:14px;font-weight:700;color:#111318;letter-spacing:-.2px}
+  .tb-center{flex:1;display:flex;justify-content:center}
+  .tb-right{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:220px}
+  .tb-bell{background:none;border:0;cursor:pointer;color:#4B5563;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .tb-bell:hover{background:#F3F4F6;color:#111318}
+  .tb-bell .nt-badge{top:2px;right:0}
+  .tb-avatar{width:32px;height:32px;border-radius:50%;background:#FF8A4C;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:-.3px}
+  .sidebar{top:56px;height:calc(100vh - 56px);width:232px}
+  body.impersonating .sidebar{top:94px;height:calc(100vh - 94px)}
+  .sb-head,.sb-user{display:none}
+  .main{margin-left:232px;padding-top:84px}
+  .main>.mode-switch-wrap{display:none}
+  /* 알림: 오른쪽 전체 패널 대신 벨 아래로 펼침 */
+  .nt-back{background:transparent}
+  .nt-panel{top:60px;right:16px;bottom:auto;width:380px;max-height:min(560px,calc(100vh - 80px));border-radius:12px;border:1px solid #ECEEF1;box-shadow:0 12px 32px rgba(17,19,24,.14);overflow:hidden}
+  body.impersonating .nt-panel{top:98px}
+  .nt-head{padding:14px 16px;font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -967,10 +1023,13 @@ function hasHubAccess(){ return localStorage.getItem('hq_hashub') === '1' && !se
 function setHubAccess(v){ if(v) localStorage.setItem('hq_hashub','1'); else localStorage.removeItem('hq_hashub'); }
 function renderModeSwitch(){
   if(!hasHubAccess()) return '';
-  return `<div class="mode-switch-wrap"><div class="mode-switch" role="tablist" aria-label="화면 전환">
+  return `<div class="mode-switch-wrap">${renderModeSwitchInner()}</div>`; // 휴대폰용(PC는 상단 바)
+}
+function renderModeSwitchInner(){
+  return `<div class="mode-switch" role="tablist" aria-label="화면 전환">
     <span class="ms-item ms-on" role="tab" aria-selected="true">MY</span>
     <button type="button" class="ms-item" role="tab" aria-selected="false" onclick="goLeaderMode(this)">리더용</button>
-  </div></div>`;
+  </div>`;
 }
 // 스크롤해서 내려가 있으면 MY | 리더용 스위치에 그림자(위 CSS ms-stuck)
 window.addEventListener('scroll', () => document.body.classList.toggle('ms-stuck', window.scrollY > 40), { passive: true });
@@ -1568,13 +1627,13 @@ function renderLayout(user, content){
     const grpBox = (key, icon, label, active, itemsHtml, badge = '') => {
       const open = navGroupOpen(key, active);
       return `<div class="nav-grp ${open?'open':''} ${active?'has-active':''}" data-grp="${key}">
-        <div class="nav-grp-h" data-navgrp="${key}"><span class="ni">${icon}</span>${label}${badge}<span class="nav-chev">▶</span></div>
+        <div class="nav-grp-h" data-navgrp="${key}">${navIcon(key, icon)}${label}${badge}<span class="nav-chev">${navSvg('chev', 14)}</span></div>
         <div class="nav-grp-items">${itemsHtml}</div>
       </div>`;
     };
     const grp = g => {
       const items = navItemsFor(user, g);
-      if(g.tabs) return `<div class="nav-item ${items.some(x => x[0] === state.page)?'active':''}" data-nav="${items[0][0]}"><span class="ni">${g.icon}</span>${g.label}</div>`;
+      if(g.tabs) return `<div class="nav-item ${items.some(x => x[0] === state.page)?'active':''}" data-nav="${items[0][0]}">${navIcon(g.key, g.icon)}${g.label}</div>`;
       return grpBox(g.key, g.icon, g.label, items.some(x => x[0] === state.page),
         items.map(x => `<div class="nav-item nav-sub ${state.page===x[0]?'active':''}" data-nav="${x[0]}"><span class="ni">${x[2]}</span>${x[1]}</div>`).join(''));
     };
@@ -1587,7 +1646,7 @@ function renderLayout(user, content){
     navHtml = `
       <div style="height:8px"></div>
       <div class="nav-item ${state.page==='dashboard'?'active':''}" data-nav="dashboard">
-        <span class="ni">🏠</span>홈
+        ${navIcon('home', '🏠')}홈
       </div>
       ${grp(NAV_GROUPS[0])}
       ${perfHtml}
@@ -1606,9 +1665,14 @@ ${impersonating ? `
   🎭 <b>${user.name}</b>님으로 대행 로그인 중 (실제 로그인 아님)
   <button id="stop-impersonate-btn" class="btn btn-primary btn-xs" style="margin-left:8px">종료</button>
 </div>` : ''}
+<header class="topbar">
+  <div class="tb-left" data-nav="dashboard"><span class="tb-logo" role="img" aria-label="Hecto Q&M"></span><span class="tb-name">임직원 허브</span></div>
+  <div class="tb-center">${hasHubAccess() ? renderModeSwitchInner() : ''}</div>
+  <div class="tb-right">${ntBellHtml('tb-bell')}<span class="tb-avatar" title="${escapeHtml(user.name || '')}">${escapeHtml(avatarText(user.name))}</span></div>
+</header>
 <div class="mob-header">
   <button class="mob-hamburger" id="mob-menu-btn">☰</button>
-  <img class="mob-logo" src="logo-wide.png" alt="Hecto Q&M">
+  <span class="mob-logo-mask" role="img" aria-label="Hecto Q&M"></span>
   <span class="mob-title">임직원 허브</span>
   ${ntBellHtml('nt-bell-m')}
 </div>
@@ -1617,7 +1681,7 @@ ${impersonating ? `
   <aside class="sidebar">
     <div class="sb-head">
       <div class="sb-logo-wrap" onclick="nav('dashboard')" style="cursor:pointer">
-        <img src="logo-wide.png" alt="Hecto Q&M">
+        <span class="sb-logo-mask" role="img" aria-label="Hecto Q&M"></span>
       </div>
       <div class="sb-tagline">임직원 허브</div>
     </div>
@@ -1628,11 +1692,11 @@ ${impersonating ? `
     <nav class="sb-nav">${navHtml}</nav>
     <div class="sb-foot">
       <button class="logout-btn" id="logout-btn">
-        <span>🚪</span> 로그아웃
+        ${navSvg('logout', 17)} 로그아웃
       </button>
     </div>
   </aside>
-  <main class="main">${ntBellHtml('nt-bell')}${renderModeSwitch()}${content}</main>
+  <main class="main">${renderModeSwitch()}${content}</main>
 </div>${ntPanelHtml()}`;
 }
 
@@ -3822,7 +3886,7 @@ function ntOpenItem(id){
 function ntBellHtml(cls){
   if(!ntEnabled()) return '';
   ntEnsure();
-  return `<button class="${cls}" onclick="ntToggle()" aria-label="알림">🔔${_nt.unread ? `<span class="nt-badge">${_nt.unread > 99 ? '99+' : _nt.unread}</span>` : ''}</button>`;
+  return `<button class="${cls}" onclick="ntToggle()" aria-label="알림">${navSvg('bell', cls === 'tb-bell' ? 20 : 22)}${_nt.unread ? `<span class="nt-badge">${_nt.unread > 99 ? '99+' : _nt.unread}</span>` : ''}</button>`;
 }
 function ntPanelHtml(){
   if(!ntEnabled() || !_nt.open) return '';
@@ -3857,6 +3921,22 @@ const NAV_GROUPS = [
   // 사내 규정은 정규직·계약직 모두(2026-12-10 사용자 결정 — 예전엔 정규직 전용)
   { key:'rules',  icon:'📘', label:'사내규정', items:[['work-rules','취업규칙','📘'],['vacation-rules','휴가 사용','🌴'],['meal-parking','식대 &amp; 주차비','🍱'],['expense-rules','협업비 &amp; 직무비','💳'],['biztrip','출장','✈️']] },
 ];
+// 선 아이콘(레몬베이스풍, 2026-12-10) — 좌측 메뉴·상단 바 공통
+const NAV_SVG = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  newbie: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  perf: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  about: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10.5 21v-3h3v3"/>',
+  perks: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8C10.5 4 7.5 3.5 7 5.5S9.5 8 12 8zM12 8c1.5-4 4.5-4.5 5-2.5S14.5 8 12 8z"/>',
+  rules: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/>',
+  logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5"/><path d="M15 12H4"/>',
+  bell: '<path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>',
+};
+function navSvg(key, size = 18){ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_SVG[key] || ''}</svg>`; }
+function navIcon(key, emoji){ return `<span class="ni">${NAV_SVG[key] ? navSvg(key) : (emoji || '')}</span>`; }
+// 상단 바 이름 동그라미: 한글 이름 끝 두 글자(김강현A → 강현)
+function avatarText(name){ const k = String(name || '').replace(/[^가-힣]/g, ''); return k.length >= 2 ? k.slice(-2) : String(name || '?').slice(0, 2); }
 function navItemsFor(user, g){ return g.items.filter(x => !x[3] || user.employeeType === 'regular'); }
 // tabs:true 묶음의 페이지면 본문 위에 탭
 function navTabsHtml(user, page){
