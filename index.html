@@ -1562,7 +1562,7 @@ function renderLayout(user, content){
       </div>`;
     };
     navHtml = `
-      <div class="nav-sec">메인</div>
+      <div style="height:8px"></div>
       <div class="nav-item ${state.page==='dashboard'?'active':''}" data-nav="dashboard">
         <span class="ni">🏠</span>홈
       </div>
@@ -1570,7 +1570,6 @@ function renderLayout(user, content){
       ${renderGoalNavItem()}
       ${renderReviewNavItem()}
       ${renderOoNavItem()}
-      <div class="nav-sec">안내</div>
       ${NAV_GROUPS.slice(1).map(grp).join('')}
       `;
   }
