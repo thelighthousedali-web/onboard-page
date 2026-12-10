@@ -967,6 +967,77 @@ body:has(.oob) .chat-fab{display:none}
 .oob-mp{display:none}.oob-mp.on{display:block}
 .oob-mp .oo-memo-h>b{display:none}
 .oob-rh{font-size:16px;font-weight:600;color:#1A2128;margin-bottom:12px}
+/* 리뷰 작성(레몬베이스 실측: 위 줄 제목 20/600, 왼쪽 240, 가운데 약 640 폭, 이름 28/700, 문항 18/600, 가중치 칩 12/600) */
+.pr-top{height:64px;padding:0 20px;gap:10px;border-bottom-color:#E2E5E9}
+.pr-top>b{font-size:20px;font-weight:600;color:#1A2128}
+.pr-top-sub{font-size:13px;color:#6B7684;background:#F1F3F5;border-radius:4px;padding:2px 8px;font-weight:600}
+.pr-back{width:36px;height:36px;border:0;border-radius:6px;color:#4C5967;display:inline-flex;align-items:center;justify-content:center}.pr-back:hover{background:#F1F3F5}
+.pr-main{grid-template-columns:240px minmax(0,1fr) 360px}
+.pr-l{background:#fff;border-right-color:#E2E5E9;padding:24px 16px}
+.pr-steps{gap:6px}.pr-step{padding:10px 8px;border-radius:6px;gap:10px}.pr-step.on{background:#FFF3EC;color:#1A2128;font-weight:600}
+.pr-step-n{font-size:14px}.pr-step.on .pr-dotc{border-color:var(--primary)}
+.pr-c{padding:32px 24px 80px}.pr-c-in{max-width:640px}
+.pr-who{display:flex;align-items:center;gap:14px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid #EEF0F2}
+.pr-who-av{flex:none;width:48px;height:48px;border-radius:50%;background:#FF7A3D;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.pr-who-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pr-who-b b{font-size:28px;font-weight:700;color:#1A2128;line-height:1.15;letter-spacing:-.4px}.pr-who-b span{font-size:13px;color:#6B7684}
+.pr-who-due{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4C5967;border:1px solid #E2E5E9;border-radius:6px;padding:6px 10px;white-space:nowrap}
+.pr-sec-h{font-size:18px;font-weight:600;color:#1A2128}
+.pr-q{font-size:18px;font-weight:600;color:#1A2128}
+.pr-item{border-color:#E2E5E9;border-radius:8px;padding:20px}
+.pr-r{border-left-color:#E2E5E9;padding:20px 20px 40px}.pr-r-h{font-size:16px;font-weight:600;color:#1A2128}
+.pr-rtabs{gap:16px;border-bottom-color:#E2E5E9}.pr-rtabs button{font-size:14px;font-weight:600;color:#6B7684}
+.pr-refcard{border-color:#E2E5E9;border-radius:8px}
+@media(max-width:900px){.pr-who-b b{font-size:22px}.pr-who-due{display:none}}
+/* 목표 작성(레몬베이스 '목표 생성' 실측: 패널 560, 이름 14/400 위, 입력 40·둥글기 8·테두리 1.25, 3칸 선택 32/회색 바탕) */
+.lb-org{margin:4px 0 28px}.lb-org-box{border:1px solid #E2E5E9;border-radius:8px;padding:6px 16px}
+.lb-org-box .pm-org{border-bottom:1px solid #F1F3F5;padding:10px 0;font-size:14px}.lb-org-box .pm-org:last-child{border-bottom:0}
+.lb-org-box .pm-lv{border-radius:4px;font-size:12px;font-weight:600;padding:2px 6px}
+.lb-draft{margin-bottom:28px}
+.lb-rules{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.lb-rules .pm-rule{padding:6px 10px;border-radius:6px;font-size:13px;gap:6px}.lb-rules .pm-rule b{flex:none;font-weight:500}.lb-rules .pm-rule em{font-weight:600}
+.lb-dtbl .pm-dr-row{grid-template-columns:minmax(0,1fr) 240px 130px 80px 80px;gap:12px;padding:0 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px;color:#1A2128}
+.lb-dtbl .pm-dr-row.pm-th{min-height:48px;background:#F7F8F9;border-bottom:0;border-radius:6px;font-weight:400;color:#1A2128;font-size:14px}
+.lb-dtbl .pm-dr-row:hover{background:#F9FAFB}.lb-dtbl .pm-dr-row.pm-th:hover{background:#F7F8F9}
+.lb-dtbl .pm-dr-row.pm-tr-sel{background:#FFF8F3;box-shadow:inset 0 0 0 1px #FFC9A8}
+.lb-dtbl .pm-dr-sub{min-height:44px;font-size:13.5px;color:#4C5967}
+.lb-dtbl .pm-dr-sub .pm-tt{padding-left:24px}
+.lb-dtbl .pm-tt{gap:8px}.lb-dtbl .pm-tt .t{font-weight:600}.lb-dtbl .pm-dr-sub .t{font-weight:500}
+.lb-dtbl .pm-ic{color:#4C5967;display:inline-flex}
+.lb-dtbl .pm-bad{border-radius:4px;font-size:12px;font-weight:600;padding:2px 6px}
+.lb-draft-foot{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.lb-guide{border:1px solid #E2E5E9;border-radius:8px;padding:16px 20px;margin-bottom:24px}
+.lb-guide ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.8;color:#4C5967}
+.lb-edpanel{width:min(560px,100vw)}
+.lb-edpanel .pm-dr-top{border-bottom:1px solid #EEF0F2;padding:0 16px 0 24px}
+.lb-ed-title{font-size:16px;font-weight:600;color:#1A2128}.lb-ed-title span{font-size:13px;font-weight:400;color:#9AA3AD;margin-left:4px}
+.lb-edpanel .pm-dr-body{padding:20px 24px 32px}
+.lb-edpanel .pm-dr-foot{border-top:1px solid #EEF0F2;padding:12px 24px;gap:8px}
+.lb-sbtn-del{color:#D92D20;border-color:#F4C7C3}.lb-sbtn-del:hover{background:#FEF3F2}
+.lb-f{margin-bottom:22px}
+.lb-f>label{display:block;font-size:14px;font-weight:400;color:#1A2128;margin-bottom:8px}
+.lb-f>label>span{display:block;font-size:13px;color:#6B7684;margin-top:2px}
+.lb-req{font-style:normal;color:#F04438;margin-left:2px}
+.lb-f .pm-in,.lb-f .pm-ta,.lb-draft .pm-ta{border:1.25px solid #E2E5E9;border-radius:8px;font-size:14px;color:#1A2128;margin-bottom:0}
+.lb-f .pm-in{height:40px;padding:0 11px}.lb-f .pm-ta{padding:9px 11px}
+.lb-f .pm-in::placeholder,.lb-f .pm-ta::placeholder{color:#9AA3AD}
+.lb-f .pm-in:focus,.lb-f .pm-ta:focus{border-color:var(--primary)}
+.lb-select{appearance:none;-webkit-appearance:none;padding-right:32px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA3AD' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 11px center}
+.lb-seg{display:flex;background:#F3F5F6;border-radius:4px;padding:2px;gap:2px}
+.lb-seg button{flex:1;height:28px;border:0;background:transparent;border-radius:4px;font-size:12px;font-weight:600;color:#6B7684;cursor:pointer;font-family:inherit;padding:0 8px}
+.lb-seg button.on{background:#fff;color:#1A2128;box-shadow:0 1px 2px rgba(17,19,24,.08)}
+.lb-f .pm-w input{height:40px;border:1.25px solid #E2E5E9;border-radius:8px;width:100px}
+.lb-f .pm-dates{gap:8px}.lb-f .pm-dates span{color:#9AA3AD}
+.lb-mcard{border:1.25px solid #E2E5E9;border-radius:8px;padding:12px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px}
+.lb-mcard-h{display:flex;align-items:center;justify-content:space-between;min-height:24px}.lb-mcard-h b{font-size:13px;font-weight:600;color:#1A2128}
+.lb-mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.lb-mgrid.c{grid-template-columns:1fr 1fr 1fr 90px}
+.lb-ico{width:28px;height:28px;border:0;background:none;border-radius:6px;color:#9AA3AD;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}.lb-ico:hover{background:#FEF3F2;color:#D92D20}
+.lb-f-acts{display:flex;gap:8px;margin-top:4px}
+.lb-f .pm-task-ed{border:1.25px solid #E2E5E9;border-style:solid;border-radius:8px;padding:12px;margin-bottom:8px}
+.lb-f .pm-task-h{margin-bottom:8px}.lb-f .pm-flag{color:#4C5967;margin:0;display:inline-flex}
+.lb-f .pm-task-ed .pm-seg{display:flex;background:#F3F5F6;border-radius:4px;padding:2px;margin-bottom:8px}
+.lb-f .pm-task-ed .pm-seg button{flex:1;font-size:12px;font-weight:600;border-radius:4px;padding:5px 8px}
+.lb-f .pm-metric-t{gap:8px}
+@media(max-width:600px){.lb-mgrid,.lb-mgrid.c{grid-template-columns:1fr 1fr}.lb-dtbl .pm-dr-row{grid-template-columns:minmax(0,1fr) 60px 50px}}
 /* 리뷰 목록(레몬베이스 실측: 검색 + 종료된 리뷰 보기 토글 + 표) */
 .lb-cy-tr{display:grid;grid-template-columns:120px minmax(0,1fr) 120px 220px;gap:12px;align-items:center;padding:0 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px;color:#1A2128;cursor:pointer}
 .lb-cy-tr:hover{background:#F9FAFB}.lb-cy-tr.on{background:#FFF8F3}
@@ -2317,27 +2388,26 @@ function pmDraftRowsHtml(){
     const pr = pmDraftProblems(g, c), par = g.parent_org_goal_id ? pmOrgTitle(g.parent_org_goal_id) : '';
     const filled = !!(g.title || parseInt(g.weight,10));
     return `<div class="pm-dr-row ${_pmEd===i?'pm-tr-sel':''}" onclick="pmEdOpen(${i})">
-      <div class="pm-tt"><span class="pm-kind pm-kind-${g.kind||'business'}" style="margin:0">${g.kind==='ai'?'AI':'KPI'}</span><b class="t" title="${escapeHtml(g.title)}" ${g.title ? '' : 'style="color:#9CA3AF;font-weight:600"'}>${g.title ? escapeHtml(g.title) : '(제목 없음)'}</b></div>
+      <div class="pm-tt"><span class="pm-ic">${PM_SVG.target}</span><span class="lb-chip lb-chip-${g.kind||'business'}">${g.kind==='ai'?'AI KPI':'사업 KPI'}</span><b class="t" title="${escapeHtml(g.title)}" ${g.title ? '' : 'style="color:#9CA3AF;font-weight:600"'}>${g.title ? escapeHtml(g.title) : '(제목 없음)'}</b></div>
       <div class="c-par pm-dr-par" title="${escapeHtml(par)}">${par ? escapeHtml(par) : '<span style="color:#B45309">상위 목표 미연결</span>'}</div>
       <div class="c-mode" style="font-size:12.5px">${escapeHtml(PM_MODES[g.progress_mode||'metric']||'')}</div>
       <div><b>${parseInt(g.weight,10) ? parseInt(g.weight,10) + '%' : '-'}</b></div>
       <div>${filled && pr.length ? `<span class="pm-bad" title="빠진 것: ${escapeHtml(pr.join(', '))}">! ${pr.length}개</span>` : ''}</div></div>`
-      + (g.tasks||[]).map(t=>`<div class="pm-dr-row pm-dr-sub" onclick="pmEdOpen(${i})"><div class="pm-tt"><span class="pm-ic">⚑</span><span class="t">${t.title ? escapeHtml(t.title) : '(핵심 과제 제목 없음)'}</span></div><div class="c-par"></div><div class="c-mode">${escapeHtml(PM_TMODES[t.progress_mode||'metric']||'')}</div><div></div><div></div></div>`).join('');
+      + (g.tasks||[]).map(t=>`<div class="pm-dr-row pm-dr-sub" onclick="pmEdOpen(${i})"><div class="pm-tt"><span class="lb-dot"></span><span class="pm-ic">${PM_SVG.flag}</span><span class="t">${t.title ? escapeHtml(t.title) : '(핵심 과제 제목 없음)'}</span></div><div class="c-par"></div><div class="c-mode">${escapeHtml(PM_TMODES[t.progress_mode||'metric']||'')}</div><div></div><div></div></div>`).join('');
   }).join('');
 }
 function pmDraftListHtml(){
-  return `<div class="pm-dr-row pm-th"><div>목표</div><div class="c-par">상위 목표</div><div class="c-mode">진척도 방식</div><div>가중치</div><div></div></div><div id="pm-dlist">${pmDraftRowsHtml()}</div>`;
+  return `<div class="lb-dtbl"><div class="pm-dr-row pm-th"><div>목표</div><div class="c-par">상위 목표</div><div class="c-mode">진척도 방식</div><div>가중치</div><div></div></div><div id="pm-dlist">${pmDraftRowsHtml()}</div></div>`;
 }
 function pmEdDrawerHtml(c){
   const g = _pmDraft?.[_pmEd];
   if(!g){ _pmEd = null; return ''; }
   requestAnimationFrame(()=>{ const b = document.querySelector('.pm-dr-body'); if(b && _pmDrY) b.scrollTop = _pmDrY; });
   return `
-<div class="pm-ov" onclick="pmEdClose()"></div>
-<aside class="pm-drawer" role="dialog" aria-label="목표 편집">
-  <div class="pm-dr-top"><button class="pm-dr-x" onclick="pmEdClose()" title="닫기 (Esc)">»</button><b style="margin-left:6px">목표 ${_pmEd+1} 편집</b></div>
+<aside class="pm-drawer lb-panel lb-edpanel" role="dialog" aria-label="목표 편집">
+  <div class="pm-dr-top"><b class="lb-ed-title">${g.title ? '목표 편집' : '목표 생성'} <span>${_pmEd+1}번째</span></b><span style="flex:1"></span><button class="pm-dr-x" onclick="pmEdClose()" title="닫기 (Esc)" aria-label="닫기">${PM_SVG.x}</button></div>
   <div class="pm-dr-body" onscroll="_pmDrY=this.scrollTop">${pmGoalEditor(g, _pmEd, c)}</div>
-  <div class="pm-dr-foot"><button class="btn btn-sm btn-primary" onclick="pmEdClose()">완료</button></div>
+  <div class="pm-dr-foot">${(_pmDraft.length > 1) ? `<button class="lb-sbtn lb-sbtn-del" onclick="pmDelGoal(${_pmEd})">삭제</button>` : ''}<span style="flex:1"></span><button class="lb-sbtn lb-sbtn-pri" onclick="pmEdClose()">완료</button></div>
 </aside>`;
 }
 // 편집: KPI 칸 / 지표 칸 / 핵심 과제 칸 / 과제 지표 칸. 칸 구성이 바뀌는 것만 다시 그림
@@ -2774,6 +2844,8 @@ const PM_SVG = (() => {
     search: i('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', 16),
     cal: i('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', 16),
     x: i('<path d="M6 6l12 12M18 6L6 18"/>', 20),
+    trash: i('<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', 16),
+    send: i('<path d="M4 12l16-8-6 16-2.5-6.5z"/>', 15),
     close2: i('<path d="M6 7l5 5-5 5M13 7l5 5-5 5"/>', 18),
     swap: i('<path d="M7 7h11l-3-3M17 17H6l3 3"/>', 16),
     inbox: i('<path d="M4 13l2.5-7h11L20 13v5a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M4 13h5l1 2h4l1-2h5"/>', 40),
@@ -2954,7 +3026,7 @@ function pmOrgTreeHtml(){
   const ids = new Set(list.map(o=>o.id));
   const roots = list.filter(o => !o.parent_id || !ids.has(o.parent_id));
   const node = (o, d) => `<div class="pm-org" style="margin-left:${d*18}px">${o.progress != null ? `<span class="pm-org-prog">${o.progress}%</span>` : ''}<span class="pm-lv pm-lv-${o.level}">${PM_LEVEL[o.level]}${o.dept?' · '+escapeHtml(o.dept):''}</span>${escapeHtml(o.title)}${o.description?`<div class="pm-org-desc">${escapeHtml(o.description)}</div>`:''}</div>` + (byParent[o.id]||[]).map(ch=>node(ch, d+1)).join('');
-  return `<div class="content-block"><div class="sec-title">우리 조직 목표 <span style="font-weight:400;font-size:13px;color:var(--gray)">내 KPI는 이 중 하나에 연결합니다</span></div>${roots.map(o=>node(o,0)).join('')}</div>`;
+  return `<div class="lb-org"><div class="lb-sec-h" style="font-size:15px"><span>우리 조직 목표 <span class="lb-rv-sub">내 KPI는 이 중 하나에 연결합니다</span></span></div><div class="lb-org-box">${roots.map(o=>node(o,0)).join('')}</div></div>`;
 }
 function pmGoalEditor(g, i, c){
   const opts = (_pmSheet?.linkable||[]).map(o=>`<option value="${o.id}" ${String(g.parent_org_goal_id)===String(o.id)?'selected':''}>[${PM_LEVEL[o.level]}${o.dept?' '+escapeHtml(o.dept):''}] ${escapeHtml(o.title)}</option>`).join('');
@@ -2964,19 +3036,19 @@ function pmGoalEditor(g, i, c){
   const cT = g._c_tasks ?? (g.tasks||[]).some(t=>has(t.contrib));
   const contribSeg = (on, key) => `<div class="pm-seg pm-seg-sm" style="margin:0"><button type="button" class="${!on?'on':''}" onclick="pmContribMode(${i},${key},false)">균등 배분</button><button type="button" class="${on?'on':''}" onclick="pmContribMode(${i},${key},true)">기여도 직접 설정</button></div>`;
   const metricRows = (g.metrics||[]).map((m,mi)=>`
-    <div class="pm-metric ${cM?'pm-metric-c':''}">
-      <input class="pm-in" maxlength="100" placeholder="지표 ${mi+1} 이름 (예: 채용 수수료 절감률)" value="${escapeHtml(m.name)}" oninput="pmSetM(${i},${mi},'name',this.value)">
-      <input class="pm-in" type="number" step="any" placeholder="시작값" value="${pmv(m.start)}" oninput="pmSetM(${i},${mi},'start',this.value)">
-      <input class="pm-in" type="number" step="any" placeholder="목표값" value="${pmv(m.target)}" oninput="pmSetM(${i},${mi},'target',this.value)">
-      <input class="pm-in" maxlength="20" placeholder="단위 (%, 건, 원)" value="${escapeHtml(m.unit)}" oninput="pmSetM(${i},${mi},'unit',this.value)">
-      ${cM ? `<input class="pm-in" type="number" min="0" max="100" placeholder="기여도%" value="${pmv(m.contrib)}" oninput="pmSetM(${i},${mi},'contrib',this.value)">` : ''}
-      ${(g.metrics||[]).length > 1 ? `<button type="button" class="pm-link" onclick="pmDelMetric(${i},${mi})">삭제</button>` : '<span></span>'}
-    </div>`).join('');
+    <div class="lb-mcard"><div class="lb-mcard-h"><b>지표 ${mi+1}</b>${(g.metrics||[]).length > 1 ? `<button type="button" class="lb-ico" onclick="pmDelMetric(${i},${mi})" aria-label="지표 ${mi+1} 삭제">${PM_SVG.trash}</button>` : ''}</div>
+      <input class="pm-in" maxlength="100" placeholder="예) 채용 수수료 절감률(퍼센트)" value="${escapeHtml(m.name)}" oninput="pmSetM(${i},${mi},'name',this.value)">
+      <div class="lb-mgrid ${cM?'c':''}">
+        <input class="pm-in" type="number" step="any" placeholder="시작값" title="시작값" value="${pmv(m.start)}" oninput="pmSetM(${i},${mi},'start',this.value)">
+        <input class="pm-in" type="number" step="any" placeholder="목표값" title="목표값" value="${pmv(m.target)}" oninput="pmSetM(${i},${mi},'target',this.value)">
+        <input class="pm-in" maxlength="20" placeholder="단위 (%, 건, 원)" title="단위" value="${escapeHtml(m.unit)}" oninput="pmSetM(${i},${mi},'unit',this.value)">
+        ${cM ? `<input class="pm-in" type="number" min="0" max="100" placeholder="기여도%" title="기여도 %" value="${pmv(m.contrib)}" oninput="pmSetM(${i},${mi},'contrib',this.value)">` : ''}
+      </div></div>`).join('');
   const taskRows = (g.tasks||[]).map((t,ti)=>{ const tm = t.progress_mode || 'metric', m0 = (t.metrics||[])[0] || pmBlankMetric();
     return `<div class="pm-task-ed">
-      <div class="pm-task-h"><span class="pm-flag">⚑</span><input class="pm-in" maxlength="200" placeholder="핵심 과제 ${ti+1} (예: 디지털 온보딩 가이드북 제작)" value="${escapeHtml(t.title)}" oninput="pmSetT(${i},${ti},'title',this.value)">
+      <div class="pm-task-h"><span class="pm-flag">${PM_SVG.flag}</span><input class="pm-in" maxlength="200" placeholder="핵심 과제 ${ti+1} (예: 디지털 온보딩 가이드북 제작)" value="${escapeHtml(t.title)}" oninput="pmSetT(${i},${ti},'title',this.value)">
         ${cT ? `<input class="pm-in pm-in-c" type="number" min="0" max="100" placeholder="기여도%" value="${pmv(t.contrib)}" oninput="pmSetT(${i},${ti},'contrib',this.value)">` : ''}
-        <button type="button" class="pm-link" onclick="pmDelTask(${i},${ti})">삭제</button></div>
+        <button type="button" class="lb-ico" onclick="pmDelTask(${i},${ti})" aria-label="핵심 과제 ${ti+1} 삭제">${PM_SVG.trash}</button></div>
       <div class="pm-seg pm-seg-sm">${Object.entries(PM_TMODES).map(([k,l])=>`<button type="button" class="${tm===k?'on':''}" onclick="pmSetT(${i},${ti},'progress_mode','${k}')">${l}</button>`).join('')}</div>
       ${tm === 'metric' ? `<div class="pm-metric pm-metric-t">
         <input class="pm-in" maxlength="100" placeholder="지표 이름" value="${escapeHtml(m0.name)}" oninput="pmSetTM(${i},${ti},'name',this.value)">
@@ -2985,36 +3057,32 @@ function pmGoalEditor(g, i, c){
         <input class="pm-in" maxlength="20" placeholder="단위" value="${escapeHtml(m0.unit)}" oninput="pmSetTM(${i},${ti},'unit',this.value)"></div>`
         : `<div class="pm-hint" style="color:var(--gray)">${tm === 'manual' ? '체크인 때 진척 %를 직접 적습니다.' : '진척 % 없이 상태(준비·진행 중·지연·중단·완료)만 관리합니다. 완료면 100%로 셉니다.'}</div>`}
     </div>`; }).join('');
+  const req = '<i class="lb-req">*</i>';
   return `
-<div class="pm-goal">
-  <div class="pm-goal-head"><b>목표 ${i+1}</b>${(_pmDraft.length > 1) ? `<button class="pm-link" onclick="pmDelGoal(${i})">삭제</button>` : ''}</div>
-  <div class="pm-seg">
+<div class="lb-form">
+  <div class="lb-f"><label>태그${req}</label><div class="lb-seg">
     <button type="button" class="${!isAi?'on':''}" onclick="pmSet(${i},'kind','business')">사업 KPI</button>
-    <button type="button" class="${isAi?'on':''}" onclick="pmSet(${i},'kind','ai')">AI KPI</button>
-  </div>
-  <label class="pm-lbl">상위 목표 <span>(팀·실·전사 목표 중 하나)</span></label>
-  <select class="pm-in" onchange="pmSet(${i},'parent_org_goal_id',this.value)"><option value="">선택하세요</option>${opts}</select>
-  ${!(_pmSheet?.linkable||[]).length ? `<div class="pm-hint">아직 등록된 팀·실·전사 목표가 없습니다. 리더가 팀 목표를 올리면 고를 수 있습니다.</div>` : ''}
-  <label class="pm-lbl">목표</label>
-  <input class="pm-in" maxlength="200" placeholder="${isAi ? '예: AI로 급여 대사 시간을 줄여 확보한 시간을 제도 개선에 재투자' : '예: 2027년 채용 수수료 20% 절감'}" value="${escapeHtml(g.title)}" oninput="pmSet(${i},'title',this.value)">
-  <label class="pm-lbl">진척도</label>
-  <div class="pm-seg pm-seg-sm pm-seg-4">${Object.entries(PM_MODES).map(([k,l])=>`<button type="button" class="${mode===k?'on':''}" onclick="pmSet(${i},'progress_mode','${k}')">${l}</button>`).join('')}</div>
+    <button type="button" class="${isAi?'on':''}" onclick="pmSet(${i},'kind','ai')">AI KPI</button></div></div>
+  <div class="lb-f"><label>목표${req}</label>
+    <input class="pm-in" maxlength="200" placeholder="${isAi ? '예) AI로 급여 대사 시간을 줄여 확보한 시간을 제도 개선에 재투자' : '예) 2027년 채용 수수료 20% 절감'}" value="${escapeHtml(g.title)}" oninput="pmSet(${i},'title',this.value)"></div>
+  <div class="lb-f"><label>상위 목표${(c?.require_link !== false) ? req : ''}<span>팀·실·전사 목표 중 하나에 연결합니다.</span></label>
+    <select class="pm-in lb-select" onchange="pmSet(${i},'parent_org_goal_id',this.value)"><option value="">연결할 상위 목표 선택</option>${opts}</select>
+    ${!(_pmSheet?.linkable||[]).length ? `<div class="pm-hint">아직 등록된 팀·실·전사 목표가 없습니다. 리더가 팀 목표를 올리면 고를 수 있습니다.</div>` : ''}</div>
+  <div class="lb-f"><label>가중치${req}<span>모든 목표의 가중치 합이 100이 되게 나눕니다.</span></label><div class="pm-w"><input type="number" min="0" max="100" step="5" value="${g.weight===''?'':Number(g.weight)}" oninput="pmSet(${i},'weight',this.value)"> %</div></div>
+  <div class="lb-f"><label>진척도${req}</label><div class="lb-seg">${Object.entries(PM_MODES).map(([k,l])=>`<button type="button" class="${mode===k?'on':''}" onclick="pmSet(${i},'progress_mode','${k}')">${l}</button>`).join('')}</div></div>
   ${mode === 'metric' ? `
-  <div class="pm-sub-h"><span class="pm-meta">목표 진척도 = 지표 진척도의 ${cM ? '기여도 가중 평균' : '평균(균등 배분)'}</span>${(g.metrics||[]).length > 1 ? contribSeg(cM, 'null') : ''}</div>
-  ${metricRows}
-  ${(g.metrics||[]).length < 5 ? `<button type="button" class="btn btn-sm pm-btn-ghost" style="margin-bottom:10px" onclick="pmAddMetric(${i})">+ 지표 추가</button>` : ''}` : ''}
+  <div class="lb-f"><label>지표${req}<span>목표 진척도는 지표 진척도의 ${cM ? '기여도 가중 평균' : '평균'}으로 계산됩니다.</span></label>
+    ${metricRows}
+    <div class="lb-f-acts">${(g.metrics||[]).length < 5 ? `<button type="button" class="lb-sbtn" onclick="pmAddMetric(${i})">+ 지표 추가</button>` : ''}${(g.metrics||[]).length > 1 ? `<button type="button" class="lb-sbtn" onclick="pmContribMode(${i},null,${!cM})">${cM ? '균등 배분으로' : '기여도 설정'}</button>` : ''}</div></div>` : ''}
   ${mode === 'manual' || mode === 'none' ? `
-  <label class="pm-lbl">평가 기준 <span>(${mode === 'none' ? '진척 % 없이 상태만 관리하는 목표 — ' : ''}리더와 합의한 기대 수준을 꼭 적어 주세요)</span></label>
-  <textarea class="pm-ta" maxlength="2000" rows="3" placeholder="예: 연말까지 채용 프로세스 매뉴얼을 완성해 2개 이상 팀에 적용하면 달성" oninput="pmSet(${i},'criteria',this.value)">${escapeHtml(g.criteria)}</textarea>` : ''}
-  <div class="pm-sub-h" style="margin-top:6px"><b class="pm-lbl" style="margin:0">핵심 과제 <span>${mode === 'children' ? '(목표 진척도 = 핵심 과제 진척도의 ' + (cT ? '기여도 가중 평균)' : '평균, 균등 배분)') : '(선택 — 목표를 이루기 위한 가장 작은 단위의 과제)'}</span></b>${mode === 'children' && (g.tasks||[]).length > 1 ? contribSeg(cT, "'tasks'") : ''}</div>
-  ${taskRows}
-  ${(g.tasks||[]).length < 10 ? `<button type="button" class="btn btn-sm pm-btn-ghost" style="margin-bottom:10px" onclick="pmAddTask(${i})">+ 핵심 과제 추가</button>` : ''}
-  <label class="pm-lbl">상세 설명 <span>(선택 — 어떻게 달성할지, 측정 방법)</span></label>
-  <textarea class="pm-ta" maxlength="2000" rows="2" oninput="pmSet(${i},'description',this.value)">${escapeHtml(g.description)}</textarea>
-  <div class="pm-row2">
-    <div><label class="pm-lbl">기간</label><div class="pm-dates"><input class="pm-in" type="date" value="${escapeHtml(g.starts_on)}" onchange="pmSet(${i},'starts_on',this.value)"><span>~</span><input class="pm-in" type="date" value="${escapeHtml(g.ends_on)}" onchange="pmSet(${i},'ends_on',this.value)"></div></div>
-    <div><label class="pm-lbl">가중치</label><div class="pm-w"><input type="number" min="0" max="100" step="5" value="${g.weight===''?'':Number(g.weight)}" oninput="pmSet(${i},'weight',this.value)"> %</div></div>
-  </div>
+  <div class="lb-f"><label>평가 기준${req}<span>${mode === 'none' ? '진척 % 없이 상태만 관리하는 목표입니다. ' : ''}리더와 합의한 기대 수준을 적어 주세요.</span></label>
+    <textarea class="pm-ta" maxlength="2000" rows="3" placeholder="예) 연말까지 채용 프로세스 매뉴얼을 완성해 2개 이상 팀에 적용하면 달성" oninput="pmSet(${i},'criteria',this.value)">${escapeHtml(g.criteria)}</textarea></div>` : ''}
+  <div class="lb-f"><label>핵심 과제${mode === 'children' ? req : ''}<span>${mode === 'children' ? '목표 진척도는 핵심 과제 진척도의 ' + (cT ? '기여도 가중 평균' : '평균') + '으로 계산됩니다.' : '선택 — 목표를 이루기 위한 가장 작은 단위의 과제'}</span></label>
+    ${taskRows}
+    <div class="lb-f-acts">${(g.tasks||[]).length < 10 ? `<button type="button" class="lb-sbtn" onclick="pmAddTask(${i})">+ 핵심 과제 추가</button>` : ''}${mode === 'children' && (g.tasks||[]).length > 1 ? `<button type="button" class="lb-sbtn" onclick="pmContribMode(${i},'tasks',${!cT})">${cT ? '균등 배분으로' : '기여도 설정'}</button>` : ''}</div></div>
+  <div class="lb-f"><label>기간${req}</label><div class="pm-dates"><input class="pm-in" type="date" value="${escapeHtml(g.starts_on)}" onchange="pmSet(${i},'starts_on',this.value)"><span>→</span><input class="pm-in" type="date" value="${escapeHtml(g.ends_on)}" onchange="pmSet(${i},'ends_on',this.value)"></div></div>
+  <div class="lb-f"><label>상세 설명<span>선택 — 어떻게 달성할지, 측정 방법</span></label>
+    <textarea class="pm-ta" maxlength="2000" rows="3" placeholder="상세 설명 입력" oninput="pmSet(${i},'description',this.value)">${escapeHtml(g.description)}</textarea></div>
 </div>`;
 }
 
@@ -3031,7 +3099,8 @@ function renderGoals(user){
   const st = d.sheet?.status || 'none';
   const period = (c.starts_on || c.ends_on) ? `${c.starts_on ? fmtGoalDate(c.starts_on) : ''} ~ ${c.ends_on ? fmtGoalDate(c.ends_on) : ''}` : '';
   const approverName = d.approver?.name ? `${escapeHtml(d.approver.name)}님` : '경영지원팀';
-  const headActs = st === 'approved' && d.canChange && !_pmChange ? `<button class="lb-btn" onclick="pmStartChange()">${PM_SVG.swap}목표 변경 요청</button>` : '';
+  const headActs = st === 'approved' && d.canChange && !_pmChange ? `<button class="lb-btn" onclick="pmStartChange()">${PM_SVG.swap}목표 변경 요청</button>`
+    : d.canEdit && st !== 'approved' ? `<button class="lb-btn" onclick="pmSave(false)">임시저장</button><button class="lb-btn lb-btn-pri" onclick="pmSave(true)">${PM_SVG.send}제출</button>` : '';
   const head = `
 <div class="lb-head"><h1 class="lb-title">${escapeHtml(c.name)}</h1><div class="lb-acts">${headActs}</div></div>
 <div class="lb-sub"><span class="pm-badge pm-badge-${st}">${PM_STATUS[st]}</span>
@@ -3055,41 +3124,29 @@ ${notice}`;
   if(_pmChange && st === 'approved'){
     const max = c.max_goals || 5;
     return head + pmOrgTreeHtml() + `
-<div class="content-block">
-  <div class="sec-title">목표 변경 요청 <span style="font-weight:400;font-size:13px;color:var(--gray)">리더가 승인하면 바뀝니다 · 그전까지는 지금 목표 유지</span></div>
-  <label class="pm-lbl">변경 사유 <span>(리더와 경영지원팀이 봅니다. 예: 조직 개편으로 담당 업무가 바뀜)</span></label>
-  <textarea class="pm-ta" rows="2" maxlength="1000" oninput="_pmChange.reason=this.value">${escapeHtml(_pmChange.reason)}</textarea>
-  <div class="pm-rules" id="pm-rules">${pmRulesHtml()}</div>
-  <div class="pm-actions-top">
-    ${(_pmDraft||[]).length < max ? `<button class="btn btn-sm btn-primary" onclick="pmAddGoal()">+ 목표 생성</button>` : `<span class="pm-meta">최대 ${max}개</span>`}
-    <span class="pm-meta">목표를 누르면 오른쪽에서 고칠 수 있습니다</span>
-  </div>
+<div class="lb-draft">
+  <div class="lb-sec-h"><span>목표 변경 요청 <span class="lb-rv-sub">리더가 승인하면 바뀝니다 · 그전까지는 지금 목표 유지</span></span>
+    ${(_pmDraft||[]).length < max ? `<button class="lb-btn" onclick="pmAddGoal()">+ 목표 생성</button>` : `<span class="lb-rv-sub">최대 ${max}개</span>`}</div>
+  <div class="lb-f"><label>변경 사유<i class="lb-req">*</i><span>리더와 경영지원팀이 봅니다. 예: 조직 개편으로 담당 업무가 바뀜</span></label>
+  <textarea class="pm-ta" rows="2" maxlength="1000" oninput="_pmChange.reason=this.value">${escapeHtml(_pmChange.reason)}</textarea></div>
+  <div class="pm-rules lb-rules" id="pm-rules">${pmRulesHtml()}</div>
   ${pmDraftListHtml()}
-  <div class="pm-actions">
-    <button class="btn btn-sm pm-btn-ghost" onclick="pmCancelChange()">취소</button>
-    <button class="btn btn-primary btn-sm" onclick="pmSendChange()">변경 요청 보내기</button>
-  </div>
+  <div class="lb-draft-foot"><span class="lb-foot" style="margin:0">목표를 누르면 오른쪽에서 고칠 수 있습니다.</span><span style="flex:1"></span><button class="lb-btn" onclick="pmCancelChange()">취소</button><button class="lb-btn lb-btn-pri" onclick="pmSendChange()">${PM_SVG.send}변경 요청 보내기</button></div>
 </div>${pmEdDrawerHtml(c)}`;
   }
 
   if(d.canEdit){
     const max = c.max_goals || 5;
     return head + rejectBox + reopenBox + pmOrgTreeHtml() + `
-<div class="content-block">
-  <div class="sec-title">KPI 작성 <span style="font-weight:400;font-size:13px;color:var(--gray)">${c.min_goals}~${max}개${(c.ai_weight ?? 20) > 0 ? ` · AI KPI ${c.ai_min ?? 1}~${c.ai_max ?? 2}개 합 ${c.ai_weight ?? 20}%` : ''} · 가중치 합 100</span></div>
-  <div class="pm-rules" id="pm-rules">${pmRulesHtml()}</div>
-  <div class="pm-actions-top">
-    ${(_pmDraft||[]).length < max ? `<button class="btn btn-sm btn-primary" onclick="pmAddGoal()">+ 목표 생성</button>` : `<span class="pm-meta">최대 ${max}개</span>`}
-    <span class="pm-meta">목표를 누르면 오른쪽에서 고칠 수 있습니다</span>
-  </div>
+<div class="lb-draft">
+  <div class="lb-sec-h"><span>내 KPI <span class="lb-rv-sub">${c.min_goals}~${max}개${(c.ai_weight ?? 20) > 0 ? ` · AI KPI ${c.ai_min ?? 1}~${c.ai_max ?? 2}개 합 ${c.ai_weight ?? 20}%` : ''} · 가중치 합 100</span></span>
+    ${(_pmDraft||[]).length < max ? `<button class="lb-btn" onclick="pmAddGoal()">+ 목표 생성</button>` : `<span class="lb-rv-sub">최대 ${max}개</span>`}</div>
+  <div class="pm-rules lb-rules" id="pm-rules">${pmRulesHtml()}</div>
   ${pmDraftListHtml()}
-  <div class="pm-actions">
-    <button class="btn btn-sm pm-btn-ghost" onclick="pmSave(false)">임시저장</button>
-    <button class="btn btn-primary btn-sm" onclick="pmSave(true)">제출</button>
-  </div>
+  <div class="lb-draft-foot"><span class="lb-foot" style="margin:0">목표를 누르면 오른쪽에서 고칠 수 있습니다.</span><span style="flex:1"></span><button class="lb-btn" onclick="pmSave(false)">임시저장</button><button class="lb-btn lb-btn-pri" onclick="pmSave(true)">${PM_SVG.send}제출</button></div>
 </div>${pmEdDrawerHtml(c)}
-<div class="content-block pm-guide">
-  <div class="sec-title">작성 안내 <span style="font-weight:400;font-size:13px;color:var(--gray)">26년 성과관리 제도 안내 기준</span></div>
+<div class="lb-guide">
+  <div class="lb-sec-h" style="font-size:15px"><span>작성 안내 <span class="lb-rv-sub">26년 성과관리 제도 안내 기준</span></span></div>
   <ul>
     <li>회사·실·팀 목표 중 내가 기여할 목표를 골라 연결하고, 그 목표를 이루는 데 가장 임팩트 있는 활동을 KPI로 씁니다.</li>
     <li>가급적 숫자로 잴 수 있게(지표·시작값·목표값) 씁니다. 정성 목표라면 리더와 합의한 평가 기준을 꼭 적습니다.</li>
@@ -3707,7 +3764,7 @@ function prConvSelfHtml(){
 }
 function prRvOverlayHtml(){
   if(!_prRv) return '';
-  if(_prRv.loading) return `<div class="pr-ov"><div class="pr-top"><button class="pr-back" onclick="prRvClose()" aria-label="뒤로">←</button><b>불러오는 중…</b></div><div class="loading" style="margin-top:80px"><div class="spinner"></div></div></div>`;
+  if(_prRv.loading) return `<div class="pr-ov"><div class="pr-top"><button class="pr-back" onclick="prRvClose()" aria-label="닫기">${PM_SVG.x}</button><b>불러오는 중…</b></div><div class="loading" style="margin-top:80px"><div class="spinner"></div></div></div>`;
   const d = _prRv.d, c = d.cycle, who = _prRv.kind === 'self' ? '' : ` · ${escapeHtml(d.target.name)}님`;
   if(_convTok && _prRv.kind === 'self'){
     requestAnimationFrame(() => { const el = document.querySelector('.cvs-body'); if(el && _prRvY) el.scrollTop = _prRvY; });
@@ -3715,14 +3772,21 @@ function prRvOverlayHtml(){
   }
   requestAnimationFrame(() => { const el = document.querySelector('.pr-c'); if(el && _prRvY) el.scrollTop = _prRvY; });
   return `<div class="pr-ov" role="dialog" aria-label="리뷰 작성">
-  <div class="pr-top"><button class="pr-back" onclick="prRvClose()" aria-label="뒤로 (Esc)">←</button><b>${escapeHtml(c.name)}</b><span class="pm-meta" style="margin-left:8px">${prKindName(_prRv.kind, c)}${who}</span></div>
+  <div class="pr-top"><button class="pr-back" onclick="prRvClose()" aria-label="닫기 (Esc)">${PM_SVG.x}</button><b>${escapeHtml(c.name)}</b><span class="pr-top-sub">${prKindName(_prRv.kind, c)}${who}</span></div>
   <div class="pr-main">
     <div class="pr-l">${prStepperHtml()}</div>
-    <div class="pr-c"><div class="pr-c-in">${prCenterHtml()}</div></div>
+    <div class="pr-c"><div class="pr-c-in">${prWhoHtml()}${prCenterHtml()}</div></div>
     <aside class="pr-r"><div class="pr-r-h">참고 정보</div>${prRefHtml()}</aside>
   </div></div>`;
 }
 
+// 가운데 맨 위: 평가 대상 이름 머리(레몬베이스: 동그라미 + 이름 28/700 + 직책·조직, 오른쪽에 작성 기간)
+function prWhoHtml(){
+  const d = _prRv.d, c = d.cycle, t = d.target || {}, k = _prRv.kind;
+  const name = t.name || DB.getCurrent()?.name || '', from = c[k + '_from'], to = c[k + '_to'];
+  return `<div class="pr-who"><span class="pr-who-av">${escapeHtml(String(name).replace(/[A-Za-z0-9]+$/, '').slice(-2))}</span><div class="pr-who-b"><b>${escapeHtml(name)}</b><span>${escapeHtml([t.position, t.dept].filter(Boolean).join(' · ') || prKindName(k, c))}</span></div>
+    ${from || to ? `<span class="pr-who-due">${PM_SVG.cal}${prRange(from, to)} 제출 가능</span>` : ''}</div>`;
+}
 async function prRvSave(submit){
   if(_prBusy || !_prRv || !prRvEditable()) return;
   if(submit){
