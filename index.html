@@ -1552,24 +1552,31 @@ function renderLayout(user, content){
       </div>`;
   } else {
     // 임직원 허브(2026-12-10): 펼침형 메뉴 묶음(NAV_GROUPS). 지금 보는 페이지가 든 묶음은 열린 채로, 나머지는 눌러서 펼침
-    const grp = g => {
-      const items = navItemsFor(user, g);
-      const active = items.some(x => x[0] === state.page);
-      const open = navGroupOpen(g.key, active);
-      return `<div class="nav-grp ${open?'open':''} ${active?'has-active':''}" data-grp="${g.key}">
-        <div class="nav-grp-h" data-navgrp="${g.key}"><span class="ni">${g.icon}</span>${g.label}<span class="nav-chev">▶</span></div>
-        <div class="nav-grp-items">${items.map(x => `<div class="nav-item nav-sub ${state.page===x[0]?'active':''}" data-nav="${x[0]}"><span class="ni">${x[2]}</span>${x[1]}</div>`).join('')}</div>
+    const grpBox = (key, icon, label, active, itemsHtml, badge = '') => {
+      const open = navGroupOpen(key, active);
+      return `<div class="nav-grp ${open?'open':''} ${active?'has-active':''}" data-grp="${key}">
+        <div class="nav-grp-h" data-navgrp="${key}"><span class="ni">${icon}</span>${label}${badge}<span class="nav-chev">▶</span></div>
+        <div class="nav-grp-items">${itemsHtml}</div>
       </div>`;
     };
+    const grp = g => {
+      const items = navItemsFor(user, g);
+      return grpBox(g.key, g.icon, g.label, items.some(x => x[0] === state.page),
+        items.map(x => `<div class="nav-item nav-sub ${state.page===x[0]?'active':''}" data-nav="${x[0]}"><span class="ni">${x[2]}</span>${x[1]}</div>`).join(''));
+    };
+    // 성과관리(내 목표·내 리뷰·1:1 미팅) — 각 항목은 열려 있을 때만 생김(2월 공개 전엔 관리자만). 하나도 없으면 묶음도 없음
+    const perfItems = [renderGoalNavItem(), renderReviewNavItem(), renderOoNavItem()].filter(Boolean);
+    const perfDots = perfItems.reduce((n, h) => n + (Number((h.match(/class="pr-dot">(\d+)</) || [])[1]) || 0), 0);
+    const perfHtml = perfItems.length ? grpBox('perf', '📈', '성과관리', ['goals','reviews','oneonone'].includes(state.page),
+      perfItems.map(h => h.replace('class="nav-item ', 'class="nav-item nav-sub ')).join(''),
+      perfDots ? ` <span class="pr-dot">${perfDots}</span>` : '') : '';
     navHtml = `
       <div style="height:8px"></div>
       <div class="nav-item ${state.page==='dashboard'?'active':''}" data-nav="dashboard">
         <span class="ni">🏠</span>홈
       </div>
       ${grp(NAV_GROUPS[0])}
-      ${renderGoalNavItem()}
-      ${renderReviewNavItem()}
-      ${renderOoNavItem()}
+      ${perfHtml}
       ${NAV_GROUPS.slice(1).map(grp).join('')}
       `;
   }
@@ -1877,7 +1884,7 @@ function pmAllowed(){
 function renderGoalNavItem(){
   if(!pmAllowed()) return '';
   if(_pmMe === null){ loadPmMe(); return ''; }
-  if(!(_pmMe.cycles||[]).length) return '';
+  // 진행 중인 사이클이 없어도 메뉴는 보임(빈 화면 안내 있음). 공개 여부는 pmAllowed=서버가 정함 — 2월 전사 공개 전엔 관리자만(2026-12-10)
   return `<div class="nav-item ${state.page==='goals'?'active':''}" data-nav="goals"><span class="ni">🎯</span>내 목표</div>`;
 }
 
@@ -2865,7 +2872,7 @@ async function prLoadMe(){
 function renderReviewNavItem(){
   if(!DB.getCurrent() || !DB.getToken()) return '';
   if(_prMe === null){ prLoadMe(); return ''; }
-  if(!prCycles().length || !prAllowed()) return '';
+  if(!prAllowed()) return ''; // 진행 중인 평가가 없어도 메뉴는 보임(빈 화면 안내 있음, 2026-12-10)
   const n = (_prMe.tasks||[]).filter(t => t.open).length;
   return `<div class="nav-item ${state.page==='reviews'?'active':''}" data-nav="reviews"><span class="ni">🧾</span>내 리뷰${n ? ` <span class="pr-dot">${n}</span>` : ''}</div>`;
 }
