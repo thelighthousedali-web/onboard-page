@@ -166,6 +166,12 @@ body.impersonating .layout{margin-top:38px}
 .nav-grp.open .nav-grp-items{display:block}
 .nav-item.nav-sub{padding:7px 18px 7px 34px;font-size:13px}
 .nav-item.nav-sub .ni{font-size:13px;width:18px}
+/* tabs:true 묶음(회사 소개)은 좌측 메뉴 한 줄 + 본문 위 탭 */
+.ptabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin:0 0 22px;overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptab{flex-shrink:0;white-space:nowrap;padding:10px 18px;font-size:14px;font-weight:600;color:var(--gray);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:color .15s}
+.ptab:hover{color:var(--dark)}
+.ptab.active{color:var(--primary);border-bottom-color:var(--primary)}
 /* 취업규칙 */
 .wr-search{margin-bottom:8px}
 .wr-count{font-size:12px;color:var(--gray);margin-bottom:14px;min-height:16px}
@@ -1561,6 +1567,7 @@ function renderLayout(user, content){
     };
     const grp = g => {
       const items = navItemsFor(user, g);
+      if(g.tabs) return `<div class="nav-item ${items.some(x => x[0] === state.page)?'active':''}" data-nav="${items[0][0]}"><span class="ni">${g.icon}</span>${g.label}</div>`;
       return grpBox(g.key, g.icon, g.label, items.some(x => x[0] === state.page),
         items.map(x => `<div class="nav-item nav-sub ${state.page===x[0]?'active':''}" data-nav="${x[0]}"><span class="ni">${x[2]}</span>${x[1]}</div>`).join(''));
     };
@@ -3838,13 +3845,19 @@ ${todo.map(x => `<div class="nt-todo-row" onclick="ntOpenItem(${x.id})"><div><b>
 ════════════════════════════════════════ */
 const NAV_GROUPS = [
   { key:'newbie', icon:'🌱', label:'신규입사자 가이드', items:[['firstday','입사 첫날 안내','🎉'],['mission','온보딩 미션','🚀']] },
-  { key:'about',  icon:'🏢', label:'회사 소개', items:[['company','헥토큐앤엠 소개','🏢'],['hectogroup','헥토 그룹 소개','🌐']] },
+  { key:'about',  icon:'🏢', label:'회사 소개', tabs:true, items:[['company','헥토큐앤엠 소개','🏢'],['hectogroup','헥토 그룹 소개','🌐']] },
   { key:'perks',  icon:'🎁', label:'복리후생', open:true, items:[['benefits','복지제도 안내','🎁'],['points','현금성 포인트','💰',1],['loan','사내 대출제도','🏦',1],['longservice','장기 근속 포상','🏆',1],['maternity','모성보호 제도','🤰'],['funeral','상조서비스','🕊️']] },
   { key:'work',   icon:'🧾', label:'신청·업무 가이드', items:[['leave','연차 신청','📅'],['eapproval','전자결재 작성','✍️'],['certificate','증명서 신청','📄'],['welfare','복지물품 신청','💊'],['workthru','워크쓰루 안내','💻'],['wifi','Wi-Fi','📶']] },
   // 사내 규정은 정규직·계약직 모두(2026-12-10 사용자 결정 — 예전엔 정규직 전용)
   { key:'rules',  icon:'📘', label:'사내 규정', items:[['work-rules','취업규칙','📘'],['vacation-rules','휴가 사용','🌴'],['meal-parking','식대 &amp; 주차비','🍱'],['expense-rules','협업비 &amp; 직무비','💳'],['biztrip','출장','✈️']] },
 ];
 function navItemsFor(user, g){ return g.items.filter(x => !x[3] || user.employeeType === 'regular'); }
+// tabs:true 묶음의 페이지면 본문 위에 탭
+function navTabsHtml(user, page){
+  const g = NAV_GROUPS.find(x => x.tabs && x.items.some(i => i[0] === page));
+  if(!g) return '';
+  return `<div class="ptabs">${navItemsFor(user, g).map(i => `<div class="ptab ${i[0]===page?'active':''}" data-nav="${i[0]}">${i[1]}</div>`).join('')}</div>`;
+}
 // 펼침 상태: 직접 접거나 편 묶음은 그 상태를 기억(이 탭 동안), 아니면 지금 페이지가 든 묶음과 open:true 묶음이 열림
 let _navOpen = (() => { try { return JSON.parse(sessionStorage.getItem('hq_nav_open') || '{}'); } catch { return {}; } })();
 function navGroupOpen(key, active){ return key in _navOpen ? _navOpen[key] : (active || !!NAV_GROUPS.find(g => g.key === key)?.open); } // open:true 묶음(복리후생)은 처음부터 펼쳐 둠
@@ -3914,7 +3927,7 @@ function renderWorkRules(){
 }
 
 function renderUserPage(user){
-  return renderUserPageBody(user);
+  return navTabsHtml(user, state.page) + renderUserPageBody(user);
 }
 
 function renderUserPageBody(user){
