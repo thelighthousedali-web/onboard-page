@@ -821,6 +821,19 @@ body{background:#fff;color:#1A2128}
   .tb-logo{height:18px;width:92px}
   .tb-name{font-size:16px;font-weight:600;color:#1A2128}
   .tb-avatar{width:34px;height:34px;background:#FF7A3D}
+  .tb-me{position:relative}
+  button.tb-avatar{border:0;padding:0;cursor:pointer;font-family:inherit;transition:box-shadow .15s}
+  button.tb-avatar:hover,.tb-me.open button.tb-avatar{box-shadow:0 0 0 3px #FFE3D3}
+  .tb-me-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;width:260px;background:#fff;border:1px solid #E2E5E9;border-radius:12px;box-shadow:0 12px 32px rgba(17,19,24,.14);padding:8px;z-index:130}
+  .tb-me.open .tb-me-menu{display:block}
+  .tb-me-head{display:flex;align-items:center;gap:12px;padding:10px 10px 14px;border-bottom:1px solid #EEF0F2;margin-bottom:6px}
+  .tb-avatar-lg{width:40px;height:40px;font-size:13px;flex:none}
+  .tb-me-id{min-width:0}
+  .tb-me-name{font-size:15px;font-weight:700;color:#1A2128}
+  .tb-me-tag{font-size:11px;font-weight:600;color:#FF6114;background:#FFF3EC;border-radius:4px;padding:2px 6px;margin-left:4px;vertical-align:1px}
+  .tb-me-mail{font-size:13px;color:#6B7684;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-me-item{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 10px;border:0;background:none;border-radius:6px;font-size:14.5px;font-weight:500;color:#4C5967;cursor:pointer;font-family:inherit;text-align:left}
+  .tb-me-item:hover{background:#F5F6F8;color:#1A2128}
   .sidebar{top:64px;height:calc(100vh - 64px);width:264px}
   body.impersonating .sidebar{top:102px;height:calc(100vh - 102px)}
   .main{margin-left:264px;padding:88px 40px 40px}
@@ -1697,7 +1710,11 @@ ${impersonating ? `
 <header class="topbar">
   <div class="tb-left" data-nav="dashboard"><span class="tb-logo" role="img" aria-label="Hecto Q&M"></span><span class="tb-name">임직원 허브</span></div>
   <div class="tb-center">${hasHubAccess() ? renderModeSwitchInner() : ''}</div>
-  <div class="tb-right">${ntBellHtml('tb-bell')}<span class="tb-avatar" title="${escapeHtml(user.name || '')}">${escapeHtml(avatarText(user.name))}</span></div>
+  <div class="tb-right">${ntBellHtml('tb-bell')}<div class="tb-me"><button class="tb-avatar" id="tb-me-btn" aria-haspopup="menu" aria-expanded="false" title="${escapeHtml(user.name || '')}">${escapeHtml(avatarText(user.name))}</button>
+    <div class="tb-me-menu" role="menu">
+      <div class="tb-me-head"><span class="tb-avatar tb-avatar-lg">${escapeHtml(avatarText(user.name))}</span><div class="tb-me-id"><div class="tb-me-name">${escapeHtml(user.name || '')}${typeLabel ? ` <span class="tb-me-tag">${typeLabel}</span>` : ''}</div><div class="tb-me-mail">${escapeHtml(user.email || '')}</div></div></div>
+      <button class="tb-me-item" id="tb-logout-btn" role="menuitem">${navSvg('logout', 16)}로그아웃</button>
+    </div></div></div>
 </header>
 <div class="mob-header">
   <button class="mob-hamburger" id="mob-menu-btn">☰</button>
@@ -1738,6 +1755,8 @@ function bindNav(){
     });
   });
   document.getElementById('logout-btn')?.addEventListener('click', logout);
+  document.getElementById('tb-logout-btn')?.addEventListener('click', logout);
+  document.getElementById('tb-me-btn')?.addEventListener('click', e => { e.stopPropagation(); tbMeToggle(); });
   document.getElementById('stop-impersonate-btn')?.addEventListener('click', () => {
     logout();
     // HR 허브에서 새 탭으로 연 대행 로그인이므로, 탭을 닫아 원래 HR 허브 화면으로 복귀
@@ -1751,6 +1770,16 @@ function bindNav(){
     document.body.classList.remove('mob-open');
   });
 }
+
+// 상단 오른쪽 이름 동그라미 메뉴 — 화면 전체를 다시 그리지 않고 열고 닫기만 함(바깥 클릭·Esc로 닫힘)
+function tbMeToggle(force){
+  const box = document.querySelector('.tb-me'); if(!box) return;
+  const open = force === undefined ? !box.classList.contains('open') : force;
+  box.classList.toggle('open', open);
+  box.querySelector('#tb-me-btn')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', e => { if(!e.target.closest('.tb-me-menu')) tbMeToggle(false); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') tbMeToggle(false); });
 
 function logout(){
   const cur = DB.getCurrent();
