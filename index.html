@@ -19,25 +19,34 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Ne
 
 /* ── AUTH ── */
 .auth-wrap{min-height:100vh;display:flex}
-.auth-hero{flex:1;overflow:hidden;position:relative;background:linear-gradient(135deg,#FF5F1F 0%,#FF8C42 60%,#FFB347 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 48px;text-align:center}
-.auth-hero::before{content:'';position:absolute;width:420px;height:420px;background:rgba(255,255,255,.08);border-radius:50%;top:-80px;right:-100px;pointer-events:none}
-.auth-hero::after{content:'';position:absolute;width:280px;height:280px;background:rgba(255,255,255,.06);border-radius:50%;bottom:-60px;left:-80px;pointer-events:none}
-.auth-hero-bg-slogan{position:absolute;bottom:28px;right:24px;height:38px;width:auto;filter:brightness(0) invert(1);opacity:.2;pointer-events:none;z-index:0}
-.auth-hero-logo{height:48px;width:auto;filter:brightness(0) invert(1);opacity:.92;position:relative;z-index:1;margin-bottom:8px}
-.auth-hero-emoji{font-size:64px;line-height:1;margin-bottom:8px;position:relative;z-index:1;animation:party 1.6s ease-in-out infinite}
-@keyframes party{0%,100%{transform:scale(1) rotate(-5deg)}25%{transform:scale(1.15) rotate(5deg)}50%{transform:scale(1.1) rotate(-3deg)}75%{transform:scale(1.15) rotate(4deg)}}
-.auth-hero-title{font-size:38px;font-weight:900;color:#fff;line-height:1.15;position:relative;z-index:1;letter-spacing:-1px}
-.auth-hero-slogan-img{height:36px;width:auto;filter:brightness(0) invert(1);opacity:.9;margin-top:10px;position:relative;z-index:1}
-.auth-hero-desc{font-size:14px;color:rgba(255,255,255,.82);line-height:1.7;margin-top:14px;position:relative;z-index:1;max-width:340px}
-.auth-hero-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px;position:relative;z-index:1}
-.auth-hero-tag{background:rgba(255,255,255,.2);color:#fff;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.3)}
-.auth-panel{width:500px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:48px 48px;background:#fff;overflow-y:auto}
+
+/* 왼쪽 히어로 — 카드형 영상 (HR 허브 로그인과 같은 스타일, 2026-12-10) */
+.auth-hero{flex:1;position:relative;background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:32px 40px 56px 64px}
+.auth-video-card{position:absolute;inset:18px;border-radius:22px;overflow:hidden;z-index:0;background:#111318;box-shadow:0 12px 40px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06)}
+.auth-hero-video{width:100%;height:100%;object-fit:cover;display:block}
+.auth-video-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.05) 100%)}
+.auth-hero-top{position:relative;z-index:2;display:flex;align-items:center}
+.auth-hero-slogan{position:absolute;bottom:56px;right:48px;height:44px;width:auto;filter:brightness(0) invert(1);opacity:.45;z-index:2;pointer-events:none}
+.auth-hero-bottom{position:relative;z-index:2}
+.auth-hero-eyebrow{font-size:10px;font-weight:700;color:rgba(255,170,90,.95);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.auth-hero-title{font-size:32px;font-weight:900;color:#fff;line-height:1.2;letter-spacing:-1px}
+.auth-hero-title span{color:#FFAB5E}
+.auth-hero-sub{font-size:13px;color:rgba(255,255,255,.6);line-height:1.8;margin-top:10px;max-width:340px}
+.auth-hero-divider{width:36px;height:2px;background:linear-gradient(90deg,#FF6B1A,rgba(255,107,26,0));border-radius:2px;margin:14px 0}
+
+/* 오른쪽 로그인 패널 */
+.auth-panel{width:540px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:48px 72px 48px 36px;background:#fff;overflow-y:auto}
 .auth-card{width:100%;max-width:400px}
-.auth-logo{text-align:center;margin-bottom:32px}
-.auth-logo-img{height:72px;width:auto;object-fit:contain}
-.auth-logo .tagline{font-size:13px;color:var(--gray);margin-top:10px}
-.auth-h{font-size:22px;font-weight:700;margin-bottom:5px}
-.auth-sub{font-size:14px;color:var(--gray);margin-bottom:26px}
+.auth-logo{margin-bottom:40px}
+.auth-logo-img{height:44px;width:auto;object-fit:contain}
+.auth-badge{display:inline-block;background:rgba(255,85,0,.1);color:#E84E00;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.8px;text-transform:uppercase;border:1px solid rgba(255,85,0,.2)}
+.auth-h{font-size:26px;font-weight:800;margin-bottom:6px;letter-spacing:-.5px;color:#111318}
+.auth-sub{font-size:13px;color:#6B7280;margin-bottom:30px}
+.auth-wrap .flabel{color:#374151;font-size:12px;font-weight:500}
+.auth-wrap .finput{background:#F9FAFB;border-color:#E5E7EB;color:#111318;border-radius:10px}
+.auth-wrap .finput::placeholder{color:#9CA3AF}
+.auth-wrap .finput:focus{border-color:var(--primary);background:#fff}
+.auth-wrap .btn-primary{border-radius:10px;padding:15px;font-size:15px;letter-spacing:.2px}
 .fgroup{margin-bottom:18px}
 .flabel{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#374151}
 .finput,.fselect{width:100%;padding:12px 15px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;outline:none;font-family:inherit;transition:border .2s}
@@ -1349,30 +1358,37 @@ function render(){
 /* ════════════════════════════════════════
    AUTH PAGES
 ════════════════════════════════════════ */
+// 로그인·승인 대기·비밀번호 변경 화면 왼쪽 — HR 허브와 같은 카드형 영상(헥토 브랜드 필름, 2026-12-10)
+function authHeroHtml(){
+  return `<div class="auth-hero">
+    <div class="auth-video-card">
+      <video class="auth-hero-video" autoplay muted loop playsinline>
+        <source src="https://www.hecto.co.kr/assets/videos/hecto/brand_film.mp4" type="video/mp4">
+      </video>
+      <div class="auth-video-overlay"></div>
+    </div>
+    <img class="auth-hero-slogan" src="slogan.png" alt="">
+    <div class="auth-hero-top"></div>
+    <div class="auth-hero-bottom">
+      <div class="auth-hero-eyebrow">HECTO Q&amp;M</div>
+      <div class="auth-hero-divider"></div>
+      <div class="auth-hero-title">함께 일하는 우리를 위한<br><span>모든 정보</span>를 한곳에</div>
+      <div class="auth-hero-sub">복리후생과 제도, 업무 시스템까지<br>헥토큐앤엠 임직원이 알아야 할 것을 모았습니다</div>
+    </div>
+  </div>`;
+}
+
 function renderLogin(){
   return `
 <div class="auth-wrap">
-  <div class="auth-hero">
-    <img src="slogan.png" alt="" class="auth-hero-bg-slogan">
-    <div class="auth-hero-emoji">🥳</div>
-    <div style="height:12px"></div>
-    <div class="auth-hero-title">헥토큐앤엠과 함께할<br>새로운 시작을 환영합니다!</div>
-    <div class="auth-hero-desc">처음이라 궁금한 것들이 많으실 텐데요.<br>입사 전후 꼭 필요한 정보를 한곳에 모아두었습니다.</div>
-    <div class="auth-hero-desc">회사 소개부터 복리후생, 업무 시스템, 연차 신청까지 편하게 둘러보시고 하나씩 확인해보세요.</div>
-    <div class="auth-hero-tags">
-      <span class="auth-hero-tag">🏢 회사 소개</span>
-      <span class="auth-hero-tag">🎁 복리후생</span>
-      <span class="auth-hero-tag">💻 업무 시스템</span>
-      <span class="auth-hero-tag">📅 연차 신청</span>
-    </div>
-  </div>
+  ${authHeroHtml()}
   <div class="auth-panel">
     <div class="auth-card">
       <div class="auth-logo">
-        <img src="logo-vertical.png" alt="Hecto Q&M" class="auth-logo-img">
-        <div class="tagline">헥토큐앤엠 신규입사자 온보딩 허브</div>
+        <img src="logo-wide.png" alt="Hecto Q&M" class="auth-logo-img">
       </div>
-      <h2 class="auth-h">로그인</h2>
+      <div class="auth-badge">HQ EMPLOYEE HUB</div>
+      <h2 class="auth-h">반가워요 👋</h2>
       <p class="auth-sub">네이버웍스 계정으로 로그인하세요</p>
       <div id="login-msg"></div>
       <!-- 2026-11-13: 신규입사자도 입사 후에만 쓰므로 비밀번호 로그인 없이 네이버웍스 로그인만. 리더는 로그인 후 위쪽 '리더용'으로 HR 허브 이동 -->
@@ -1388,24 +1404,11 @@ function renderLogin(){
 function renderPending(){
   return `
 <div class="auth-wrap">
-  <div class="auth-hero">
-    <img src="slogan.png" alt="" class="auth-hero-bg-slogan">
-    <div class="auth-hero-emoji">🥳</div>
-    <div style="height:12px"></div>
-    <div class="auth-hero-title">헥토큐앤엠과 함께할<br>새로운 시작을 환영합니다!</div>
-    <div class="auth-hero-desc">처음이라 궁금한 것들이 많으실 텐데요.<br>입사 전후 꼭 필요한 정보를 한곳에 모아두었습니다.</div>
-    <div class="auth-hero-desc">회사 소개부터 복리후생, 업무 시스템, 연차 신청까지 편하게 둘러보시고 하나씩 확인해보세요.</div>
-    <div class="auth-hero-tags">
-      <span class="auth-hero-tag">🏢 회사 소개</span>
-      <span class="auth-hero-tag">🎁 복리후생</span>
-      <span class="auth-hero-tag">💻 업무 시스템</span>
-      <span class="auth-hero-tag">📅 연차 신청</span>
-    </div>
-  </div>
+  ${authHeroHtml()}
   <div class="auth-panel">
     <div class="auth-card" style="text-align:center">
       <div class="auth-logo">
-        <img src="logo-vertical.png" alt="Hecto Q&M" class="auth-logo-img">
+        <img src="logo-wide.png" alt="Hecto Q&M" class="auth-logo-img">
       </div>
       <div style="font-size:52px;margin-bottom:16px">⏳</div>
       <h2 class="auth-h" style="text-align:center">승인 대기 중</h2>
@@ -1420,25 +1423,11 @@ function renderPending(){
 function renderChangePassword(){
   return `
 <div class="auth-wrap">
-  <div class="auth-hero">
-    <img src="slogan.png" alt="" class="auth-hero-bg-slogan">
-    <div class="auth-hero-emoji">🥳</div>
-    <div style="height:12px"></div>
-    <div class="auth-hero-title">헥토큐앤엠과 함께할<br>새로운 시작을 환영합니다!</div>
-    <div class="auth-hero-desc">처음이라 궁금한 것들이 많으실 텐데요.<br>입사 전후 꼭 필요한 정보를 한곳에 모아두었습니다.</div>
-    <div class="auth-hero-desc">회사 소개부터 복리후생, 업무 시스템, 연차 신청까지 편하게 둘러보시고 하나씩 확인해보세요.</div>
-    <div class="auth-hero-tags">
-      <span class="auth-hero-tag">🏢 회사 소개</span>
-      <span class="auth-hero-tag">🎁 복리후생</span>
-      <span class="auth-hero-tag">💻 업무 시스템</span>
-      <span class="auth-hero-tag">📅 연차 신청</span>
-    </div>
-  </div>
+  ${authHeroHtml()}
   <div class="auth-panel">
     <div class="auth-card">
       <div class="auth-logo">
-        <img src="logo-vertical.png" alt="Hecto Q&M" class="auth-logo-img">
-        <div class="tagline">헥토큐앤엠 신규입사자 온보딩 허브</div>
+        <img src="logo-wide.png" alt="Hecto Q&M" class="auth-logo-img">
       </div>
       <h2 class="auth-h">새 비밀번호 설정</h2>
       <p class="auth-sub">보안을 위해 임시 비밀번호를 새 비밀번호로 변경해 주세요.</p>
