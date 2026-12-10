@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HectoQ&M 임직원 허브</title>
 <link rel="icon" type="image/png" href="logo-vertical.png">
+<!-- 레몬베이스와 같은 Pretendard 글꼴(2026-12-10). 못 불러오면 아래 기본 글꼴로 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -15,7 +17,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
   --dark:#1A1A2E;--gray:#6B7280;--light:#F3F4F6;--white:#fff;
   --border:#E5E7EB;--success:#10B981;--warn:#F59E0B;--error:#EF4444;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','맑은 고딕',sans-serif;background:var(--light);color:var(--dark);min-height:100vh}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','맑은 고딕',sans-serif;background:var(--light);color:var(--dark);min-height:100vh}
 
 /* ── AUTH ── */
 .auth-wrap{min-height:100vh;display:flex}
@@ -795,6 +797,34 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
   .nt-panel{top:60px;right:16px;bottom:auto;width:380px;max-height:min(560px,calc(100vh - 80px));border-radius:12px;border:1px solid #ECEEF1;box-shadow:0 12px 32px rgba(17,19,24,.14);overflow:hidden}
   body.impersonating .nt-panel{top:98px}
   .nt-head{padding:14px 16px;font-size:15px}
+}
+
+/* ════ 레몬베이스 화면 치수에 맞춤(2026-12-10 실측: 상단 바 64, 좌측 메뉴 264·안쪽 여백 24/16, 항목 40·둥글기 6·간격 넉넉히, 흰 본문) ════ */
+body{background:#fff;color:#1A2128}
+.sidebar{border-right-color:#E2E5E9}
+.sb-nav{padding:24px 16px}
+.nav-item,.nav-grp-h{margin:0 0 10px;min-height:40px;padding:0 12px;border-radius:6px;font-size:15px;font-weight:600;color:#4C5967;gap:8px}
+.nav-item .ni,.nav-grp-h .ni{width:16px;color:inherit}
+.nav-item:hover,.nav-grp-h:hover{background:#F5F6F8;color:#1A2128}
+.nav-item.active{background:#FFF3EC;color:#1A2128}
+.nav-item.active .ni{color:#1A2128}
+.nav-grp.open .nav-grp-h{background:#F7F8F9;color:#1A2128}
+.nav-grp.has-active .nav-grp-h{color:#1A2128}
+.nav-grp-items{padding:0 0 6px}
+.nav-item.nav-sub{margin:0 0 2px;min-height:36px;padding:0 12px 0 36px;font-size:14.5px;font-weight:500;color:#4C5967}
+.nav-item.nav-sub.active{background:#FFF3EC;color:#1A2128;font-weight:600}
+.sb-foot{border-top:0;padding:12px 16px 20px}
+.logout-btn{min-height:40px;padding:0 12px;border-radius:6px;font-size:15px;font-weight:600;color:#4C5967}
+@media(min-width:769px){
+  .topbar{height:64px;padding:0 24px;border-bottom-color:#E2E5E9}
+  .tb-logo{height:18px;width:92px}
+  .tb-name{font-size:16px;font-weight:600;color:#1A2128}
+  .tb-avatar{width:34px;height:34px;background:#FF7A3D}
+  .sidebar{top:64px;height:calc(100vh - 64px);width:264px}
+  body.impersonating .sidebar{top:102px;height:calc(100vh - 102px)}
+  .main{margin-left:264px;padding:88px 40px 40px}
+  .nt-panel{top:68px}
+  body.impersonating .nt-panel{top:106px}
 }
 </style>
 </head>
