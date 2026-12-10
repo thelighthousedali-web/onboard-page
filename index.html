@@ -155,13 +155,17 @@ body.impersonating .layout{margin-top:38px}
 .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
 .nav-item.active{background:rgba(255,85,0,.18);color:var(--primary);border-left-color:var(--primary)}
 .nav-item .ni{font-size:15px;width:20px;text-align:center}
-/* 메뉴 묶음 안의 탭(2026-12-10 임직원 허브 메뉴 재배치) */
-.ptabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin:0 0 22px;overflow-x:auto;scrollbar-width:none}
-.ptabs::-webkit-scrollbar{display:none}
-.ptab{flex-shrink:0;white-space:nowrap;padding:10px 16px;font-size:14px;font-weight:600;color:var(--gray);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:color .15s}
-.ptab:hover{color:var(--dark)}
-.ptab.active{color:var(--primary);border-bottom-color:var(--primary)}
-.ptabs-group{font-size:12px;font-weight:700;color:var(--gray);margin-bottom:6px;letter-spacing:.2px}
+/* 펼침형 메뉴 묶음(2026-12-10 임직원 허브) */
+.nav-grp-h{display:flex;align-items:center;gap:11px;padding:10px 18px;cursor:pointer;font-size:13.5px;color:rgba(255,255,255,.75);transition:all .15s;border-left:3px solid transparent;user-select:none}
+.nav-grp-h:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-grp-h .ni{font-size:15px;width:20px;text-align:center}
+.nav-grp-h .nav-chev{margin-left:auto;font-size:10px;opacity:.45;transition:transform .2s}
+.nav-grp.open .nav-grp-h .nav-chev{transform:rotate(90deg)}
+.nav-grp.has-active .nav-grp-h{color:#fff;font-weight:600}
+.nav-grp-items{display:none;padding:2px 0 6px}
+.nav-grp.open .nav-grp-items{display:block}
+.nav-item.nav-sub{padding:7px 18px 7px 34px;font-size:13px}
+.nav-item.nav-sub .ni{font-size:13px;width:18px}
 /* 취업규칙 */
 .wr-search{margin-bottom:8px}
 .wr-count{font-size:12px;color:var(--gray);margin-bottom:14px;min-height:16px}
@@ -1547,25 +1551,27 @@ function renderLayout(user, content){
         <span class="ni">📝</span>콘텐츠 편집
       </div>`;
   } else {
-    // 임직원 허브(2026-12-10): 신입 기준 21개 메뉴를 묶음 6개로. 묶음 안 페이지는 본문 위 탭으로 오감(NAV_GROUPS)
+    // 임직원 허브(2026-12-10): 펼침형 메뉴 묶음(NAV_GROUPS). 지금 보는 페이지가 든 묶음은 열린 채로, 나머지는 눌러서 펼침
     const grp = g => {
-      const tabs = navTabsFor(user, g);
-      const on = tabs.some(x => x[0] === state.page);
-      return `<div class="nav-item ${on?'active':''}" data-nav="${tabs[0][0]}"><span class="ni">${g.icon}</span>${g.label}</div>`;
+      const items = navItemsFor(user, g);
+      const active = items.some(x => x[0] === state.page);
+      const open = navGroupOpen(g.key, active);
+      return `<div class="nav-grp ${open?'open':''} ${active?'has-active':''}" data-grp="${g.key}">
+        <div class="nav-grp-h" data-navgrp="${g.key}"><span class="ni">${g.icon}</span>${g.label}<span class="nav-chev">▶</span></div>
+        <div class="nav-grp-items">${items.map(x => `<div class="nav-item nav-sub ${state.page===x[0]?'active':''}" data-nav="${x[0]}"><span class="ni">${x[2]}</span>${x[1]}</div>`).join('')}</div>
+      </div>`;
     };
-    const newbie = NAV_GROUPS.find(g => g.newbieOnly);
-    const showNewbie = isNewbie(user) || navTabsFor(user, newbie).some(x => x[0] === state.page);
     navHtml = `
       <div class="nav-sec">메인</div>
       <div class="nav-item ${state.page==='dashboard'?'active':''}" data-nav="dashboard">
         <span class="ni">🏠</span>홈
       </div>
-      ${showNewbie ? grp(newbie) : ''}
+      ${grp(NAV_GROUPS[0])}
       ${renderGoalNavItem()}
       ${renderReviewNavItem()}
       ${renderOoNavItem()}
       <div class="nav-sec">안내</div>
-      ${NAV_GROUPS.filter(g => !g.newbieOnly).map(grp).join('')}
+      ${NAV_GROUPS.slice(1).map(grp).join('')}
       `;
   }
 
@@ -1611,6 +1617,7 @@ ${impersonating ? `
 }
 
 function bindNav(){
+  document.querySelectorAll('[data-navgrp]').forEach(el => el.addEventListener('click', () => navToggleGroup(el.dataset.navgrp)));
   document.querySelectorAll('[data-nav]').forEach(el=>{
     el.addEventListener('click', ()=>{
       document.body.classList.remove('mob-open');
@@ -3820,45 +3827,27 @@ ${todo.map(x => `<div class="nt-todo-row" onclick="ntOpenItem(${x.id})"><div><b>
 }
 
 /* ════════════════════════════════════════
-   임직원 허브 메뉴 묶음 (2026-12-10)
-   탭 = [페이지 키, 탭 이름, 정규직만(1)]. 페이지 키는 예전 그대로라 CMS 저장본·메일 바로가기(?go=)·navigate() 링크가 그대로 동작.
+   임직원 허브 메뉴 묶음 (2026-12-10) — 사이드바 펼침형
+   항목 = [페이지 키, 메뉴 이름, 아이콘, 정규직만(1)]. 페이지 키는 예전 그대로라 CMS 저장본·메일 바로가기(?go=)·navigate() 링크가 그대로 동작.
 ════════════════════════════════════════ */
 const NAV_GROUPS = [
-  { key:'newbie', icon:'🌱', label:'신규입사자 가이드', newbieOnly:true, tabs:[['firstday','입사 첫날'],['mission','온보딩 미션']] },
-  { key:'about',  icon:'🏢', label:'회사 소개', tabs:[['company','헥토큐앤엠'],['hectogroup','헥토 그룹']] },
-  { key:'perks',  icon:'🎁', label:'복리후생', tabs:[['benefits','복지제도'],['points','현금성 포인트',1],['loan','사내 대출',1],['longservice','장기 근속',1],['maternity','모성보호'],['funeral','상조서비스']] },
-  { key:'work',   icon:'🧾', label:'신청·업무 가이드', tabs:[['leave','연차 신청'],['eapproval','전자결재'],['certificate','증명서'],['welfare','복지물품'],['workthru','워크쓰루'],['wifi','Wi-Fi']] },
+  { key:'newbie', icon:'🌱', label:'신규입사자 가이드', items:[['firstday','입사 첫날 안내','🎉'],['mission','온보딩 미션','🚀']] },
+  { key:'about',  icon:'🏢', label:'회사 소개', items:[['company','헥토큐앤엠 소개','🏢'],['hectogroup','헥토 그룹 소개','🌐']] },
+  { key:'perks',  icon:'🎁', label:'복리후생', items:[['benefits','복지제도 안내','🎁'],['points','현금성 포인트','💰',1],['loan','사내 대출제도','🏦',1],['longservice','장기 근속 포상','🏆',1],['maternity','모성보호 제도','🤰'],['funeral','상조서비스','🕊️']] },
+  { key:'work',   icon:'🧾', label:'신청·업무 가이드', items:[['leave','연차 신청','📅'],['eapproval','전자결재 작성','✍️'],['certificate','증명서 신청','📄'],['welfare','복지물품 신청','💊'],['workthru','워크쓰루 안내','💻'],['wifi','Wi-Fi','📶']] },
   // 사내 규정은 정규직·계약직 모두(2026-12-10 사용자 결정 — 예전엔 정규직 전용)
-  { key:'rules',  icon:'📘', label:'사내 규정', tabs:[['work-rules','취업규칙'],['vacation-rules','휴가 사용'],['meal-parking','식대·주차비'],['expense-rules','협업비·직무비'],['biztrip','출장']] },
+  { key:'rules',  icon:'📘', label:'사내 규정', items:[['work-rules','취업규칙','📘'],['vacation-rules','휴가 사용','🌴'],['meal-parking','식대 &amp; 주차비','🍱'],['expense-rules','협업비 &amp; 직무비','💳'],['biztrip','출장','✈️']] },
 ];
-function navTabsFor(user, g){ return g.tabs.filter(t => !t[2] || user.employeeType === 'regular'); }
-function navGroupOf(page){ return NAV_GROUPS.find(g => g.tabs.some(t => t[0] === page)) || null; }
-function navTabsHtml(user, page){
-  const g = navGroupOf(page);
-  if(!g) return '';
-  const tabs = navTabsFor(user, g);
-  if(!tabs.some(t => t[0] === page)) return '';
-  return `<div class="ptabs-group">${g.icon} ${g.label}</div><div class="ptabs">${tabs.map(t => `<div class="ptab ${t[0]===page?'active':''}" data-nav="${t[0]}">${t[1]}</div>`).join('')}</div>`;
-}
-
-// 신규입사자(입사일부터 90일) — 직원 명단 입사일 기준. 읽는 중·명단에 없음이면 신입 아님으로 보고 다 읽으면 다시 그림
-const NEWBIE_DAYS = 90;
-let _myJoin = null;
-function isNewbie(user){
-  if(!user?.email) return false;
-  if(!_myJoin || _myJoin.email !== user.email){
-    _myJoin = { email: user.email, date: null, loaded: false };
-    const me = _myJoin;
-    supa.from('employees').select('join_date').eq('email', user.email).then(({ data }) => {
-      const ds = (data || []).map(r => r.join_date).filter(Boolean).sort();
-      me.date = ds.length ? ds[ds.length - 1] : null; // 재입사 등으로 여러 줄이면 가장 최근 입사일
-      me.loaded = true;
-      if(_myJoin === me && me.date) render();
-    }, () => { me.loaded = true; });
-    return false;
-  }
-  if(!_myJoin.date) return false;
-  return _myJoin.date >= addDaysStr_(todayKstStr(), -NEWBIE_DAYS);
+function navItemsFor(user, g){ return g.items.filter(x => !x[3] || user.employeeType === 'regular'); }
+// 펼침 상태: 직접 접거나 편 묶음은 그 상태를 기억(이 탭 동안), 아니면 지금 페이지가 든 묶음만 열림
+let _navOpen = (() => { try { return JSON.parse(sessionStorage.getItem('hq_nav_open') || '{}'); } catch { return {}; } })();
+function navGroupOpen(key, active){ return key in _navOpen ? _navOpen[key] : active; }
+function navToggleGroup(key){
+  const el = document.querySelector(`.nav-grp[data-grp="${key}"]`);
+  if(!el) return;
+  _navOpen[key] = !el.classList.contains('open');
+  el.classList.toggle('open', _navOpen[key]);
+  try { sessionStorage.setItem('hq_nav_open', JSON.stringify(_navOpen)); } catch { /* 무시 */ }
 }
 
 /* ── 취업규칙 (원문: QO-CR-7001 취업규칙 Ver.2 — 문구는 원문 그대로, Word가 ○1로 내보낸 원문자만 ①로 되돌림) ── */
@@ -3919,8 +3908,7 @@ function renderWorkRules(){
 }
 
 function renderUserPage(user){
-  // 묶음 안 페이지면 위에 탭(정규직 전용 탭은 계약직에게 안 보이고, 그 페이지를 열면 탭 없이 대시보드가 나옴)
-  return navTabsHtml(user, state.page) + renderUserPageBody(user);
+  return renderUserPageBody(user);
 }
 
 function renderUserPageBody(user){
