@@ -3848,7 +3848,7 @@ ${todo.map(x => `<div class="nt-todo-row" onclick="ntOpenItem(${x.id})"><div><b>
    항목 = [페이지 키, 메뉴 이름, 아이콘, 정규직만(1)]. 페이지 키는 예전 그대로라 CMS 저장본·메일 바로가기(?go=)·navigate() 링크가 그대로 동작.
 ════════════════════════════════════════ */
 const NAV_GROUPS = [
-  { key:'newbie', icon:'🌱', label:'신규입사자 가이드', items:[['firstday','입사 첫날 안내','🎉'],['mission','온보딩 미션','🚀'],['leave','연차 신청','📅'],['eapproval','전자결재 작성','✍️'],['certificate','증명서 신청','📄'],['welfare','복지물품 신청','💊'],['workthru','워크쓰루 안내','💻'],['wifi','Wi-Fi','📶']] },
+  { key:'newbie', icon:'🌱', label:'온보딩 가이드', items:[['firstday','입사 첫날 안내','🎉'],['mission','온보딩 미션','🚀'],['leave','연차 신청','📅'],['eapproval','전자결재 작성','✍️'],['certificate','증명서 신청','📄'],['welfare','복지물품 신청','💊'],['workthru','워크쓰루 안내','💻'],['wifi','Wi-Fi','📶']] },
   { key:'about',  icon:'🏢', label:'회사 소개', tabs:true, items:[['company','헥토큐앤엠 소개','🏢'],['hectogroup','헥토 그룹 소개','🌐']] },
   { key:'perks',  icon:'🎁', label:'복리후생', open:true, items:[['benefits','복지제도 안내','🎁'],['points','현금성 포인트','💰',1],['loan','사내 대출제도','🏦',1],['longservice','장기 근속 포상','🏆',1],['maternity','모성보호 제도','🤰'],['funeral','상조서비스','🕊️']] },
   // 사내 규정은 정규직·계약직 모두(2026-12-10 사용자 결정 — 예전엔 정규직 전용)
