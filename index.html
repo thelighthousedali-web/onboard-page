@@ -840,6 +840,170 @@ body{background:#fff;color:#1A2128}
   .nt-panel{top:68px}
   body.impersonating .nt-panel{top:106px}
 }
+/* ════ 성과관리 · 내 목표 목록(레몬베이스 '목표' 화면 실측 2026-12-10: 제목 28/700, 탭 16/600, 버튼 40·둥글기 6, 표 줄 56, 태그 칩 12/600) ════ */
+.lb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px;min-height:40px}
+.lb-title{font-size:28px;font-weight:700;color:#1A2128;letter-spacing:-.4px;line-height:36px;margin:0}
+.lb-acts{display:flex;gap:8px;flex-wrap:wrap}
+.lb-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:1.25px solid #E2E5E9;border-radius:6px;background:#fff;color:#4C5967;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}
+.lb-btn:hover{background:#F7F8F9;color:#1A2128}
+.lb-btn-pri{background:var(--primary);border-color:var(--primary);color:#fff}.lb-btn-pri:hover{background:#E8530A;color:#fff}
+.lb-sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#6B7684;margin:0 0 20px}
+.lb-sub .pm-badge{padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600}
+.lb-period{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border:1px solid #E2E5E9;border-radius:8px;font-size:13.5px;color:#4C5967;margin:0 0 18px}
+.lb-period svg{color:#6B7684}.lb-period b{color:#1A2128;font-weight:600}
+.lb-period-n{margin-left:auto;font-size:12px;font-weight:600;color:#C2410C;background:#FFF3EC;border-radius:4px;padding:2px 8px}
+.lb-period-n.ok{color:#047857;background:#ECFDF5}
+.lb-list{margin-bottom:24px}
+.lb-tabs{gap:16px;border-bottom:1px solid #E2E5E9;margin-bottom:16px}
+.lb-tabs button{padding:6px 4px 10px;font-size:16px;font-weight:600;color:#4C5967;border-bottom-width:2px}
+.lb-tabs button.on{color:#1A2128;font-weight:600;border-bottom-color:#1A2128}
+.lb-tabs button:hover{color:#1A2128}
+.lb-filters{gap:8px;margin-bottom:16px}
+.lb-filters select{height:40px;border:1.25px solid #E2E5E9;border-radius:6px;padding:0 32px 0 12px;font-size:14px;color:#4C5967;min-width:150px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA3AD' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center}
+.lb-search{display:flex;align-items:center;gap:8px;height:40px;border:1.25px solid #E2E5E9;border-radius:6px;padding:0 12px;width:240px;color:#9AA3AD;background:#fff}
+.lb-search:focus-within{border-color:#9AA3AD}
+.lb-search input,.lb-filters .lb-search input{border:0;height:auto;padding:0;min-width:0;flex:1;font-size:14px;font-family:inherit;color:#1A2128;outline:none;background:none}
+.lb-list .pm-tr{grid-template-columns:minmax(0,1fr) 44px 104px 120px 72px 236px 44px;gap:12px;padding:0 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px;color:#1A2128}
+.lb-list .pm-th{min-height:48px;background:#F7F8F9;border-bottom:0;border-radius:6px;font-size:14px;font-weight:400;color:#1A2128}
+.lb-list .pm-tr-click:hover{background:#F9FAFB}
+.lb-list .pm-tr-sel,.lb-list .pm-tr-sel:hover{background:#FFF8F3;box-shadow:inset 0 0 0 1px #FFC9A8}
+.lb-list .pm-tr-grp{min-height:48px;background:#F7F8F9;border-radius:6px;align-items:center;margin-top:8px}
+.lb-list .pm-tt{gap:8px}
+.lb-list .pm-tt .t{font-weight:600}
+.lb-list .pm-tt.lb-task .t{font-weight:500}
+.lb-list .pm-tt .w{font-size:12px;color:#9AA3AD;font-weight:500}
+.lb-list .pm-tw{width:16px;flex:0 0 16px;color:#6B7684;display:inline-flex;align-items:center;justify-content:center}
+.lb-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:#9AA3AD}
+.lb-list .pm-ic{color:#4C5967;display:inline-flex}
+.lb-list .pm-av{width:28px;height:28px;background:#FF7A3D;color:#fff;font-size:10.5px}
+.lb-ap{display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;color:#fff;background:#D1D5DB}
+.lb-ap-ok{background:#22A45D}.lb-ap-wait{background:#F5B70A}
+.lb-chip{display:inline-block;padding:2px 6px;border-radius:4px;font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}
+.lb-chip-business{background:#EFEBFF;color:#5C3AD3}.lb-chip-ai{background:#FFEBF3;color:#D6336C}.lb-chip-org{background:#F1F3F5;color:#4C5967}
+.lb-prog{display:flex;align-items:center;gap:10px;font-size:14px;color:#1A2128}
+.lb-prog>b{min-width:40px;font-weight:400}
+.lb-pbar{width:64px;height:6px;border-radius:3px;background:#E2E5E9;overflow:hidden;flex:none}
+.lb-pbar i{display:block;height:100%;border-radius:3px}
+.lb-pst{white-space:nowrap}
+.lb-more{width:32px;height:32px;border:0;background:none;border-radius:6px;color:#6B7684;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.lb-more:hover{background:#EEF0F2;color:#1A2128}
+.lb-menu{position:fixed;z-index:400;min-width:140px;background:#fff;border:1px solid #E2E5E9;border-radius:8px;box-shadow:0 8px 24px rgba(17,19,24,.12);padding:6px}
+.lb-menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:6px;padding:9px 10px;font-size:14px;color:#1A2128;font-family:inherit;cursor:pointer}
+.lb-menu button:hover{background:#F5F6F8}
+.lb-foot{font-size:12.5px;color:#9AA3AD;margin-top:12px}
+/* 목표 상세 패널(레몬베이스 실측: 폭 약 520, 뒤 화면 어둡게 안 함, 위 아이콘 줄, 항목 이름 위·값 아래) */
+.lb-panel{width:min(520px,100vw);box-shadow:-4px 0 20px rgba(17,19,24,.08);border-left:1px solid #E2E5E9}
+body.impersonating .lb-panel{top:38px}
+.lb-panel .pm-dr-top{height:56px;padding:0 16px;border-bottom:0}
+.lb-panel .pm-dr-x{width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:#6B7684}
+.lb-panel .pm-dr-body{padding:4px 24px 32px}
+.lb-panel .pm-tags{gap:6px;margin-bottom:10px}
+.lb-panel .pm-tag{font-size:12px;font-weight:600;padding:2px 6px;border-radius:4px;line-height:18px}
+.lb-panel .pm-dr-title{font-size:18px;font-weight:700;color:#1A2128;margin:0 0 14px;letter-spacing:-.2px}
+.lb-panel .pm-bar-lg{height:8px;background:#E2E5E9}.lb-panel .pm-bar-lg>div{background:#3E7BFA}
+.lb-panel .pm-dr-prog b{font-size:14px;font-weight:600}
+.lb-panel .pm-chartbox{border-color:#E2E5E9;border-radius:8px}
+.lb-panel .pm-sec-lbl{font-size:13px;font-weight:500;color:#4C5967;margin:18px 0 8px}
+.lb-panel .pm-mcard{border-color:#E2E5E9;border-radius:8px;padding:12px 14px}
+.lb-panel .pm-mcard b{font-weight:600;font-size:13.5px}
+.lb-panel .pm-dr-btns{margin:12px 0 0;padding-bottom:20px;border-bottom:1px solid #EEF0F2}
+.lb-sbtn{height:32px;padding:0 12px;border:1.25px solid #E2E5E9;border-radius:6px;background:#fff;color:#1A2128;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.lb-sbtn:hover{background:#F7F8F9}
+.lb-sbtn-pri{background:var(--primary);border-color:var(--primary);color:#fff}.lb-sbtn-pri:hover{background:#E8530A}
+.lb-panel .pm-props{border:0;padding:20px 0 4px;margin:0 0 12px;border-bottom:1px solid #EEF0F2}
+.lb-panel .pm-props>div{display:block;padding:0;margin:0 0 18px;font-size:14px}
+.lb-panel .pm-props span{display:block;font-size:13px;color:#6B7684;margin-bottom:6px}
+.lb-panel .pm-props b{font-weight:400;color:#1A2128}
+.lb-person{display:inline-flex;align-items:center;gap:6px;font-weight:600!important}
+.lb-person .pm-av{width:24px;height:24px;font-size:9.5px;font-style:normal;background:#FF7A3D;color:#fff}
+.lb-panel .pm-tabs{gap:6px;margin:4px 0 8px}
+.lb-panel .pm-tabs button{font-size:14px;font-weight:600;padding:6px 12px;border-radius:6px;color:#6B7684}
+.lb-panel .pm-tabs button.on{background:#F1F3F5;color:#1A2128}
+.lb-panel .pm-feed{border-bottom-color:#EEF0F2;padding:16px 0;font-size:14px}
+.lb-panel .pm-dr-foot{padding:12px 24px}
+/* 1:1 미팅(레몬베이스 실측: 목록 → 전체 화면 보드, 왼쪽 240 · 오른쪽 360) */
+.lb-sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:600;color:#1A2128;margin:8px 0 12px}
+.lb-empty-sm{padding:40px 16px;margin-top:0}
+.oob-soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.oob-card{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #E2E5E9;border-radius:8px;background:#fff;cursor:pointer;text-align:left;font-family:inherit}
+.oob-card:hover{border-color:#C5CAD1;background:#FAFBFC}
+.oob-card div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.oob-card b{font-size:14px;color:#1A2128}.oob-card span{font-size:13px;color:#6B7684}
+.oob-card em{font-style:normal;font-size:12px;font-weight:600;color:#C2410C;background:#FFF3EC;border-radius:4px;padding:2px 6px}
+.oob-av{display:inline-flex;flex:none;width:28px;height:28px;border-radius:50%;background:#FF7A3D;color:#fff;font-size:10.5px;font-weight:700;align-items:center;justify-content:center}
+.oob-tbl{margin-bottom:24px}
+.oob-tr{display:grid;grid-template-columns:minmax(160px,1.3fr) 1fr 1fr 1.2fr 1fr 90px;gap:12px;align-items:center;padding:0 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px;color:#1A2128;cursor:pointer}
+.oob-tr:hover{background:#F9FAFB}
+.oob-th{min-height:48px;background:#F7F8F9;border-bottom:0;border-radius:6px;cursor:default}.oob-th:hover{background:#F7F8F9}
+.oob-nm{display:flex;align-items:center;gap:8px;min-width:0}.oob-nm b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oob{position:fixed;inset:0;z-index:9050;background:#fff;display:flex;flex-direction:column}
+body.impersonating .oob{top:38px}
+body:has(.oob){overflow:hidden}
+body:has(.oob) .chat-fab{display:none}
+.oob-top{display:flex;align-items:center;gap:10px;height:64px;padding:0 20px;border-bottom:1px solid #E2E5E9;flex:none}
+.oob-x{width:36px;height:36px;border:0;background:none;border-radius:6px;color:#4C5967;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.oob-x:hover{background:#F1F3F5}
+.oob-title{font-size:18px;font-weight:700;color:#1A2128}
+.oob-who{font-size:13px;color:#6B7684}
+.oob-grid{flex:1;min-height:0;display:grid;grid-template-columns:240px minmax(0,1fr) 360px}
+.oob-grid>.oo-l,.oob-grid>.oo-c,.oob-grid>.oo-r{border:0;border-radius:0;padding:20px;overflow-y:auto;position:static;max-height:none;background:#fff}
+.oob-grid>.oo-l{border-right:1px solid #E2E5E9;padding:20px 12px}
+.oob-grid>.oo-c{padding:24px 32px 40px}
+.oob-grid>.oo-r{border-left:1px solid #E2E5E9}
+.oob-sec{margin-bottom:24px}
+.oob-sh{display:flex;align-items:center;justify-content:space-between;padding:0 8px;margin-bottom:8px}.oob-sh b{font-size:13px;font-weight:600;color:#1A2128}
+.oob-sh .lb-sbtn{height:28px;padding:0 10px;font-size:12px}
+.oob-recur{font-size:13px;color:#6B7684;padding:0 8px}
+.oob-mi{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:none;border-radius:6px;padding:9px 8px;font-size:14px;font-weight:600;color:#1A2128;cursor:pointer;font-family:inherit}
+.oob-mi span{font-weight:400;color:#6B7684;font-size:13px}.oob-mi em{font-style:normal;font-size:11.5px;color:#6B7684;background:#F1F3F5;border-radius:4px;padding:1px 6px;font-weight:500}
+.oob-mi:hover{background:#F5F6F8}.oob-mi.on{background:#FFF3EC}
+.oob-mi.st-canceled{color:#9AA3AD;text-decoration:line-through}
+.oob-dh{display:flex;align-items:center;gap:10px;margin-bottom:24px;position:relative}
+.oob-dh h2{font-size:22px;font-weight:700;color:#1A2128;margin:0;letter-spacing:-.3px}
+.oob-st{font-size:12px;font-weight:600;border-radius:4px;padding:2px 8px;background:#EAF2FF;color:#2563EB}
+.oob-st-done{background:#ECFDF5;color:#047857}.oob-st-canceled{background:#F1F3F5;color:#6B7684}
+.oob .oo-sec-h{font-size:15px;font-weight:600}
+.oob-mtabs{display:flex;gap:16px;border-bottom:1px solid #E2E5E9;margin:28px 0 14px}
+.oob-mtabs button{border:0;background:none;padding:6px 2px 10px;font-size:15px;font-weight:600;color:#6B7684;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;font-family:inherit}
+.oob-mtabs button.on{color:#1A2128;border-bottom-color:#1A2128}
+.oob-mp{display:none}.oob-mp.on{display:block}
+.oob-mp .oo-memo-h>b{display:none}
+.oob-rh{font-size:16px;font-weight:600;color:#1A2128;margin-bottom:12px}
+/* 리뷰 목록(레몬베이스 실측: 검색 + 종료된 리뷰 보기 토글 + 표) */
+.lb-cy-tr{display:grid;grid-template-columns:120px minmax(0,1fr) 120px 220px;gap:12px;align-items:center;padding:0 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px;color:#1A2128;cursor:pointer}
+.lb-cy-tr:hover{background:#F9FAFB}.lb-cy-tr.on{background:#FFF8F3}
+.lb-cy-th{min-height:48px;background:#F7F8F9;border-bottom:0;border-radius:6px;cursor:default}.lb-cy-th:hover{background:#F7F8F9}
+.lb-cy-nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb-cy-d{color:#4C5967;font-size:13.5px}
+.lb-ph{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:2px 6px;background:#F1F3F5;color:#4C5967}
+.lb-ph-self{background:#EAF2FF;color:#2563EB}.lb-ph-d1{background:#FFF3EC;color:#C2410C}.lb-ph-d2{background:#EFEBFF;color:#5C3AD3}.lb-ph-res{background:#ECFDF5;color:#047857}
+.lb-tog{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#4C5967;cursor:pointer;user-select:none}
+.lb-tog input{display:none}.lb-tog i{position:relative;width:32px;height:18px;border-radius:9px;background:#C5CAD1;transition:background .15s}
+.lb-tog i::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.lb-tog input:checked+i{background:var(--primary)}.lb-tog input:checked+i::after{left:16px}
+.lb-rv{margin-bottom:24px}
+.lb-rv-sub{font-size:13px;font-weight:400;color:#6B7684;margin-left:6px}
+.lb-rv-th{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;padding:0 16px;min-height:48px;align-items:center;background:#F7F8F9;border-radius:6px;font-size:14px;color:#1A2128}
+.lb-rv-th>div:last-child{text-align:right}
+.lb-rv .lb-rv-row{padding:12px 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px}
+.lb-rv .pr-chip{min-width:0;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px}
+.lb-rv .pr-task-l{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;flex:1;min-width:240px}.lb-rv .pr-task-l>.pr-chip{justify-self:start}.lb-rv .pr-task-l b{font-weight:600}
+.lb-rv .pr-sep{margin:20px 0 6px;font-size:13px;font-weight:600;color:#6B7684;padding:0 16px}
+.lb-rv .pr-st{font-size:13px;font-weight:600}
+.lb-rv .btn-sm{height:32px;border-radius:6px;font-size:13px;font-weight:600}
+@media(max-width:760px){.lb-cy-tr{grid-template-columns:minmax(0,1fr) 90px}.lb-cy-tr>:first-child,.lb-cy-tr>:last-child{display:none}.lb-rv-th{display:none}}
+@media(max-width:900px){
+  .oob-grid{display:block;overflow-y:auto}
+  .oob .oo-mtabs{display:flex;padding:10px 12px 0}
+  .oob-grid>.oo-l,.oob-grid>.oo-c,.oob-grid>.oo-r{border:0;padding:16px}
+  .oob-tr{grid-template-columns:minmax(0,1fr) 130px}.oob-tr>:nth-child(2),.oob-tr>:nth-child(3),.oob-tr>:nth-child(5),.oob-tr>:nth-child(6){display:none}
+  .oob-who{display:none}.oob-title{font-size:15px}
+}
+.lb-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:64px 16px;border:1px solid #E2E5E9;border-radius:8px;color:#9AA3AD;text-align:center;margin-top:20px}
+.lb-empty b{color:#1A2128;font-size:14px;font-weight:600;margin-top:6px}.lb-empty span{font-size:13px;color:#6B7684}
+@media(max-width:760px){
+  .lb-title{font-size:22px;line-height:30px}
+  .lb-list .pm-tr{grid-template-columns:minmax(0,1fr) 150px;padding:0 8px}
+  .lb-list .pm-tr>.c-ap,.lb-list .pm-tr>.c-tag,.lb-list .pm-tr>.c-dept,.lb-list .pm-tr>.c-own,.lb-list .pm-tr>.c-act{display:none}
+  .lb-pbar{width:40px}.lb-search{width:auto;flex:1}
+}
 </style>
 </head>
 <body>
@@ -2529,7 +2693,12 @@ function pmTeamBody(d){
 }
 function pmTreeSet(k, v){ _pmTree[k] = v; if(k === 'q'){ const el = document.getElementById('pm-tree-body'); if(el){ el.innerHTML = pmTreeBody(_pmSheet); return; } } render(); }
 function pmTreeToggle(key){ _pmTree.closed[key] = !_pmTree.closed[key]; const el = document.getElementById('pm-tree-body'); if(el) el.innerHTML = pmTreeBody(_pmSheet); else render(); }
+// 진척도 칸: 100% ▬▬ 진행 중 (레몬베이스처럼 숫자·얇은 막대·상태 글자)
 function pmSBar(p, state){
+  const s = state ? (PM_STATE[state] || PM_STATE.not_started) : null, col = s ? s[3] : '#C5CAD1', w = Math.min(Math.max(p || 0, 0), 100);
+  return `<div class="lb-prog"><b>${p == null ? '-' : p + '%'}</b><span class="lb-pbar"><i style="width:${w}%;background:${col}"></i></span>${s ? `<span class="lb-pst">${s[0]}</span>` : ''}</div>`;
+}
+function pmSBarOld(p, state){
   const s = state ? (PM_STATE[state] || PM_STATE.not_started) : null, col = s ? s[3] : '#9CA3AF', w = Math.min(Math.max(p || 0, 0), 100);
   return `<div class="pm-pc"><div class="pm-sbar"><div class="pm-sbar-f" style="width:${w}%;background:${col}"></div>${s ? `<span style="color:${w >= 30 ? '#fff' : s[1]}">${s[0]}</span>` : ''}</div><b class="pm-sbar-p">${p == null ? '-' : p + '%'}</b></div>`;
 }
@@ -2539,7 +2708,7 @@ function pmTreeNodes(d, tab){
   const task = t => ({ key:'g'+t.id, kind:'task', g:t, title:t.title, owner, dept, children:[] });
   const kpi = k => ({ key:'g'+k.id, kind:'kpi', g:k, title:k.title, owner, dept, children: goals.filter(t=>t.parent_goal_id===k.id).map(task) });
   const kpis = goals.filter(g=>!g.parent_goal_id);
-  if(tab === 'mine') return [{ key:'me', kind:'group', title:`${owner}${emp.position || dept ? ` (${[emp.position, dept].filter(Boolean).join(' · ')})` : ''}`, children: kpis.map(kpi) }];
+  if(tab === 'mine') return [{ key:'me', kind:'mine', title:`${owner}${emp.position || dept ? ` (${[emp.position, dept].filter(Boolean).join(' · ')})` : ''}`, children: kpis.map(kpi) }];
   const orgs = d.linkable || [], ids = new Set(orgs.map(o=>o.id));
   const orgNode = o => ({ key:'o'+o.id, kind:'org', o, title:o.title, dept: o.level === 'company' ? '전사' : (o.dept || ''), owner:'',
     children: [...orgs.filter(x=>x.parent_id===o.id).map(orgNode), ...kpis.filter(k=>String(k.parent_org_goal_id)===String(o.id)).map(kpi)] });
@@ -2561,26 +2730,29 @@ function pmTreeFilter(nodes, q, st){
 }
 function pmTreeRow(n, depth, d, filtering){
   const kids = n.children || [], open = filtering || !_pmTree.closed[n.key];
-  const tog = kids.length ? `<button class="pm-tw" onclick="event.stopPropagation();pmTreeToggle('${n.key}')" aria-label="${open?'접기':'펼치기'}">${open ? '▼' : '▶'}</button>` : `<span class="pm-tw">${depth > 0 ? '•' : ''}</span>`;
+  const tog = kids.length ? `<button class="pm-tw" onclick="event.stopPropagation();pmTreeToggle('${n.key}')" aria-label="${open?'접기':'펼치기'}">${open ? PM_SVG.down : PM_SVG.right}</button>` : `<span class="pm-tw">${depth > 0 ? '<i class="lb-dot"></i>' : ''}</span>`;
   const sub = open ? kids.map(c=>pmTreeRow(c, depth + 1, d, filtering)).join('') : '';
   if(n.kind === 'group') return `<div class="pm-tr pm-tr-grp" onclick="pmTreeToggle('${n.key}')">${tog}<b>${escapeHtml(n.title)}</b></div>${sub}`;
+  if(n.kind === 'mine') return (n.children || []).map(c=>pmTreeRow(c, 0, d, filtering)).join(''); // 내 목표 탭: 내 이름 묶음 줄 없이 바로 KPI부터
   const pad = `style="padding-left:${depth * 20}px"`;
   if(n.kind === 'org'){
     const o = n.o;
-    return `<div class="pm-tr"><div class="pm-tt" ${pad}>${tog}<span class="pm-lv pm-lv-${o.level}" style="margin:0">${PM_LEVEL[o.level]}</span><b class="t" title="${escapeHtml(o.title)}">${escapeHtml(o.title)}</b></div>
-      <div class="c-ap pm-ap" style="color:var(--gray)">-</div><div class="c-dept">${escapeHtml(n.dept || '-')}</div><div class="c-own" style="color:var(--gray)">-</div>
+    return `<div class="pm-tr"><div class="pm-tt" ${pad}>${tog}<span class="pm-ic">${PM_SVG.target}</span><b class="t" title="${escapeHtml(o.title)}">${escapeHtml(o.title)}</b></div>
+      <div class="c-ap"></div><div class="c-tag"><span class="lb-chip lb-chip-org">${PM_LEVEL[o.level]} 목표</span></div><div class="c-dept">${escapeHtml(n.dept || '-')}</div><div class="c-own" style="color:var(--gray)">-</div>
       <div>${pmSBar(o.progress, null)}</div><div class="c-act"></div></div>${sub}`;
   }
   const g = n.g, mode = g.progress_mode || 'metric', st = d.sheet?.status;
-  const ap = d.change?.status === 'pending' ? ['변경 승인 대기', '#F59E0B'] : st === 'approved' ? ['승인 완료', '#10B981'] : st === 'submitted' ? ['승인 대기 중', '#F59E0B'] : ['승인 요청 전', '#9CA3AF'];
-  const icon = n.kind === 'task' ? '<span class="pm-ic" title="핵심 과제">⚑</span>' : `<span class="pm-kind pm-kind-${g.kind||'business'}" style="margin:0">${g.kind==='ai'?'AI':'KPI'}</span>`;
+  const ap = d.change?.status === 'pending' ? ['변경 승인 대기', 'wait'] : st === 'approved' ? ['승인 완료', 'ok'] : st === 'submitted' ? ['승인 대기 중', 'wait'] : ['승인 요청 전', 'none'];
+  const icon = n.kind === 'task' ? `<span class="pm-ic" title="핵심 과제">${PM_SVG.flag}</span>` : `<span class="pm-ic" title="목표">${PM_SVG.target}</span>`;
+  const kind = n.kind === 'task' ? ((d.goals||[]).find(x=>x.id===g.parent_goal_id)?.kind || 'business') : (g.kind || 'business');
   const canCk = d.canCheckin && (n.kind === 'task' || mode !== 'children');
   return `<div class="pm-tr pm-tr-click ${_pmPanel?.goalId===g.id?'pm-tr-sel':''}" onclick="pmOpenPanel(${g.id}${d._email ? `,null,'${escapeHtml(d._email)}'` : ''})">
-    <div class="pm-tt" ${pad}>${tog}${icon}<b class="t" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</b>${n.kind === 'kpi' && g.weight ? `<span class="w">${g.weight}%</span>` : ''}</div>
-    <div class="c-ap pm-ap"><i style="background:${ap[1]}"></i>${ap[0]}</div><div class="c-dept">${escapeHtml(n.dept || '-')}</div>
+    <div class="pm-tt ${n.kind === 'task' ? 'lb-task' : ''}" ${pad}>${tog}${icon}<b class="t" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</b>${n.kind === 'kpi' && g.weight ? `<span class="w">${g.weight}%</span>` : ''}</div>
+    <div class="c-ap"><span class="lb-ap lb-ap-${ap[1]}" title="${ap[0]}">${ap[1] === 'ok' ? PM_SVG.check : ''}</span></div>
+    <div class="c-tag"><span class="lb-chip lb-chip-${kind}">${kind === 'ai' ? 'AI KPI' : '사업 KPI'}</span></div><div class="c-dept">${escapeHtml(n.dept || '-')}</div>
     <div class="c-own"><span class="pm-av" title="${escapeHtml(n.owner)}">${escapeHtml(String(n.owner || '').replace(/[A-Za-z0-9]+$/, '').slice(-2))}</span></div>
-    <div>${mode === 'none' ? `<div class="pm-pc">${pmStateChip(g.state)}<span class="pm-meta">진척도 없음</span></div>` : pmSBar(g.progress_pct, g.state || 'not_started')}</div>
-    <div class="c-act">${canCk ? `<button class="btn btn-sm pm-btn-ghost" onclick="event.stopPropagation();pmStartCheckin(${g.id})">체크인</button>` : ''}</div></div>${sub}`;
+    <div>${mode === 'none' ? `<div class="lb-prog"><b>-</b><span class="lb-pst">${(PM_STATE[g.state]||PM_STATE.not_started)[0]}</span></div>` : pmSBar(g.progress_pct, g.state || 'not_started')}</div>
+    <div class="c-act"><button class="lb-more" onclick="event.stopPropagation();pmRowMenu(event,${g.id},${canCk ? 1 : 0}${d._email ? `,'${escapeHtml(d._email)}'` : ''})" aria-label="더보기">${PM_SVG.more}</button></div></div>${sub}`;
 }
 function pmTreeBody(d){
   if(_pmTree.tab === 'tm' && pmTreeTabs().tm) return pmTeamBody(d);
@@ -2590,22 +2762,48 @@ function pmTreeBody(d){
   if(!nodes.length) return `<div class="pm-tbl-empty">${q || st ? '조건에 맞는 목표가 없습니다.' : _pmTree.tab === 'team' ? '우리 팀 목표가 아직 없습니다. 팀장이 팀 목표를 올리면 여기에 보입니다.' : '목표가 없습니다.'}</div>`;
   return nodes.map(n=>pmTreeRow(n, 0, d, !!(q || st))).join('');
 }
+// 목표 화면 선 아이콘(레몬베이스 결) — 이모지 대신
+const PM_SVG = (() => {
+  const i = (p, w = 16) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  return {
+    target: i('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M16 5h3v3"/>'),
+    flag: i('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+    down: i('<path d="M7 10l5 5 5-5"/>', 14), right: i('<path d="M10 7l5 5-5 5"/>', 14),
+    check: i('<path d="M7 12.5l3.2 3L17 9"/>', 12),
+    more: i('<circle cx="12" cy="5.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="12" cy="18.5" r=".9" fill="currentColor"/>', 18),
+    search: i('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', 16),
+    cal: i('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', 16),
+    x: i('<path d="M6 6l12 12M18 6L6 18"/>', 20),
+    close2: i('<path d="M6 7l5 5-5 5M13 7l5 5-5 5"/>', 18),
+    swap: i('<path d="M7 7h11l-3-3M17 17H6l3 3"/>', 16),
+    inbox: i('<path d="M4 13l2.5-7h11L20 13v5a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M4 13h5l1 2h4l1-2h5"/>', 40),
+  };
+})();
+// 목표 줄 ⋮ 메뉴(체크인·자세히 보기) — 화면을 다시 그리지 않고 띄웠다 닫음
+function pmRowMenu(e, id, canCk, email){
+  const old = document.getElementById('lb-rowmenu'); if(old){ old.remove(); if(old.dataset.id === String(id)) return; }
+  const r = e.currentTarget.getBoundingClientRect(), m = document.createElement('div');
+  m.id = 'lb-rowmenu'; m.className = 'lb-menu'; m.dataset.id = id;
+  const open = email ? `pmOpenPanel(${id},null,'${email}')` : `pmOpenPanel(${id})`;
+  m.innerHTML = (canCk ? `<button onclick="document.getElementById('lb-rowmenu')?.remove();pmStartCheckin(${id})">체크인 하기</button>` : '') + `<button onclick="document.getElementById('lb-rowmenu')?.remove();${open}">자세히 보기</button>`;
+  m.style.top = (r.bottom + 4) + 'px'; m.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  document.body.appendChild(m);
+}
+document.addEventListener('click', e => { if(!e.target.closest('#lb-rowmenu,.lb-more')) document.getElementById('lb-rowmenu')?.remove(); });
+window.addEventListener('scroll', () => document.getElementById('lb-rowmenu')?.remove(), true);
 function pmTreeHtml(d){
   return `
-<div class="content-block">
-  <div class="pm-ttabs" role="tablist">${Object.entries(pmTreeTabs()).map(([k,l])=>`<button type="button" role="tab" class="${_pmTree.tab===k?'on':''}" onclick="pmTreeSet('tab','${k}')">${l}</button>`).join('')}</div>
-  <div class="pm-filters">
+<div class="lb-list">
+  <div class="pm-ttabs lb-tabs" role="tablist">${Object.entries(pmTreeTabs()).map(([k,l])=>`<button type="button" role="tab" class="${_pmTree.tab===k?'on':''}" onclick="pmTreeSet('tab','${k}')">${l}</button>`).join('')}</div>
+  <div class="pm-filters lb-filters">
+    <label class="lb-search">${PM_SVG.search}<input type="search" placeholder="목표 검색" value="${escapeHtml(_pmTree.q)}" oninput="pmTreeSet('q',this.value)"></label>
     <select onchange="pmTreeSet('st',this.value)" aria-label="진행 상황" ${_pmTree.tab==='tm' ? 'disabled title="팀원 목표 탭에서는 검색만 쓸 수 있습니다"' : ''}><option value="">진행 상황 전체</option>${PM_STATE_ORDER.map(s=>`<option value="${s}" ${_pmTree.st===s?'selected':''}>${PM_STATE[s][0]}</option>`).join('')}</select>
-    <input type="search" placeholder="🔍 목표 검색" value="${escapeHtml(_pmTree.q)}" oninput="pmTreeSet('q',this.value)">
     <span style="flex:1"></span>
     <span class="pm-meta" style="display:flex;align-items:center;gap:8px;min-width:200px">내 전체 진척도 <span style="flex:1;min-width:80px">${pmBar(d.progress)}</span><b style="color:var(--dark)">${d.progress == null ? '-' : d.progress + '%'}</b></span>
   </div>
-  <div class="pm-tr pm-th"><div>목표</div><div class="c-ap">승인 상태</div><div class="c-dept">담당 조직</div><div class="c-own">담당자</div><div>진척도</div><div class="c-act"></div></div>
+  <div class="pm-tr pm-th"><div>목표</div><div class="c-ap"></div><div class="c-tag">태그</div><div class="c-dept">담당 조직</div><div class="c-own">담당자</div><div>진척도</div><div class="c-act"></div></div>
   <div id="pm-tree-body">${pmTreeBody(d)}</div>
-  <div class="pm-actions" style="justify-content:space-between;align-items:center;margin-top:10px">
-    <span class="pm-meta">목표를 누르면 진척 그래프·체크인·코멘트·변경 내역을 볼 수 있습니다. 체크인은 한 달에 한 번 이상 권장. 내 전체 진척도는 가중치 반영(목표별 100% 상한).</span>
-    ${d.canChange ? `<button class="btn btn-sm pm-btn-ghost" onclick="pmStartChange()">목표 변경 요청</button>` : ''}
-  </div>
+  <div class="lb-foot">목표를 누르면 진척 그래프·체크인·코멘트·변경 내역을 볼 수 있습니다. 체크인은 한 달에 한 번 이상 권장. 내 전체 진척도는 가중치 반영(목표별 100% 상한).</div>
 </div>`;
 }
 
@@ -2642,17 +2840,17 @@ function pmPanelHtml(d){
   const tags = `<div class="pm-tags"><span class="pm-tag">${isTask ? '핵심 과제' : '목표'}</span><span class="pm-tag" style="color:${st[1]};background:${st[2]}">${g.state==='in_progress'?'↗ ':''}${st[0]}</span><span class="pm-tag" style="color:#047857;background:#ECFDF5">승인 완료</span><span class="pm-tag ${kind==='ai'?'pm-tag-ai':'pm-tag-biz'}">${kind==='ai'?'AI KPI':'사업 KPI'}</span></div>`;
   const view = `
     ${pmPanelMeasure(g, d)}
-    <div class="pm-dr-btns">${d.canCheckin ? `<button class="btn btn-primary btn-sm" onclick="pmStartCheckin(${g.id})">체크인 하기</button>` : ''}<button class="btn btn-sm pm-btn-ghost" onclick="_pmPanel.tab='comment';render();setTimeout(()=>document.getElementById('pm-cm-in')?.focus(),0)">코멘트 달기</button></div>
+    <div class="pm-dr-btns">${d.canCheckin ? `<button class="lb-sbtn lb-sbtn-pri" onclick="pmStartCheckin(${g.id})">체크인</button>` : ''}<button class="lb-sbtn" onclick="_pmPanel.tab='comment';render();setTimeout(()=>document.getElementById('pm-cm-in')?.focus(),0)">코멘트</button></div>
     <div class="pm-props">
-      <div><span>👤 담당자</span><b>${escapeHtml(d.employee?.name || '')}</b></div>
-      <div><span>🏢 담당 조직</span><b>${escapeHtml(d.employee?.dept || d.sheet?.dept || '-')}</b></div>
-      <div><span>👁 공개 범위</span><b>리더 공개 <em class="pm-meta">(본인·팀장·실장·관리자)</em></b></div>
-      <div><span>🎯 상위 목표</span><b>${isTask ? `<a href="#" onclick="event.preventDefault();pmOpenPanel(${kpi?.id})">${escapeHtml(kpi?.title || '')}</a><div class="pm-meta">${kpi?.progress_pct != null ? '진척도 ' + kpi.progress_pct + '%' : ''}</div>` : parent ? `${escapeHtml(pmOrgTitle(parent.id))}${parent.progress != null ? `<div class="pm-meta">진척도 ${parent.progress}%</div>` : ''}` : '-'}</b></div>
-      <div><span>📅 기간</span><b>${g.starts_on ? `${escapeHtml(g.starts_on)} ~ ${escapeHtml(g.ends_on || '')}` : '-'}</b></div>
-      ${isTask ? (g.contrib != null ? `<div><span>⚖️ 기여도</span><b>${g.contrib}%</b></div>` : '') : `<div><span>⚖️ 가중치</span><b>${g.weight}%</b></div>`}
-      <div><span>📐 진척도 방식</span><b>${isTask ? (PM_TMODES[mode] || mode) : (PM_MODES[mode] || mode)}</b></div>
-      ${g.criteria ? `<div><span>📏 평가 기준</span><b class="pm-pre">${escapeHtml(g.criteria)}</b></div>` : ''}
-      ${g.description ? `<div><span>📝 상세 설명</span><b class="pm-pre">${escapeHtml(g.description)}</b></div>` : ''}
+      <div><span>담당자 (1명)</span><b class="lb-person"><i class="pm-av">${escapeHtml(String(d.employee?.name || '').replace(/[A-Za-z0-9]+$/, '').slice(-2))}</i>${escapeHtml(d.employee?.name || '')}</b></div>
+      <div><span>담당 조직</span><b>${escapeHtml(d.employee?.dept || d.sheet?.dept || '-')}</b></div>
+      <div><span>공개 범위</span><b>리더 공개 <em class="pm-meta">(본인·팀장·실장·관리자)</em></b></div>
+      <div><span>상위 목표</span><b>${isTask ? `<a href="#" onclick="event.preventDefault();pmOpenPanel(${kpi?.id})">${escapeHtml(kpi?.title || '')}</a><div class="pm-meta">${kpi?.progress_pct != null ? '진척도 ' + kpi.progress_pct + '%' : ''}</div>` : parent ? `${escapeHtml(pmOrgTitle(parent.id))}${parent.progress != null ? `<div class="pm-meta">진척도 ${parent.progress}%</div>` : ''}` : '-'}</b></div>
+      <div><span>기간</span><b>${g.starts_on ? `${escapeHtml(g.starts_on)} ~ ${escapeHtml(g.ends_on || '')}` : '-'}</b></div>
+      ${isTask ? (g.contrib != null ? `<div><span>기여도</span><b>${g.contrib}%</b></div>` : '') : `<div><span>가중치</span><b>${g.weight}%</b></div>`}
+      <div><span>진척도 방식</span><b>${isTask ? (PM_TMODES[mode] || mode) : (PM_MODES[mode] || mode)}</b></div>
+      ${g.criteria ? `<div><span>평가 기준</span><b class="pm-pre">${escapeHtml(g.criteria)}</b></div>` : ''}
+      ${g.description ? `<div><span>상세 설명</span><b class="pm-pre">${escapeHtml(g.description)}</b></div>` : ''}
     </div>`;
   const stateOpts = PM_STATE_ORDER.map(k=>`<button type="button" class="pm-st-opt ${ck?.state===k?'on':''}" onclick="pmCkState('${k}')"><i style="background:${PM_STATE[k][3]}"></i>${PM_STATE[k][0]}</button>`).join('');
   let measureIn = '';
@@ -2714,12 +2912,11 @@ function pmPanelHtml(d){
   requestAnimationFrame(()=>{ const b = document.querySelector('.pm-dr-body'); if(b && _pmDrY) b.scrollTop = _pmDrY; });
   const bigBar = mode === 'none' ? '' : `<div class="pm-dr-prog"><div class="pm-bar pm-bar-lg"><div style="width:${Math.min(Math.max(p||0,0),100)}%"></div></div><b>${p == null ? '-' : p + '%'}</b><span class="pm-info-i" title="${mode === 'children' ? '핵심 과제 진척도의 (기여도) 평균' : mode === 'manual' ? '정성 목표: 체크인 때 입력한 진척 %' : '지표마다 (현재 − 시작) ÷ (목표 − 시작), 지표가 여럿이면 (기여도) 평균. 진척도를 직접 수정하면 그 값'}">ⓘ</span></div>`;
   return `
-<div class="pm-ov" onclick="pmClosePanel()"></div>
-<aside class="pm-drawer" role="dialog" aria-label="목표 상세">
-  <div class="pm-dr-top"><button class="pm-dr-x" onclick="pmClosePanel()" title="닫기 (Esc)">»</button>${isTask ? `<button class="pm-link" style="margin-left:6px" onclick="pmOpenPanel(${kpi?.id})">← ${escapeHtml(kpi?.title || '상위 목표')}</button>` : ''}</div>
+<aside class="pm-drawer lb-panel" role="dialog" aria-label="목표 상세">
+  <div class="pm-dr-top"><button class="pm-dr-x" onclick="pmClosePanel()" title="닫기 (Esc)" aria-label="닫기">${PM_SVG.close2}</button>${isTask ? `<button class="pm-link" style="margin-left:6px" onclick="pmOpenPanel(${kpi?.id})">← ${escapeHtml(kpi?.title || '상위 목표')}</button>` : ''}</div>
   <div class="pm-dr-body" onscroll="_pmDrY=this.scrollTop">
     ${tags}
-    <h2 class="pm-dr-title">${isTask ? '⚑ ' : ''}${escapeHtml(g.title)}</h2>
+    <h2 class="pm-dr-title">${escapeHtml(g.title)}</h2>
     ${bigBar}
     ${mode === 'none' ? '' : pmChart(g, cks, c)}
     ${ck ? form : view + tabs}
@@ -2830,20 +3027,20 @@ function renderGoals(user){
   const notice = (_pmNotice && Date.now() < _pmNotice.until) ? `<div class="pm-notice pm-notice-${_pmNotice.type}">${escapeHtml(_pmNotice.text)}</div>` : '';
   if(_pmSheet.error) return `${notice}<div class="content-block">${escapeHtml(_pmSheet.error)}</div>`;
   const d = _pmSheet, c = d.cycle;
-  if(!c) return `<div class="page-head"><div class="page-title">🎯 내 목표</div></div><div class="content-block">지금 진행 중인 목표 수립이 없습니다.</div>`;
+  if(!c) return `<div class="lb-head"><h1 class="lb-title">내 목표</h1></div><div class="lb-empty">${PM_SVG.inbox}<b>지금 진행 중인 목표 수립이 없습니다.</b><span>목표 수립이 시작되면 여기에서 목표를 쓰고 진척을 기록합니다.</span></div>`;
   const st = d.sheet?.status || 'none';
   const period = (c.starts_on || c.ends_on) ? `${c.starts_on ? fmtGoalDate(c.starts_on) : ''} ~ ${c.ends_on ? fmtGoalDate(c.ends_on) : ''}` : '';
   const approverName = d.approver?.name ? `${escapeHtml(d.approver.name)}님` : '경영지원팀';
+  const headActs = st === 'approved' && d.canChange && !_pmChange ? `<button class="lb-btn" onclick="pmStartChange()">${PM_SVG.swap}목표 변경 요청</button>` : '';
   const head = `
-<div class="page-head">
-  <div class="page-title">🎯 ${escapeHtml(c.name)}</div>
-  <div class="page-sub">${period ? `작성 기간 ${period} · ` : ''}${c.status==='closed' ? '작성 기간이 끝났습니다 · ' : ''}${c.status==='pilot' ? '시범 운영 · ' : ''}승인자 ${approverName}</div>
+<div class="lb-head"><h1 class="lb-title">${escapeHtml(c.name)}</h1><div class="lb-acts">${headActs}</div></div>
+<div class="lb-sub"><span class="pm-badge pm-badge-${st}">${PM_STATUS[st]}</span>
+  <span>승인자 ${approverName}</span>
+  ${period ? `<span>작성 기간 ${period}</span>` : ''}${c.status==='closed' ? '<span>작성 기간이 끝났습니다</span>' : ''}${c.status==='pilot' ? '<span>시범 운영</span>' : ''}
+  ${d.sheet?.submitted_at ? `<span>제출 ${fmtGoalDate(d.sheet.submitted_at.slice(0,10))}</span>` : ''}
+  ${st==='approved' && d.sheet?.decided_at ? `<span>승인 ${fmtGoalDate(d.sheet.decided_at.slice(0,10))}</span>` : ''}
 </div>
-${notice}
-<div class="pm-status-row"><span class="pm-badge pm-badge-${st}">${PM_STATUS[st]}</span>
-  ${d.sheet?.submitted_at ? `<span class="pm-meta">제출 ${fmtGoalDate(d.sheet.submitted_at.slice(0,10))}</span>` : ''}
-  ${st==='approved' && d.sheet?.decided_at ? `<span class="pm-meta">승인 ${fmtGoalDate(d.sheet.decided_at.slice(0,10))}</span>` : ''}
-</div>`;
+${notice}`;
 
   if(!d.eligible && !d.sheet){
     return head + `<div class="content-block">이번 목표 수립 대상이 아닙니다. 대상이어야 한다면 경영지원팀에 알려 주세요.</div>`;
@@ -2908,7 +3105,7 @@ ${notice}
     const op = d.openPeriod;
     const ckb = goals.filter(g=>g.parent_goal_id || g.progress_mode !== 'children'); // 체크인 대상(과제 + 하위 과제로 계산이 아닌 KPI)
     const doneN = op ? ckb.filter(g=>(d.checkins||[]).some(k=>k.goal_id===g.id && k.period_id===op.id && !k.auto)).length : 0;
-    const periodBox = op ? `<div class="pm-period"><div><b>📌 ${escapeHtml(op.name)}</b>${op.ends_on ? ` · ${fmtGoalDate(op.ends_on)}까지` : ''}<div class="pm-meta" style="margin-top:2px">이 기간 안에 KPI마다 한 번 이상 체크인해 주세요. 체크인은 기간과 상관없이 언제든 할 수 있습니다.</div></div><span class="pm-badge ${doneN===ckb.length?'pm-badge-approved':'pm-badge-draft'}">${ckb.length}개 중 ${doneN}개 완료</span></div>` : '';
+    const periodBox = op ? `<div class="lb-period">${PM_SVG.cal}<b>${escapeHtml(op.name)}</b>${op.ends_on ? `<span>${fmtGoalDate(op.ends_on)}까지 KPI마다 한 번 이상 체크인해 주세요</span>` : ''}<span class="lb-period-n ${doneN===ckb.length?'ok':''}">${ckb.length}개 중 ${doneN}개 완료</span></div>` : '';
     return head + weightBox + pmChangeBox(d) + periodBox + pmTreeHtml(d) + pmPanelHtml((_pmPanel?.email && _pmTeam?.sheets?.[_pmPanel.email] && _pmTeam.sheets[_pmPanel.email] !== 'loading' && !_pmTeam.sheets[_pmPanel.email].error) ? _pmTeam.sheets[_pmPanel.email] : d);
   }
 
@@ -3022,15 +3219,39 @@ async function prLoadList(){
   _prList = ok ? data : { error: data.error || '리뷰 목록을 불러오지 못했습니다.' };
   render();
 }
+// 리뷰 표(레몬베이스 '리뷰' 목록): 카테고리 · 리뷰 · 단계 · 기간. 줄을 누르면 그 리뷰의 '작성할 리뷰'가 아래에 나온다
+let _prQ = '', _prShowDone = false;
+function prPhase(c){
+  const t = pmKstToday(), in_ = (a, b) => a && b && t >= a && t <= b;
+  if(c.status === 'closed') return ['종료', 'done'];
+  if(c.result_open) return ['결과 공개', 'res'];
+  if(in_(c.self_from, c.self_to)) return ['본인평가', 'self'];
+  if(in_(c.d1_from, c.d1_to)) return ['1차 평가', 'd1'];
+  if(in_(c.d2_from, c.d2_to)) return ['2차 평가', 'd2'];
+  if(c.self_from && t < c.self_from) return ['준비', 'ready'];
+  return ['진행 중', 'self'];
+}
+function prCycleRowsHtml(cs, curId){
+  const q = _prQ.trim().toLowerCase();
+  const rows = cs.filter(x => (_prShowDone || x.status !== 'closed' || x.id === curId) && (!q || String(x.name).toLowerCase().includes(q)));
+  if(!rows.length) return `<div class="lb-empty lb-empty-sm" style="border:0">${PM_SVG.inbox}<span>${q ? '조건에 맞는 리뷰가 없습니다.' : '진행 중인 리뷰가 없습니다.'}</span></div>`;
+  return rows.map(x => { const ph = prPhase(x), a = x.self_from || x.d1_from, b = x.d2_to || x.d1_to || x.self_to;
+    return `<div class="lb-cy-tr ${x.id === curId ? 'on' : ''}" onclick="prSetCycle(${x.id})"><div><span class="lb-chip lb-chip-org">${prIsConv(x) ? '전환 심사' : '정기 리뷰'}</span></div><div class="lb-cy-nm">${escapeHtml(x.name)}</div><div><span class="lb-ph lb-ph-${ph[1]}">${ph[0]}</span></div><div class="lb-cy-d">${a || b ? `${a || ''} ~ ${b || ''}` : '-'}</div></div>`; }).join('');
+}
+function prCycleTblHtml(cs, curId){
+  return `<div class="lb-filters pm-filters"><label class="lb-search">${PM_SVG.search}<input type="search" placeholder="리뷰 검색" value="${escapeHtml(_prQ)}" oninput="_prQ=this.value;document.getElementById('lb-cy-rows').innerHTML=prCycleRowsHtml(prCycles(),${curId || 'null'})"></label><span style="flex:1"></span>
+    <label class="lb-tog"><input type="checkbox" ${_prShowDone ? 'checked' : ''} onchange="_prShowDone=this.checked;document.getElementById('lb-cy-rows').innerHTML=prCycleRowsHtml(prCycles(),${curId || 'null'})"><i></i>종료된 리뷰 보기</label></div>
+  <div class="lb-cy"><div class="lb-cy-tr lb-cy-th"><div>카테고리</div><div>리뷰</div><div>단계</div><div>기간</div></div><div id="lb-cy-rows">${prCycleRowsHtml(cs, curId)}</div></div>`;
+}
 function prSetCycle(id){ _prCycleId = Number(id); _prList = null; render(); }
 
 function renderReviews(user){
   if(_prMe === null){ prLoadMe(); return `<div class="content-block"><div class="loading"><div class="spinner"></div></div></div>`; }
   if(_prList === null){ prLoadList(); return `<div class="content-block"><div class="loading"><div class="spinner"></div></div></div>`; }
-  if(_prList.error) return `<div class="page-head"><div class="page-title">🧾 내 리뷰</div></div><div class="content-block">${escapeHtml(_prList.error)}</div>`;
+  if(_prList.error) return `<div class="lb-head"><h1 class="lb-title">리뷰</h1></div><div class="pm-notice pm-notice-error">${escapeHtml(_prList.error)}</div>`;
   const d = _prList, c = d.cycle, cs = prCycles(), conv = prIsConv(c);
-  if(!c) return `<div class="page-head"><div class="page-title">🧾 내 리뷰</div></div><div class="content-block">지금 진행 중인 평가가 없습니다.</div>`;
-  const sel = cs.length > 1 ? `<select class="fselect" style="width:auto;min-width:220px;margin-bottom:14px" onchange="prSetCycle(this.value)">${cs.map(x => `<option value="${x.id}" ${x.id===c.id?'selected':''}>${prIsConv(x) ? '[전환 심사] ' : ''}${escapeHtml(x.name)}</option>`).join('')}</select>` : '';
+  if(!c) return `<div class="lb-head"><h1 class="lb-title">리뷰</h1></div>${prCycleTblHtml(cs, null)}`;
+  const sel = prCycleTblHtml(cs, c.id);
   const tasks = d.tasks || [];
   const row = t => {
     const label = t.kind === 'self' ? '본인평가' : `${prKindName(t.kind, c)} · ${escapeHtml(t.reviewee.name)}님`;
@@ -3038,17 +3259,14 @@ function renderReviews(user){
       ? `<button class="btn btn-sm pm-btn-ghost" onclick="prOpenReview(${c.id},'${escapeHtml(t.reviewee.email)}','${t.kind}')">보기</button>`
       : t.open ? `<button class="btn btn-sm btn-primary" onclick="prOpenReview(${c.id},'${escapeHtml(t.reviewee.email)}','${t.kind}')">${t.status === 'none' ? '작성하기' : '이어서 작성'}</button>`
       : `<span class="pm-meta">${escapeHtml(t.why || '')}</span>`;
-    return `<div class="pr-task">
+    return `<div class="pr-task lb-rv-row">
       <div class="pr-task-l"><span class="pr-chip pr-chip-${t.kind}">${PR_STEP[t.kind]}</span><div><b>${label}</b>${t.kind !== 'self' ? `<div class="pm-meta">${escapeHtml([t.reviewee.position, t.reviewee.dept].filter(Boolean).join(' · '))}</div>` : ''}</div></div>
       <div class="pr-task-r"><span class="pr-st pr-st-${t.status}">${PR_ST[t.status] || t.status}</span>${t.due ? `<span class="pm-meta">${prMD(t.due)}까지</span>` : ''}${act}</div>
       ${t.status === 'returned' && t.return_reason ? `<div class="pr-return">반려 사유: ${escapeHtml(t.return_reason)}</div>` : ''}</div>`;
   };
   const mine = tasks.filter(t => t.kind === 'self'), down = tasks.filter(t => t.kind !== 'self');
   return `
-<div class="page-head">
-  <div class="page-title">🧾 ${escapeHtml(c.name)}</div>
-  <div class="page-sub">${conv ? '정규직 전환 심사 · ' : ''}본인평가 ${prRange(c.self_from, c.self_to)} · 1차 ${prRange(c.d1_from, c.d1_to)} · 2차 ${prRange(c.d2_from, c.d2_to)}${c.status === 'closed' ? ' · 마감됐습니다' : ''}</div>
-</div>
+<div class="lb-head"><h1 class="lb-title">리뷰</h1></div>
 ${(_pmNotice && Date.now() < _pmNotice.until) ? `<div class="pm-notice pm-notice-${_pmNotice.type}">${escapeHtml(_pmNotice.text)}</div>` : ''}
 ${sel}
 ${conv ? '<div class="pr-conv-note">계약직 → 정규직 전환 심사입니다. 본인평가 → 팀장 평가·추천 → 실장 평가 순으로 진행되고, 이후 경영지원팀 심사와 대표 보고를 거쳐 결정됩니다. 점수·결과는 평가자에게 공개되지 않습니다.</div>' : ''}
@@ -3057,8 +3275,9 @@ ${down.length && d.guide?.dist ? `<div class="content-block pr-guide"><div class
   <div class="pr-dist">${['S', 'A', 'B', 'C'].map(g => `<div><b>${g}</b><span>${d.guide.dist[g][0]}~${d.guide.dist[g][1]}%</span></div>`).join('')}</div></div>` : ''}
 ${d.result?.open && d.result.target ? `<div class="content-block pr-resbox"><div><div class="sec-title" style="margin-bottom:4px">평가 결과가 공개되었습니다</div><div class="pm-meta">최종 등급과 1·2차 평가자 종합 의견을 확인할 수 있습니다.</div></div>
   <div style="display:flex;align-items:center;gap:16px">${d.result.grade ? `<div class="pr-bigg" style="width:54px;height:54px;font-size:26px">${escapeHtml(d.result.grade)}</div>` : ''}<button class="btn btn-primary btn-sm" onclick="prOpenResult()">결과 확인</button></div></div>` : ''}
-<div class="content-block">
-  <div class="sec-title">작성할 리뷰</div>
+<div class="lb-rv">
+  <div class="lb-sec-h" style="margin-top:32px"><span>${escapeHtml(c.name)} <span class="lb-rv-sub">${conv ? '정규직 전환 심사 · ' : ''}본인평가 ${prRange(c.self_from, c.self_to)} · 1차 ${prRange(c.d1_from, c.d1_to)} · 2차 ${prRange(c.d2_from, c.d2_to)}${c.status === 'closed' ? ' · 마감' : ''}</span></span></div>
+  <div class="lb-rv-th"><div>단계</div><div>대상</div><div>상태 · 기한</div></div>
   ${tasks.length ? mine.map(row).join('') + (down.length ? `<div class="pr-sep">내가 평가할 구성원 (${down.length}명)</div>` + down.map(row).join('') : '') : '<div class="pm-tbl-empty">작성할 리뷰가 없습니다. 평가 대상이 아니거나 아직 대상자 확정 전입니다.</div>'}
 </div>
 ${prRvOverlayHtml()}${prResOverlayHtml()}`;
@@ -3780,14 +3999,11 @@ function ooBoardHtml(){
   if(b === null) return `<div class="oo-empty"><div class="loading"><div class="spinner"></div></div></div>`;
   if(b.error) return `<div class="oo-empty">${escapeHtml(b.error)}<div style="margin-top:10px"><button class="btn btn-sm pm-btn-ghost" onclick="ooRefresh()">다시 시도</button></div></div>`;
   const m = b.meeting, me = ooMyEmail(), o = b.pair.other;
-  const meetOpts = (b.meetings || []).map(x => `<option value="${x.id}" ${m && x.id === m.id ? 'selected' : ''}>${ooDayFull(x.meet_on)}${x.meet_at ? ' ' + escapeHtml(x.meet_at) : ''} · ${OO_ST[x.status] || x.status}${x.agenda_n ? ` · 어젠다 ${x.agenda_n}` : ''}</option>`).join('');
-  const head = `<div class="oo-bh"><div class="oo-bh-t"><button class="oo-back-m" onclick="ooView('list')" aria-label="목록">←</button><div class="oo-av">${escapeHtml((o.name || '?').slice(0, 1))}</div><div><b style="font-size:16px">${escapeHtml(o.name)}님과의 1:1</b>${o.retired ? ' <span class="oo-tag" style="background:#FEE2E2;color:#B91C1C">퇴직</span>' : ''}<div class="pm-meta">${escapeHtml([o.position, o.dept].filter(Boolean).join(' · '))}${b.pair.recur !== 'none' ? ' · ' + OO_RECUR[b.pair.recur] + (b.pair.recur_time ? ' ' + escapeHtml(b.pair.recur_time) : '') : ''}</div></div></div>
-    <div class="oo-bh-r"><select class="fselect oo-msel" onchange="ooPickMeeting(this.value)" aria-label="미팅 선택">${meetOpts || '<option>미팅 없음</option>'}</select>
-    <button class="btn btn-sm pm-btn-ghost" onclick="ooOpenMeet('new')">+ 미팅 추가</button>
-    ${m ? `<button class="btn btn-sm pm-btn-ghost" onclick="ooPing()" title="상대에게 알림과 메일로 확인을 요청합니다">🔔 확인 요청</button>` : ''}
-    <div style="position:relative"><button class="btn btn-sm pm-btn-ghost" onclick="ooMenu()" aria-label="더보기">⋯</button>${_oo.menu ? `<div class="oo-menu">
+  const meetOptsUnused = (b.meetings || []).map(x => `<option value="${x.id}" ${m && x.id === m.id ? 'selected' : ''}>${ooDayFull(x.meet_on)}${x.meet_at ? ' ' + escapeHtml(x.meet_at) : ''} · ${OO_ST[x.status] || x.status}${x.agenda_n ? ` · 어젠다 ${x.agenda_n}` : ''}</option>`).join('');
+  const menuHtml = `<div style="position:relative"><button class="lb-more" onclick="ooMenu()" aria-label="더보기">${PM_SVG.more}</button>${_oo.menu ? `<div class="oo-menu">
       ${m ? `<button onclick="ooOpenMeet('edit')">일정 변경</button>${m.status === 'done' ? `<button onclick="ooSetStatus('scheduled')">예정으로 되돌리기</button>` : `<button onclick="ooSetStatus('done')">완료로 표시</button>`}${m.status !== 'canceled' ? `<button onclick="ooSetStatus('canceled')">이 미팅 취소</button>` : `<button onclick="ooSetStatus('scheduled')">취소 되돌리기</button>`}` : ''}
-      <button onclick="ooOpenMeet('recur')">반복 설정</button><button onclick="ooRefresh()">새로고침</button><button onclick="ooArchive()" style="color:#B91C1C">1:1 보관</button></div>` : ''}</div></div></div>`;
+      <button onclick="ooOpenMeet('recur')">반복 설정</button><button onclick="ooRefresh()">새로고침</button><button onclick="ooArchive()" style="color:#B91C1C">1:1 보관</button></div>` : ''}</div>`;
+  const head = `<div class="oob-dh"><h2>${m ? ooYmdDow(m.meet_on) + (m.meet_at ? ' ' + escapeHtml(m.meet_at) : '') : '미팅'}</h2>${m ? `<span class="oob-st oob-st-${m.status}">${OO_ST[m.status] || m.status}</span>` : ''}<span style="flex:1"></span>${menuHtml}</div>`;
   if(!m) return head + `<div class="oo-empty">아직 미팅이 없습니다.<div style="margin-top:10px"><button class="btn btn-primary btn-sm" onclick="ooOpenMeet('new')">+ 첫 미팅 추가</button></div></div>`;
   const ag = (m.agenda || []).map(a => `<div class="oo-ag ${a.done ? 'oo-done' : ''}"><label class="oo-chk"><input type="checkbox" ${a.done ? 'checked' : ''} onchange="ooToggleAg(${a.id}, this.checked)"></label>
     <div class="oo-ag-b"><div class="oo-ag-t"><span class="oo-who ${a.mine ? 'oo-me' : ''}">${escapeHtml(a.author_name)}</span>${a.carried ? '<span class="oo-tag">지난 어젠다</span>' : ''}<span class="oo-ag-text">${escapeHtml(a.text)}</span></div>${faSavedHtml(a.files, 'oo')}
@@ -3797,19 +4013,19 @@ function ooBoardHtml(){
   const rte = (w, label, html, hint) => `<div class="oo-memo"><div class="oo-memo-h"><b>${label}</b><span class="pm-meta">${hint}</span><span class="oo-tools"><button onclick="ooRte('${w}','bold')"><b>B</b></button><button onclick="ooRte('${w}','italic')"><i>I</i></button><button onclick="ooRte('${w}','insertUnorderedList')">• 목록</button></span><span id="oo-sv-${w}" class="pm-meta oo-sv">${escapeHtml(_oo.saving[w] || '')}</span></div>
     <div id="oo-memo-${w}" class="oo-rte" contenteditable="true" oninput="ooMemoInput('${w}')" onpaste="ooPaste(event)" data-ph="내용을 입력하세요. 1초 뒤 자동으로 저장됩니다.">${pmSafeHtml(html)}</div></div>`;
   return head + `${m.status !== 'scheduled' ? `<div class="oo-note">${m.status === 'done' ? '완료된 미팅입니다.' : '취소된 미팅입니다.'}</div>` : ''}
-  <div class="oo-sec"><div class="oo-sec-h">어젠다 <span class="pm-meta">${(m.agenda || []).filter(a => a.done).length}/${(m.agenda || []).length} 완료</span></div>
+  <div class="oo-sec"><div class="oo-sec-h">미팅 어젠다 <span class="pm-meta">${(m.agenda || []).filter(a => a.done).length}/${(m.agenda || []).length} 완료</span></div>
     ${ag || '<div class="pm-tbl-empty">아직 어젠다가 없습니다. 아래에서 추가해 보세요.</div>'}
     <div class="oo-add"><input id="oo-ag-in" class="finput" placeholder="어젠다를 입력하고 Enter" value="${escapeHtml(_oo.draft.ag)}" oninput="ooDraft('ag', this.value)" onkeydown="if(event.key==='Enter')ooAddAg()" maxlength="500"><button class="btn btn-primary btn-sm" onclick="ooAddAg()">추가</button></div>
     ${faBarHtml('ooag')}
     <div class="oo-chips">${OO_SUGGEST.map(s => `<button class="oo-chip" onclick="ooAddAg('${escapeHtml(s)}')">+ ${escapeHtml(s)}</button>`).join('')}</div></div>
-  ${rte('s', '공유 메모', _oo.memo.s ?? m.shared_memo, '두 사람 모두 보고 고칠 수 있습니다')}
-  <div class="oo-memo-files">${faSavedHtml(m.files, 'oo')}${faBarHtml('oomemo')}</div>
-  ${rte('p', '비공개 메모', _oo.memo.p ?? m.private_memo, '나만 볼 수 있습니다')}`;
+  <div class="oob-mtabs"><button class="${_oo.memoTab === 'p' ? '' : 'on'}" data-w="s" onclick="ooMemoTab('s')">공유 메모</button><button class="${_oo.memoTab === 'p' ? 'on' : ''}" data-w="p" onclick="ooMemoTab('p')">비공개 메모</button></div>
+  <div class="oob-mp ${_oo.memoTab === 'p' ? '' : 'on'}" data-w="s">${rte('s', '공유 메모', _oo.memo.s ?? m.shared_memo, '두 사람 모두 보고 고칠 수 있습니다')}<div class="oo-memo-files">${faSavedHtml(m.files, 'oo')}${faBarHtml('oomemo')}</div></div>
+  <div class="oob-mp ${_oo.memoTab === 'p' ? 'on' : ''}" data-w="p">${rte('p', '비공개 메모', _oo.memo.p ?? m.private_memo, '나만 볼 수 있습니다')}</div>`;
 }
 function ooSideHtml(){
   const b = _oo.board; if(!b || b.error) return '';
   const me = ooMyEmail(), o = b.pair.other, today = pmKstToday();
-  const tabs = `<div class="pr-rtabs"><button class="${_oo.tab === 'act' ? 'on' : ''}" onclick="ooTab('act')">액션 아이템</button><button class="${_oo.tab === 'ref' ? 'on' : ''}" onclick="ooTab('ref')">참고 정보</button></div>`;
+  const tabs = `<div class="pr-rtabs"><button class="${_oo.tab === 'act' ? 'on' : ''}" onclick="ooTab('act')">액션 아이템</button><button class="${_oo.tab === 'ref' ? 'on' : ''}" onclick="ooTab('ref')">목표</button></div>`;
   if(_oo.tab === 'ref'){
     const g = b.ref?.goals || [];
     return tabs + (g.length ? `<div class="pm-meta" style="margin:6px 0 10px">${escapeHtml(o.name)}님의 목표${b.ref.cycle ? ' · ' + escapeHtml(b.ref.cycle.name) : ''}</div>` + g.map(x => `<div class="pr-refcard"><div class="pr-refcard-h">${escapeHtml(x.title)} <span class="pm-meta">${x.weight}%</span></div><div class="pr-prog">${pmBar(x.progress_pct, x.state)}<b>${x.progress_pct == null ? '-' : x.progress_pct + '%'}</b>${pmStateChip(x.state)}</div></div>`).join('')
@@ -3825,25 +4041,61 @@ function ooSideHtml(){
     <button class="btn btn-primary btn-sm" style="margin-top:8px;width:100%" onclick="ooAddAction()">추가</button></div>
     ${done.length ? `<div class="pr-sep" style="margin-top:14px">완료 (${done.length})</div>${done.map(row).join('')}` : ''}`;
 }
+const ooYmdDow = d => { if(!d) return ''; const x = new Date(String(d).slice(0,10) + 'T00:00:00Z'); return `${String(d).slice(0,10)} (${OO_DOW[x.getUTCDay()]})`; };
+const ooMdDow = d => { if(!d) return ''; const x = new Date(String(d).slice(0,10) + 'T00:00:00Z'); return `${String(d).slice(5,10)} (${OO_DOW[x.getUTCDay()]})`; };
+function ooAvHtml(name, cls = ''){ return `<span class="oob-av ${cls}">${escapeHtml(String(name || '?').replace(/[A-Za-z0-9]+$/, '').slice(-2) || '?')}</span>`; }
+function ooCloseBoard(){ ooFlush(); delete _fa.ooag; delete _fa.oomemo; _oo.pairId = null; _oo.meetingId = null; _oo.board = null; _oo.bkey = ''; _oo.menu = false; _oo.view = 'board'; _oo.memo = { s:null, p:null }; render(); }
+function ooMemoTab(w){ _oo.memoTab = w; document.querySelectorAll('.oob-mtabs button,.oob-mp').forEach(el => el.classList.toggle('on', el.dataset.w === w)); }
+function ooListQ(v){ _oo.q = v; const el = document.getElementById('oob-rows'); if(el) el.innerHTML = ooRowsHtml(); }
+function ooRowsHtml(){
+  const q = String(_oo.q || '').trim().toLowerCase(), today = pmKstToday();
+  const ps = (_oo.me?.pairs || []).filter(p => !q || [p.other.name, p.other.dept, p.other.position].join(' ').toLowerCase().includes(q));
+  if(!ps.length) return `<div class="pm-tbl-empty">${q ? '조건에 맞는 1:1이 없습니다.' : '아직 1:1이 없습니다. 오른쪽 위 [1:1 미팅 생성]으로 승인권자나 팀원과 시작해 보세요.'}</div>`;
+  return ps.map(p => `<div class="oob-tr" onclick="ooSelectPair(${p.id})"><div class="oob-nm">${ooAvHtml(p.other.name)}<b>${escapeHtml(p.other.name)}</b>${p.other.retired ? '<span class="lb-chip lb-chip-org" style="color:#B91C1C;background:#FEE2E2">퇴직</span>' : ''}</div>
+    <div>${escapeHtml(p.other.dept || '-')}</div><div>${escapeHtml(p.other.position || '-')}</div>
+    <div>${p.next ? ooYmdDow(p.next.meet_on) + (p.next.meet_at ? ' ' + escapeHtml(p.next.meet_at) : '') + (p.next.meet_on === today ? ' <span class="lb-chip lb-chip-ai">오늘</span>' : '') : '<span style="color:#9AA3AD">예정 없음</span>'}</div>
+    <div>${p.last_on ? ooYmdDow(p.last_on) : '-'}</div><div>${OO_RECUR[p.recur] || '-'}</div></div>`).join('');
+}
+function ooFullHtml(){
+  const b = _oo.board, me = _oo.me, pair = (me?.pairs || []).find(p => p.id === _oo.pairId) || {}, o = b?.pair?.other || pair.other || {};
+  const m = b && !b.error ? b.meeting : null, ms = b && !b.error ? (b.meetings || []) : [];
+  const recur = b?.pair || pair, rtxt = recur.recur && recur.recur !== 'none' ? `${OO_RECUR[recur.recur]}${recur.recur_time ? ' ' + escapeHtml(recur.recur_time) : ''}` : '';
+  const left = `<div class="oob-sec"><div class="oob-sh"><b>반복 일정</b><button class="lb-sbtn" onclick="ooOpenMeet('recur')">설정</button></div><div class="oob-recur">${rtxt || '반복 일정이 없습니다.'}</div></div>
+    <div class="oob-sec"><div class="oob-sh"><b>미팅 목록</b><button class="lb-sbtn" onclick="ooOpenMeet('new')">+ 생성</button></div>
+    ${ms.map(x => `<button class="oob-mi ${m && x.id === m.id ? 'on' : ''} ${x.status !== 'scheduled' ? 'st-' + x.status : ''}" onclick="ooPickMeeting(${x.id});ooView('board')">${ooMdDow(x.meet_on)}${x.meet_at ? ` <span>${escapeHtml(x.meet_at)}</span>` : ''}${x.status !== 'scheduled' ? ` <em>${OO_ST[x.status]}</em>` : ''}</button>`).join('') || '<div class="oob-recur">아직 미팅이 없습니다.</div>'}</div>`;
+  return `<div class="oob" role="dialog" aria-label="1:1 미팅 보드">
+  <div class="oob-top"><button class="oob-x" onclick="ooCloseBoard()" aria-label="닫기 (Esc)">${PM_SVG.x}</button><b class="oob-title">${escapeHtml(o.name || '')}님과의 1:1 미팅 보드</b>${o.retired ? '<span class="lb-chip" style="color:#B91C1C;background:#FEE2E2">퇴직</span>' : ''}<span class="oob-who">${escapeHtml([o.position, o.dept].filter(Boolean).join(' · '))}</span>
+    <span style="flex:1"></span>${m ? `<button class="lb-btn" onclick="ooPing()" title="상대에게 알림과 메일로 확인을 요청합니다">${navSvg('bell', 16)}확인 요청</button>` : ''}</div>
+  ${(_oo.msg && Date.now() < _oo.msg.until) ? `<div class="pm-notice pm-notice-${_oo.msg.type}" style="margin:8px 16px 0">${escapeHtml(_oo.msg.text)}</div>` : ''}
+  <div class="oo-mtabs"><button class="${_oo.view === 'list' ? 'on' : ''}" onclick="ooView('list')">미팅 목록</button><button class="${_oo.view === 'board' ? 'on' : ''}" onclick="ooView('board')">1:1</button><button class="${_oo.view === 'side' ? 'on' : ''}" onclick="ooView('side')">참고 정보</button></div>
+  <div class="oob-grid oo-v-${_oo.view}">
+    <aside class="oo-l">${left}</aside>
+    <section class="oo-c">${ooBoardHtml()}</section>
+    <aside class="oo-r"><div class="oob-rh">참고 정보</div>${ooSideHtml()}</aside>
+  </div>
+</div>`;
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && state.page === 'oneonone' && _oo.pairId != null && !_oo.modal && !e.target.closest?.('[contenteditable],input,textarea')) ooCloseBoard(); });
 function renderOneOnOne(){
   if(_oo.me === null){ ooLoadMe(); return `<div class="content-block"><div class="loading"><div class="spinner"></div></div></div>`; }
   if(Date.now() - _oo.at > 60000 && !_oo.loading) ooLoadMe();
-  const me = _oo.me;
-  if(_oo.pairId == null && me.pairs.length && (window.innerWidth > 900 || _oo.view !== 'list')) _oo.pairId = me.pairs[0].id;
-  if(_oo.pairId != null && me.pairs.some(p => p.id === _oo.pairId) && _oo.board === null && !_oo.bLoading) ooLoadBoard();
-  const list = me.pairs.map(p => `<div class="oo-pair ${p.id === _oo.pairId ? 'on' : ''}" onclick="ooSelectPair(${p.id})"><div class="oo-av">${escapeHtml((p.other.name || '?').slice(0, 1))}</div>
-    <div class="oo-pair-b"><b>${escapeHtml(p.other.name)}</b>${p.other.retired ? ' <span class="oo-tag" style="background:#FEE2E2;color:#B91C1C">퇴직</span>' : ''}<div class="pm-meta">${escapeHtml(p.other.dept || '')} · ${p.next ? ooDay(p.next.meet_on) + (p.next.meet_at ? ' ' + escapeHtml(p.next.meet_at) : '') : '예정 없음'}${p.soon ? ' <span class="oo-dot"></span>' : ''}</div></div></div>`).join('');
-  const sel = me.pairs.some(p => p.id === _oo.pairId);
+  const me = _oo.me, today = pmKstToday();
+  const sel = _oo.pairId != null && me.pairs.some(p => p.id === _oo.pairId);
+  if(sel && _oo.board === null && !_oo.bLoading) ooLoadBoard();
+  const soon = me.soon || [];
+  const soonHtml = soon.length ? `<div class="oob-soon">${soon.slice(0, 8).map(x => { const dd = Math.round((new Date(x.meet_on + 'T00:00:00Z') - new Date(today + 'T00:00:00Z')) / 864e5);
+      return `<button class="oob-card" onclick="ooGo(${x.pair_id},${x.meeting_id})">${ooAvHtml(x.other.name)}<div><b>${escapeHtml(x.other.name)}</b><span>${ooYmdDow(x.meet_on)}${x.meet_at ? ' ' + escapeHtml(x.meet_at) : ''}</span></div><em>${dd <= 0 ? '오늘' : dd === 1 ? '내일' : 'D-' + dd}</em></button>`; }).join('')}</div>`
+    : `<div class="lb-empty lb-empty-sm">${PM_SVG.inbox}<span>5일 내 예정된 1:1 미팅이 없습니다.</span></div>`;
   return `
-<div class="page-head"><div class="page-title">🤝 1:1 미팅</div><div class="page-sub">함께 정한 어젠다와 메모를 두 사람만 볼 수 있게 기록합니다. 관리자도 내용은 볼 수 없습니다.</div></div>
-${(_oo.msg && Date.now() < _oo.msg.until) ? `<div class="pm-notice pm-notice-${_oo.msg.type}">${escapeHtml(_oo.msg.text)}</div>` : ''}
+<div class="lb-head"><h1 class="lb-title">1:1 미팅</h1><div class="lb-acts"><button class="lb-btn lb-btn-pri" onclick="ooOpenCreate()">+ 1:1 미팅 생성</button></div></div>
+<div class="lb-sub"><span>함께 정한 어젠다와 메모는 두 사람만 볼 수 있습니다. 관리자도 내용은 볼 수 없습니다.</span></div>
+${(!sel && _oo.msg && Date.now() < _oo.msg.until) ? `<div class="pm-notice pm-notice-${_oo.msg.type}">${escapeHtml(_oo.msg.text)}</div>` : ''}
 ${me.error ? `<div class="pm-notice pm-notice-error">${escapeHtml(me.error)}</div>` : ''}
-<div class="oo-mtabs"><button class="${_oo.view === 'list' ? 'on' : ''}" onclick="ooView('list')">목록</button><button class="${_oo.view === 'board' ? 'on' : ''}" onclick="ooView('board')" ${sel ? '' : 'disabled'}>1:1</button><button class="${_oo.view === 'side' ? 'on' : ''}" onclick="ooView('side')" ${sel ? '' : 'disabled'}>액션·참고</button></div>
-<div class="oo-wrap oo-v-${_oo.view}">
-  <aside class="oo-l"><button class="btn btn-primary btn-sm" style="width:100%;margin-bottom:10px" onclick="ooOpenCreate()">+ 1:1 만들기</button>${list || '<div class="pm-tbl-empty">아직 1:1이 없습니다.<br>위 버튼으로 승인권자나 팀원과 시작해 보세요.</div>'}</aside>
-  <section class="oo-c">${sel ? ooBoardHtml() : '<div class="oo-empty">왼쪽에서 1:1을 고르거나 새로 만들어 주세요.</div>'}</section>
-  <aside class="oo-r">${sel ? ooSideHtml() : ''}</aside>
-</div>${ooModalHtml()}`;
+<div class="lb-sec-h">5일 내 미팅 (${soon.length})</div>
+${soonHtml}
+<div class="lb-sec-h" style="margin-top:36px"><span>전체 미팅 리스트</span><label class="lb-search">${PM_SVG.search}<input type="search" placeholder="구성원 검색" value="${escapeHtml(_oo.q || '')}" oninput="ooListQ(this.value)"></label></div>
+<div class="oob-tbl"><div class="oob-tr oob-th"><div>이름</div><div>조직</div><div>역할</div><div>다음 미팅</div><div>최근 미팅</div><div>반복</div></div><div id="oob-rows">${ooRowsHtml()}</div></div>
+${sel ? ooFullHtml() : ''}${ooModalHtml()}`;
 }
 
 // ── 🔔 알림함(목표·평가·1:1): 폴링 없이 로그인 직후·화면 전환 때 60초가 지났으면 다시 읽음 ──
