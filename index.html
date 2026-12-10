@@ -1592,7 +1592,8 @@ function renderLayout(user, content){
       `;
   }
 
-  const typeLabel = user.role==='admin' ? '관리자' : (user.employeeType==='regular'?'정규직':'계약직');
+  // 이름 밑 정규직·계약직 표시는 뺌(2026-12-10 사용자: 직원에게 기분 좋은 정보가 아님) — 관리자 계정만 '관리자' 표시
+  const typeLabel = user.role==='admin' ? '관리자' : '';
   const impersonating = !!sessionStorage.getItem('hq_impersonating');
   document.body.classList.toggle('impersonating', impersonating);
 
@@ -1619,7 +1620,7 @@ ${impersonating ? `
     </div>
     <div class="sb-user">
       <div class="sb-user-name">${user.name}</div>
-      <div class="sb-user-type">${typeLabel}</div>
+      ${typeLabel ? `<div class="sb-user-type">${typeLabel}</div>` : ''}
       ${ntBellHtml('nt-bell')}
     </div>
     <nav class="sb-nav">${navHtml}</nav>
