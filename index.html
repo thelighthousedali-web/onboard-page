@@ -4209,6 +4209,7 @@ function ntDeepLink(){
   let link = null;
   try { link = JSON.parse(sessionStorage.getItem('hq_go') || 'null'); sessionStorage.removeItem('hq_go'); } catch(e){}
   if(link && link.page === 'desimone'){ // 드시모네몰 안내 메일 버튼(?go=desimone) → 입사 첫날 안내의 신청 칸(12-11 복지제도 안내에서 옮김)
+    _dsmScrollOnLoad = true; setTimeout(() => { _dsmScrollOnLoad = false; }, 5000); // 신청 칸이 불러오기 전엔 짧아서, 다 불러온 뒤(dsmRefresh)에 한 번 더 맞춰 내림
     nav('firstday');
     setTimeout(() => document.getElementById('dsm-block')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
     return true;
@@ -5180,9 +5181,11 @@ async function dsmLoad(email){
   _dsm = { email, at: Date.now(), rows: data || [], err: error ? (error.message || '불러오지 못했습니다') : '' };
   dsmRefresh();
 }
+let _dsmScrollOnLoad = false; // ?go=desimone 메일 버튼으로 들어왔을 때만
 function dsmRefresh(){
   const el = document.getElementById('dsm-block'); const user = DB.getCurrent();
   if(el && user) el.outerHTML = dsmBlockHtml(user);
+  if(_dsmScrollOnLoad && _dsm && !_dsm.loading){ _dsmScrollOnLoad = false; setTimeout(() => document.getElementById('dsm-block')?.scrollIntoView({ behavior: 'smooth', block: 'end' }), 50); }
 }
 function dsmBlockHtml(user){
   if(!_dsm || _dsm.email !== user.email || (!_dsm.loading && Date.now() - _dsm.at > 60000 && !_dsm.editing && !_dsm.draft)) setTimeout(() => dsmLoad(user.email), 0);
