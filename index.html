@@ -530,6 +530,10 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pr-sep{margin:16px 0 4px;font-size:12.5px;font-weight:700;color:var(--gray)}
 .pr-chip{display:inline-block;min-width:74px;text-align:center;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#F3F4F6;color:#374151}
 .pr-chip-self{background:#EFF6FF;color:#1D4ED8}.pr-chip-d1{background:#FFF7ED;color:#C2410C}.pr-chip-d2{background:#F5F3FF;color:#6D28D9}
+.pr-chip-peer,.pr-chip-peer_pick,.pr-chip-peer_approve{background:#ECFDF5;color:#047857}
+.pr-peer-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pr-peer-chip{display:inline-flex;align-items:center;gap:6px;background:#FFF1E8;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}.pr-peer-chip em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--gray)}.pr-peer-chip button{border:0;background:none;cursor:pointer;color:var(--gray);padding:0;font-size:12px}
+.pr-peer-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
 .pr-st{font-size:12.5px;font-weight:700;color:var(--gray)}.pr-st-submitted{color:#047857}.pr-st-draft{color:#C2410C}.pr-st-returned{color:#B91C1C}
 .pr-return{flex-basis:100%;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px 14px;font-size:13px;color:#B91C1C;font-weight:600}
 .pr-notice-info{background:#F3F4F6;color:#374151;border:1px solid var(--border)}
@@ -3310,8 +3314,9 @@ ${notice}`;
 // 본인평가·하향 1·2차 작성과 결과 확인. 데이터는 pr 함수만 읽고 쓴다(pr_* 테이블은 공개 키 차단). 완성 전까지 pmAllowed() 사용자에게만.
 // 작성 화면은 레몬베이스 '리뷰 작성'처럼 전체 화면: 왼쪽 단계 · 가운데 문항 · 오른쪽 참고 정보(목표·지난 리뷰).
 const PR_URL = `${SUPA_CFG.url}/functions/v1/pr`;
-const PR_KIND = { self:'본인평가', d1:'1차 평가', d2:'2차 평가' };
-const PR_STEP = { self:'셀프', d1:'하향 1차', d2:'하향 2차' };
+const PR_KIND = { self:'본인평가', d1:'1차 평가', d2:'2차 평가', peer:'동료 리뷰' };
+const PR_STEP = { self:'셀프', d1:'하향 1차', d2:'하향 2차', peer:'동료', peer_pick:'동료 고르기', peer_approve:'동료 확인' };
+const PR_PEER_ST = { proposed:'확인 대기', approved:'확정', rejected:'반려' };
 const PR_ST = { none:'작성 전', draft:'작성중', submitted:'제출 완료', returned:'반려 · 수정 필요' };
 const PR_GRADE_LIST = ['S', 'A', 'B', 'C'];
 let _prMe = null, _prMeLoading = false, _prList = null, _prCycleId = null, _prRv = null, _prBusy = false, _prRvY = 0;
@@ -3371,7 +3376,7 @@ function renderConvPage(){
   app.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#F7F8FA;padding:20px">${done ? `<div class="cvs-done"><img src="logo-vertical.png" alt="HectoQ&M" style="height:44px;margin-bottom:16px">${body}</div>` : `<div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:34px 30px;max-width:460px;width:100%;text-align:center"><img src="logo-vertical.png" alt="HectoQ&M" style="height:48px;margin-bottom:16px">${body}</div>`}</div>${_prRv ? prRvOverlayHtml() : ''}`;
   requestAnimationFrame(() => { const el = document.querySelector('.cvs-body') || document.querySelector('.pr-c'); if(el && _prRvY) el.scrollTop = _prRvY; });
 }
-function prReset(){ _prMe = null; _prList = null; _prCycleId = null; _prRv = null; _prRes = null; _prRvY = 0; }
+function prReset(){ _prMe = null; _prList = null; _prCycleId = null; _prRv = null; _prRes = null; _prRvY = 0; _prPeer = null; }
 async function prLoadMe(){
   if(_prMeLoading) return;
   _prMeLoading = true;
@@ -3431,24 +3436,32 @@ function renderReviews(user){
   if(!c) return `${pfHead('내 리뷰', PF_REVIEW_SUB)}${prCycleTblHtml(cs, null)}`;
   const sel = prCycleTblHtml(cs, c.id);
   const tasks = d.tasks || [];
+  const myEmail = ooMyEmail(), isMe = t => String(t.reviewee.email).toLowerCase() === myEmail;
   const row = t => {
-    const label = t.kind === 'self' ? '본인평가' : `${prKindName(t.kind, c)} · ${escapeHtml(t.reviewee.name)}님`;
-    const act = t.status === 'submitted'
-      ? `<button class="btn btn-sm pm-btn-ghost" onclick="prOpenReview(${c.id},'${escapeHtml(t.reviewee.email)}','${t.kind}')">보기</button>`
-      : t.open ? `<button class="btn btn-sm btn-primary" onclick="prOpenReview(${c.id},'${escapeHtml(t.reviewee.email)}','${t.kind}')">${t.status === 'none' ? '작성하기' : '이어서 작성'}</button>`
+    const nm = escapeHtml(t.reviewee.name), pick = t.kind === 'peer_pick', appr = t.kind === 'peer_approve';
+    const label = t.kind === 'self' ? '본인평가' : pick ? (isMe(t) ? '내 동료 리뷰를 써 줄 사람 고르기' : `${nm}님의 동료 고르기`) : appr ? `${nm}님이 고른 동료 확인` : `${prKindName(t.kind, c)} · ${nm}님`;
+    const go = `prOpenReview(${c.id},'${escapeHtml(t.reviewee.email)}','${t.kind}')`, goPeer = `prPeerOpen(${c.id},'${escapeHtml(t.reviewee.email)}')`;
+    const act = (pick || appr)
+      ? (t.open ? `<button class="btn btn-sm btn-primary" onclick="${goPeer}">${pick ? '고르기' : '확인하기'}</button>` : `<button class="btn btn-sm pm-btn-ghost" onclick="${goPeer}">보기</button>`)
+      : t.status === 'submitted'
+      ? `<button class="btn btn-sm pm-btn-ghost" onclick="${go}">보기</button>`
+      : t.open ? `<button class="btn btn-sm btn-primary" onclick="${go}">${t.status === 'none' ? '작성하기' : '이어서 작성'}</button>`
       : `<span class="pm-meta">${escapeHtml(t.why || '')}</span>`;
+    const stText = pick ? (t.status === 'submitted' ? `${t.picked}명 선택` : '선택 전') : appr ? (t.pending ? `${t.pending}명 확인 대기` : '확인 완료') : (PR_ST[t.status] || t.status);
     return `<div class="pr-task lb-rv-row">
-      <div class="pr-task-l"><span class="pr-chip pr-chip-${t.kind}">${PR_STEP[t.kind]}</span><div><b>${label}</b>${t.kind !== 'self' ? `<div class="pm-meta">${escapeHtml([t.reviewee.position, t.reviewee.dept].filter(Boolean).join(' · '))}</div>` : ''}</div></div>
-      <div class="pr-task-r"><span class="pr-st pr-st-${t.status}">${PR_ST[t.status] || t.status}</span>${t.due ? `<span class="pm-meta">${prMD(t.due)}까지</span>` : ''}${act}</div>
+      <div class="pr-task-l"><span class="pr-chip pr-chip-${t.kind}">${PR_STEP[t.kind]}</span><div><b>${label}</b>${!isMe(t) ? `<div class="pm-meta">${escapeHtml([t.reviewee.position, t.reviewee.dept].filter(Boolean).join(' · '))}</div>` : ''}</div></div>
+      <div class="pr-task-r"><span class="pr-st pr-st-${t.status}">${stText}</span>${t.due ? `<span class="pm-meta">${prMD(t.due)}까지</span>` : ''}${act}</div>
       ${t.status === 'returned' && t.return_reason ? `<div class="pr-return">반려 사유: ${escapeHtml(t.return_reason)}</div>` : ''}</div>`;
   };
-  const mine = tasks.filter(t => t.kind === 'self'), down = tasks.filter(t => t.kind !== 'self');
+  const mine = tasks.filter(t => t.kind === 'self' || (t.kind === 'peer_pick' && isMe(t))), peerW = tasks.filter(t => t.kind === 'peer');
+  const down = tasks.filter(t => !mine.includes(t) && !peerW.includes(t));
+  const downPeople = new Set(down.map(t => t.reviewee.email)).size;
   return `
 ${pfHead('내 리뷰', PF_REVIEW_SUB)}
 ${(_pmNotice && Date.now() < _pmNotice.until) ? `<div class="pm-notice pm-notice-${_pmNotice.type}">${escapeHtml(_pmNotice.text)}</div>` : ''}
 ${sel}
 ${conv ? '<div class="pr-conv-note">계약직 → 정규직 전환 심사입니다. 본인평가 → 팀장 평가·추천 → 실장 평가 순으로 진행되고, 이후 경영지원팀 심사와 대표 보고를 거쳐 결정됩니다. 점수·결과는 평가자에게 공개되지 않습니다.</div>' : ''}
-${down.length && d.guide?.dist ? `<div class="content-block pr-guide"><div class="sec-title">등급 배분 가이드 <span class="pm-meta">참고용 · 최종 등급은 전사 캘리브레이션에서 정합니다</span></div>
+${down.some(t => t.kind === 'd1' || t.kind === 'd2') && d.guide?.dist ? `<div class="content-block pr-guide"><div class="sec-title">등급 배분 가이드 <span class="pm-meta">참고용 · 최종 등급은 전사 캘리브레이션에서 정합니다</span></div>
   <div class="pm-meta" style="margin-bottom:8px">법인평가 ${escapeHtml(d.guide.corp_grade)}등급 기준 개인 등급 배분율(전사)</div>
   <div class="pr-dist">${['S', 'A', 'B', 'C'].map(g => `<div><b>${g}</b><span>${d.guide.dist[g][0]}~${d.guide.dist[g][1]}%</span></div>`).join('')}</div></div>` : ''}
 ${d.result?.open && d.result.target ? `<div class="content-block pr-resbox"><div><div class="sec-title" style="margin-bottom:4px">평가 결과가 공개되었습니다</div><div class="pm-meta">최종 등급과 1·2차 평가자 종합 의견을 확인할 수 있습니다.</div></div>
@@ -3456,9 +3469,127 @@ ${d.result?.open && d.result.target ? `<div class="content-block pr-resbox"><div
 <div class="content-block lb-rv">
   <div class="sec-title" style="flex-wrap:wrap">✍️ ${escapeHtml(c.name)} <span class="pf-sub">${conv ? '정규직 전환 심사 · ' : ''}본인평가 ${prRange(c.self_from, c.self_to)} · 1차 ${prRange(c.d1_from, c.d1_to)} · 2차 ${prRange(c.d2_from, c.d2_to)}${c.status === 'closed' ? ' · 마감' : ''}</span></div>
   <div class="lb-rv-th"><div>단계</div><div>대상</div><div>상태 · 기한</div></div>
-  ${tasks.length ? mine.map(row).join('') + (down.length ? `<div class="pr-sep">내가 평가할 구성원 (${down.length}명)</div>` + down.map(row).join('') : '') : '<div class="pm-tbl-empty">작성할 리뷰가 없습니다. 평가 대상이 아니거나 아직 대상자 확정 전입니다.</div>'}
+  ${tasks.length ? mine.map(row).join('') + (peerW.length ? `<div class="pr-sep">내가 써 줄 동료 리뷰 (${peerW.length}명)</div>` + peerW.map(row).join('') : '') + (down.length ? `<div class="pr-sep">내가 평가할 구성원 (${downPeople}명)</div>` + down.map(row).join('') : '') : '<div class="pm-tbl-empty">작성할 리뷰가 없습니다. 평가 대상이 아니거나 아직 대상자 확정 전입니다.</div>'}
 </div>
-${prRvOverlayHtml()}${prResOverlayHtml()}`;
+${prRvOverlayHtml()}${prResOverlayHtml()}${prPeerModalHtml()}`;
+}
+
+// ── 동료 고르기·확인 창 ──
+let _prPeer = null; // { loading } | { cycleId, email, d, sel:[이메일], q, notice }
+async function prPeerOpen(cid, email){
+  _prPeer = { loading: true }; render();
+  const { ok, data } = await prCall({ action: 'peer_candidates', cycleId: cid, reviewee: email });
+  if(!_prPeer) return;
+  if(!ok){ _prPeer = null; render(); alert(data.error || '불러오지 못했습니다.'); return; }
+  _prPeer = { cycleId: cid, email, d: data, sel: data.picked.filter(p => p.status !== 'rejected').map(p => p.email), q: '', notice: null };
+  render();
+}
+function prPeerClose(){ _prPeer = null; render(); }
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && _prPeer && state.page === 'reviews') prPeerClose(); });
+function prPeerName(email){ const d = _prPeer.d; return (d.candidates.find(x => x.email === email) || d.picked.find(x => x.email === email) || {}).name || email; }
+// 이미 확정된 동료(본인이 고르는 방식)나 작성을 마친 동료는 뺄 수 없다 — 서버와 같은 규칙
+function prPeerLocked(email){ const d = _prPeer.d, p = d.picked.find(x => x.email === email); return !!p && (p.review === 'submitted' || (d.assign === 'self' && p.status === 'approved')); }
+function prPeerOptions(){
+  const d = _prPeer.d, q = _prPeer.q.trim().toLowerCase();
+  const gone = new Set([..._prPeer.sel, ...d.picked.filter(p => p.status === 'rejected').map(p => p.email)]);
+  const list = d.candidates.filter(x => !gone.has(x.email) && (!q || `${x.name} ${x.dept}`.toLowerCase().includes(q))).slice(0, 30);
+  return list.length ? list.map(x => `<div class="oo-opt" role="button" tabindex="0" onclick="prPeerAdd('${escapeHtml(x.email)}')"><b>${escapeHtml(x.name)}</b> <span class="pm-meta">${escapeHtml(x.dept)}</span></div>`).join('') : '<div class="pm-meta" style="padding:8px">찾는 사람이 없습니다.</div>';
+}
+function prPeerAdd(email){
+  if(_prPeer.sel.length >= _prPeer.d.max) _prPeer.notice = `${_prPeer.d.max}명까지 고를 수 있습니다.`;
+  else { _prPeer.sel.push(email); _prPeer.notice = null; }
+  render();
+}
+function prPeerRemove(email){ _prPeer.sel = _prPeer.sel.filter(x => x !== email); _prPeer.notice = null; render(); }
+async function prPeerSave(){
+  const x = _prPeer, d = x.d;
+  if(x.sel.length < d.min || x.sel.length > d.max){ x.notice = `동료는 ${d.min}~${d.max}명을 골라 주세요.`; render(); return; }
+  if(x.busy) return;
+  x.busy = true;
+  const { ok, data } = await prCall({ action: 'peer_pick', cycleId: x.cycleId, reviewee: x.email, emails: x.sel });
+  x.busy = false;
+  if(!ok){ x.notice = data.error || '저장하지 못했습니다.'; render(); return; }
+  _prPeer = null; _prMe = null; _prList = null;
+  pmNotify('success', data.needApprove ? '동료를 골랐습니다. 1차 평가자가 확인하면 확정됩니다.' : '동료를 지정했습니다.'); render();
+}
+async function prPeerDecide(peer, approve){
+  const x = _prPeer;
+  let reason;
+  if(!approve){
+    reason = prompt(`${prPeerName(peer)}님을 반려하는 이유를 적어 주세요. 본인에게 전달됩니다.`);
+    if(reason == null) return;
+    if(!reason.trim()){ alert('이유를 적어 주세요.'); return; }
+  }
+  const { ok, data } = await prCall({ action: 'peer_decide', cycleId: x.cycleId, reviewee: x.email, peer, approve, reason });
+  if(!ok){ alert(data.error || '저장하지 못했습니다.'); return; }
+  _prMe = null; _prList = null;
+  await prPeerOpen(x.cycleId, x.email);
+}
+function prPeerModalHtml(){
+  if(!_prPeer) return '';
+  const close = '<button class="btn btn-sm pm-btn-ghost" onclick="prPeerClose()">닫기</button>';
+  const wrap = (title, body, foot) => `<div class="oo-back" onclick="prPeerClose()"></div><div class="oo-modal" role="dialog" aria-label="${title}"><div class="oo-mh"><b>${title}</b><button class="nt-x" onclick="prPeerClose()" aria-label="닫기 (Esc)">✕</button></div><div class="oo-mb" style="overflow-y:auto">${body}</div><div class="oo-mf">${foot}</div></div>`;
+  if(_prPeer.loading) return wrap('동료', '<div class="loading"><div class="spinner"></div></div>', close);
+  const d = _prPeer.d, mine = String(d.target.email).toLowerCase() === ooMyEmail(), name = escapeHtml(d.target.name);
+  if(d.canPick){
+    const chips = _prPeer.sel.map(e => { const p = d.picked.find(x => x.email === e);
+      return `<span class="pr-peer-chip">${escapeHtml(prPeerName(e))}${p ? ` <em>${PR_PEER_ST[p.status]}</em>` : ''}${prPeerLocked(e) ? '' : `<button onclick="prPeerRemove('${escapeHtml(e)}')" aria-label="빼기">✕</button>`}</span>`; }).join('');
+    const rejected = d.picked.filter(p => p.status === 'rejected').map(p => `<div class="pr-return" style="margin-bottom:8px">${escapeHtml(p.name)}님 반려: ${escapeHtml(p.reason || '')}</div>`).join('');
+    return wrap(mine ? '동료 고르기' : `${name}님의 동료 고르기`, `
+      <div class="pm-meta" style="line-height:1.7">${mine ? '내' : `${name}님의`} 동료 리뷰를 써 줄 사람을 ${d.min}~${d.max}명 골라 주세요.${d.assign === 'self' ? ' 고른 뒤 1차 평가자가 확인하면 확정됩니다.' : ''}${d.due ? ` (${prMD(d.due)}까지)` : ''}</div>
+      <div class="pr-peer-chips">${chips || '<span class="pm-meta">아직 고른 사람이 없습니다.</span>'}</div>${rejected}
+      <input class="finput" id="pr-peer-q" placeholder="이름·조직으로 찾기" value="${escapeHtml(_prPeer.q)}" oninput="_prPeer.q=this.value;document.getElementById('pr-peer-opts').innerHTML=prPeerOptions()">
+      <div class="oo-res" id="pr-peer-opts">${prPeerOptions()}</div>
+      ${_prPeer.notice ? `<div class="pm-notice pm-notice-error" style="margin-top:10px">${escapeHtml(_prPeer.notice)}</div>` : ''}`,
+      `${close}<button class="btn btn-sm btn-primary" onclick="prPeerSave()">저장 (${_prPeer.sel.length}명)</button>`);
+  }
+  const rows = d.picked.map(p => `<div class="pr-peer-row"><div><b>${escapeHtml(p.name)}</b> <span class="pm-meta">${escapeHtml(p.dept || '')}</span>${p.status === 'rejected' && p.reason ? `<div class="pm-meta">반려 이유: ${escapeHtml(p.reason)}</div>` : ''}</div>
+    ${d.canDecide && p.status === 'proposed' ? `<div style="display:flex;gap:6px"><button class="btn btn-sm btn-primary" onclick="prPeerDecide('${escapeHtml(p.email)}',true)">승인</button><button class="btn btn-sm pm-btn-ghost" onclick="prPeerDecide('${escapeHtml(p.email)}',false)">반려</button></div>` : `<span class="pm-meta">${PR_PEER_ST[p.status]}${p.review === 'submitted' ? ' · 작성 완료' : ''}</span>`}</div>`).join('');
+  return wrap(mine ? '내 동료' : `${name}님의 동료`, `${rows || '<div class="pm-tbl-empty">아직 정해진 동료가 없습니다.</div>'}${!d.canDecide && d.why ? `<div class="pm-meta" style="margin-top:10px">${escapeHtml(d.why)}</div>` : ''}`, close);
+}
+
+// ── 동료 리뷰 작성 ──
+const prPeerLabels = c => { const l = c.settings.labels || {}; return { strength: l.peer_strength || '강점', improve: l.peer_improve || '보완점' }; };
+function prPeerRules(){
+  const comps = _prRv.comps, L = prPeerLabels(_prRv.d.cycle);
+  const compBad = comps.map(cp => (cp.grade ? [] : ['등급']));
+  const rows = [
+    { ok: compBad.every(p => !p.length), text: `공통역량 ${comps.length}개 모두 등급`, now: `${compBad.filter(p => p.length).length}개 미선택` },
+    { ok: !!_prRv.strength.trim(), text: L.strength, now: '' },
+    { ok: !!_prRv.improve.trim(), text: L.improve, now: '' },
+  ];
+  return { rows, compBad, ok: rows.every(r => r.ok) };
+}
+function prPeerText(f, v){ _prRv[f] = v; prRefreshRules(); }
+function prCenterPeerHtml(){
+  const d = _prRv.d, edit = prRvEditable(), rules = prPeerRules(), defs = prCompDef(), L = prPeerLabels(d.cycle), rv = d.review;
+  const notice = _prRv.notice ? `<div class="pm-notice pm-notice-${_prRv.notice.type}">${escapeHtml(_prRv.notice.text)}</div>` : '';
+  const ro = !edit ? `<div class="pm-notice pr-notice-info">${rv.status === 'submitted' ? '제출한 리뷰입니다. 고칠 수 없습니다.' : escapeHtml(d.why || '지금은 작성할 수 없습니다.')}</div>` : '';
+  const anon = d.cycle.settings.peer?.anonymous !== false;
+  const rich = t => escapeHtml(t).replace(/\n/g, '<br>');
+  const comp = (cp, i) => {
+    const def = defs.find(z => z.key === cp.key) || { name: cp.key, desc: '' }, probs = _prRv.attempt ? rules.compBad[i] : [];
+    return `<div class="pr-item ${probs.length ? 'pr-item-bad' : ''}"><div class="pr-q">${escapeHtml(def.name)} <span class="pr-req">*</span></div>${def.desc ? `<div class="pr-desc">${rich(def.desc)}</div>` : ''}
+      ${prGradeBtns(cp.grade, `prRvCompGrade('${cp.key}','%G')`, !edit)}
+      ${edit ? `<textarea class="pr-in pr-ta" rows="2" maxlength="3000" placeholder="의견 입력하기 (선택)" oninput="prRvCompText('${cp.key}',this.value)">${escapeHtml(cp.comment)}</textarea>` : (cp.comment ? `<div class="pr-rich">${rich(cp.comment)}</div>` : '')}
+      ${probs.length ? `<div class="pr-bad-msg">빠진 것: ${probs.join(', ')}</div>` : ''}</div>`;
+  };
+  const text = (f, n, label) => `<div class="pr-sec-h" style="margin-top:28px">${n} ${escapeHtml(label)} <span class="pr-req">*</span></div>
+    ${edit ? `<textarea class="pr-in pr-ta ${_prRv.attempt && !_prRv[f].trim() ? 'pr-in-bad' : ''}" rows="4" maxlength="1000" placeholder="함께 일하며 본 구체적인 장면을 적어 주세요 (필수, 1000자까지)" oninput="prPeerText('${f}',this.value)">${escapeHtml(_prRv[f])}</textarea>` : `<div class="pr-rich">${rich(_prRv[f]) || '-'}</div>`}`;
+  return `${notice}${ro}
+  <div class="pm-notice pr-notice-info">${anon ? '익명으로 전달됩니다. 평가자에게는 누가 썼는지 보이지 않습니다(인사 관리자는 확인할 수 있습니다).' : '작성자 이름이 평가자에게 함께 보입니다.'}</div>
+  <div class="pr-sec-h">① 공통역량</div>${_prRv.comps.map(comp).join('')}
+  ${text('strength', '②', L.strength)}${text('improve', '③', L.improve)}
+  ${edit ? `<div class="pm-rules" id="pr-rules" style="margin-top:24px">${prRulesHtml()}</div>
+  <div class="pm-actions" style="margin-top:14px"><button class="btn btn-sm pm-btn-ghost" onclick="prRvSave(false)" ${_prBusy?'disabled':''}>임시저장</button><button class="btn btn-primary btn-sm" onclick="prRvSave(true)" ${_prBusy?'disabled':''}>제출</button></div>` : ''}`;
+}
+// 제출된 동료 리뷰 한 건(평가자 참고 정보·결과 화면 공용)
+function prPeerCardHtml(p, c){
+  const L = prPeerLabels(c), defs = c.settings.comps || [], rich = t => escapeHtml(t).replace(/\n/g, '<br>');
+  return `<div class="pr-refcard"><div class="pr-refcard-h">${escapeHtml(p.name || p.label)}</div>
+    ${(p.comps || []).map(x => `<div class="pm-meta" style="margin:4px 0">${escapeHtml((defs.find(z => z.key === x.key) || {}).name || x.key)} ${prGradeTag(x.grade)}${x.comment ? `<div class="pr-rich">${rich(x.comment)}</div>` : ''}</div>`).join('')}
+    <div class="pr-pl-k" style="margin-top:8px">${escapeHtml(L.strength)}</div><div class="pr-rich">${rich(p.strength || '-')}</div>
+    <div class="pr-pl-k" style="margin-top:8px">${escapeHtml(L.improve)}</div><div class="pr-rich">${rich(p.improve || '-')}</div></div>`;
 }
 
 // ── 작성 화면 ──
@@ -3471,10 +3602,11 @@ async function prOpenReview(cid, email, kind){
   const conv = prIsConv(data.cycle);
   const exByKey = {}; (rv.extras || []).forEach(x => { exByKey[x.key] = x; });
   _prRv = { cycleId: cid, email, kind, d: data, items: JSON.parse(JSON.stringify(rv.items || [])), comps: JSON.parse(JSON.stringify(rv.comps || [])), overall: rv.overall || '',
+    strength: rv.strength || '', improve: rv.improve || '',
     extras: conv && kind !== 'self' ? (data.cycle.settings.skills || []).map(s => ({ key: s.key, grade: exByKey[s.key]?.grade ?? null, comment: exByKey[s.key]?.comment ?? '' })) : [],
     refTab: conv ? (kind === 'self' ? 'archive' : 'self') : 'goals', notice: null, attempt: false };
   if(conv && kind === 'self' && !_prRv.items.length) _prRv.items = [{ goal_id: null, title: '', kind: null, weight: 0, summary: '', detail_html: '', grade: null }];
-  if(kind !== 'self'){ // 하향 평가: 본인평가 항목마다 등급·의견 칸을 하나씩 보장
+  if(kind === 'd1' || kind === 'd2'){ // 하향 평가: 본인평가 항목마다 등급·의견 칸을 하나씩 보장
     const n = (data.ref.self?.items || []).length, by = {};
     _prRv.items.forEach(x => { by[x.ref] = x; });
     _prRv.items = Array.from({ length: n }, (_, i) => by[i] || { ref: i, grade: null, comment: '' });
@@ -3514,9 +3646,10 @@ function prResOverlayHtml(){
       <div class="pr-item">${text(r.d1_overall)}</div>
       <div id="res-d2" class="pr-sec-h" style="margin-top:34px">2차 평가자 종합 의견</div>
       <div class="pr-item">${r.d2_none ? '<div class="pm-meta">2차 평가자가 없어 1차 평가가 그대로 반영되었습니다.</div>' : text(r.d2_overall)}</div>
+      ${r.peers ? `<div id="res-peer" class="pr-sec-h" style="margin-top:34px">동료 의견 <span class="pm-meta">작성자는 표시되지 않습니다</span></div>${r.peers.length ? r.peers.map(p => prPeerCardHtml(p, c)).join('') : '<div class="pm-meta">제출된 동료 의견이 없습니다.</div>'}` : ''}
     </div></div>
     <aside class="pr-r"><div class="pr-r-h">목차</div>
-      <div class="pr-toc"><button onclick="prResGo('res-final')">최종 결과</button><button onclick="prResGo('res-self')">셀프</button><button onclick="prResGo('res-d1')">하향 1차</button><button onclick="prResGo('res-d2')">하향 2차</button></div></aside>
+      <div class="pr-toc"><button onclick="prResGo('res-final')">최종 결과</button><button onclick="prResGo('res-self')">셀프</button><button onclick="prResGo('res-d1')">하향 1차</button><button onclick="prResGo('res-d2')">하향 2차</button>${r.peers ? `<button onclick="prResGo('res-peer')">동료 의견</button>` : ''}</div></aside>
   </div></div>`;
 }
 function prRvClose(){
@@ -3525,7 +3658,7 @@ function prRvClose(){
 }
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && _prRv && !_prRv.loading && state.page === 'reviews' && !document.querySelector('.pm-drawer')) prRvClose(); });
 const prRvEditable = () => !!(_prRv && _prRv.d && _prRv.d.canEdit);
-function prRvSig(){ return JSON.stringify([_prRv.items, _prRv.comps, _prRv.overall, _prRv.extras]); }
+function prRvSig(){ return JSON.stringify([_prRv.items, _prRv.comps, _prRv.overall, _prRv.extras, _prRv.strength, _prRv.improve]); }
 function prRvDirty(){ return !!(_prRv && _prRv.d && _prRv.sig0 !== prRvSig()); }
 function prRerender(){ const el = document.querySelector('.cvs-body') || document.querySelector('.pr-c'); if(el) _prRvY = el.scrollTop; render(); }
 function prCompDef(){ return _prRv.d.cycle.settings.comps || []; }
@@ -3558,7 +3691,7 @@ function prSelfRules(){
   rows.push({ ok: compBad.every(p => !p.length), text: `공통역량 ${comps.length}개 모두 등급·의견`, now: `${compBad.filter(p => p.length).length}개 미작성` });
   return { rows, bad, compBad, ok: rows.every(r => r.ok) && bad.every(p => !p.length) };
 }
-function prRvRules(){ return _prRv.kind === 'self' ? prSelfRules() : prDownRules(); }
+function prRvRules(){ return _prRv.kind === 'self' ? prSelfRules() : _prRv.kind === 'peer' ? prPeerRules() : prDownRules(); }
 function prRulesHtml(){
   const r = prRvRules();
   return `<div class="pm-rules-title">제출 전 점검 <span class="pm-meta">${r.ok ? '모두 통과했습니다' : '빨간 항목을 채우면 제출할 수 있습니다'}</span></div>` +
@@ -3798,13 +3931,15 @@ function prCenterDownHtml(){
   <div class="pm-actions" style="margin-top:14px"><button class="btn btn-sm pm-btn-ghost" onclick="prRvSave(false)" ${_prBusy?'disabled':''}>임시저장</button><button class="btn btn-primary btn-sm" onclick="prRvSave(true)" ${_prBusy?'disabled':''}>제출</button></div>` : ''}`;
 }
 function prCenterHtml(){
-  return _prRv.kind === 'self' ? prCenterSelfHtml() : prCenterDownHtml();
+  return _prRv.kind === 'self' ? prCenterSelfHtml() : _prRv.kind === 'peer' ? prCenterPeerHtml() : prCenterDownHtml();
 }
 
 // 오른쪽 참고 정보
 function prRefHtml(){
   const d = _prRv.d, ref = d.ref, tab = _prRv.refTab;
-  const tabs = `<div class="pr-rtabs">${prConvNow() ? '' : `<button class="${tab==='goals'?'on':''}" onclick="prRvRef('goals')">목표</button>`}${_prRv.kind !== 'self' ? `<button class="${tab==='self'?'on':''}" onclick="prRvRef('self')">본인평가</button>` : ''}<button class="${tab==='archive'?'on':''}" onclick="prRvRef('archive')">지난 리뷰</button>${_prRv.kind !== 'self' ? `<button class="${tab==='oo'?'on':''}" onclick="prRvRef('oo')">1:1</button>` : ''}</div>`;
+  const down = _prRv.kind === 'd1' || _prRv.kind === 'd2', btn = (k, l) => `<button class="${tab===k?'on':''}" onclick="prRvRef('${k}')">${l}</button>`;
+  const tabs = `<div class="pr-rtabs">${prConvNow() ? '' : btn('goals', '목표')}${down ? btn('self', '본인평가') : ''}${down && ref.peers ? btn('peer', `동료 리뷰 (${ref.peers.length})`) : ''}${_prRv.kind === 'peer' ? '' : btn('archive', '지난 리뷰')}${down ? btn('oo', '1:1') : ''}</div>`;
+  if(tab === 'peer' && ref.peers) return tabs + (ref.peers.length ? ref.peers.map(p => prPeerCardHtml(p, d.cycle)).join('') : '<div class="pm-tbl-empty">아직 제출된 동료 리뷰가 없습니다.</div>');
   if(tab === 'oo' && _prRv.kind !== 'self'){
     const list = ref.oneonones || [];
     if(!list.length) return tabs + '<div class="pm-tbl-empty">이 구성원과 기록된 1:1이 없습니다.</div>';
@@ -3824,7 +3959,7 @@ function prRefHtml(){
   return tabs + kpis.map(g => {
     const tasks = goals.filter(t => t.parent_goal_id === g.id);
     return `<div class="pr-refcard">
-      <div class="pr-refcard-h"><span class="pm-kind pm-kind-${g.kind==='ai'?'ai':'business'}" style="margin:0">${g.kind==='ai'?'AI':'KPI'}</span> ${escapeHtml(g.title)} <span class="pm-meta">${g.weight}%</span></div>
+      <div class="pr-refcard-h"><span class="pm-kind pm-kind-${g.kind==='ai'?'ai':'business'}" style="margin:0">${g.kind==='ai'?'AI':'KPI'}</span> ${escapeHtml(g.title)} <span class="pm-meta">${g.weight == null ? '' : g.weight + '%'}</span></div>
       <div class="pr-prog">${pmBar(g.progress_pct, g.state)}<b>${g.progress_pct == null ? '-' : g.progress_pct + '%'}</b>${pmStateChip(g.state)}</div>
       ${(g.checkins || []).map(k => `<div class="pr-ck"><div class="pm-meta">${prMD(k.date)} 체크인</div><div class="pr-rich">${pmSafeHtml(k.note)}</div></div>`).join('')}
       ${tasks.map(t => `<div class="pr-task-ref">⚑ ${escapeHtml(t.title)} <span class="pm-meta">${t.progress_pct == null ? '' : t.progress_pct + '%'}</span> ${pmStateChip(t.state)}</div>`).join('')}
@@ -3842,6 +3977,7 @@ function prPayloadHtml(p, depth = 0){
 }
 function prStepperHtml(){
   const d = _prRv.d, c = d.cycle, cur = _prRv.kind;
+  if(cur === 'peer'){ const ok = d.review.status === 'submitted'; return `<div class="pr-steps"><div class="pr-step on"><span class="pr-dotc ${ok ? 'done' : ''}">${ok ? '✓' : ''}</span><div><div class="pr-step-n">동료 리뷰</div><div class="pm-meta">${prRange(c.self_from, c.self_to)}</div></div></div></div>`; }
   const done = k => k === cur ? d.review.status === 'submitted' : (k === 'self' && cur !== 'self' ? d.ref.self?.status === 'submitted' : (k === 'd1' && cur === 'd2' ? d.ref.d1?.status === 'submitted' : false));
   return `<div class="pr-steps">${['self', 'd1', 'd2'].filter(k => !(prIsConv(c) && d.d2_none && k === 'd2')).map(k => `<div class="pr-step ${k === cur ? 'on' : ''}"><span class="pr-dotc ${done(k) ? 'done' : ''}">${done(k) ? '✓' : ''}</span><div><div class="pr-step-n">${PR_STEP[k]}</div><div class="pm-meta">${prRange(c[k + '_from'], c[k + '_to'])}</div></div></div>`).join('')}</div>`;
 }
@@ -3904,7 +4040,8 @@ function prRvOverlayHtml(){
 // 가운데 맨 위: 평가 대상 이름 머리(레몬베이스: 동그라미 + 이름 28/700 + 직책·조직, 오른쪽에 작성 기간)
 function prWhoHtml(){
   const d = _prRv.d, c = d.cycle, t = d.target || {}, k = _prRv.kind;
-  const name = t.name || DB.getCurrent()?.name || '', from = c[k + '_from'], to = c[k + '_to'];
+  const dk = k === 'peer' ? 'self' : k; // 동료 리뷰 기간 = 본인평가 기간
+  const name = t.name || DB.getCurrent()?.name || '', from = c[dk + '_from'], to = c[dk + '_to'];
   return `<div class="pr-who"><span class="pr-who-av">${escapeHtml(String(name).replace(/[A-Za-z0-9]+$/, '').slice(-2))}</span><div class="pr-who-b"><b>${escapeHtml(name)}</b><span>${escapeHtml([t.position, t.dept].filter(Boolean).join(' · ') || prKindName(k, c))}</span></div>
     ${from || to ? `<span class="pr-who-due">${PM_SVG.cal}${prRange(from, to)} 제출 가능</span>` : ''}</div>`;
 }
@@ -3917,7 +4054,7 @@ async function prRvSave(submit){
     if(!confirm('제출하면 수정할 수 없습니다. 제출할까요?')) return;
   }
   _prBusy = true; prRerender();
-  const { ok, data } = await prCall({ action: 'review_save', cycleId: _prRv.cycleId, email: _prRv.email, kind: _prRv.kind, items: _prRv.items, comps: _prRv.comps, overall: _prRv.overall, extras: _prRv.extras || [], submit });
+  const { ok, data } = await prCall({ action: 'review_save', cycleId: _prRv.cycleId, email: _prRv.email, kind: _prRv.kind, items: _prRv.items, comps: _prRv.comps, overall: _prRv.overall, extras: _prRv.extras || [], strength: _prRv.strength, improve: _prRv.improve, submit });
   _prBusy = false;
   if(!ok){
     _prRv.notice = { type: 'error', text: (data.problems && data.problems.length ? data.problems.join(' · ') : data.error) || '저장하지 못했습니다.' };
@@ -3926,7 +4063,7 @@ async function prRvSave(submit){
   if(submit){
     _prRv = null; _prMe = null; _prList = null; _prRvY = 0; if(_convTok) _convPage = null; pmNotify('success', prConvNow() ? '정규직 전환 심사 평가를 제출했습니다.' : '평가를 제출했습니다.'); render(); return;
   }
-  _prRv.d.review.status = data.status; _prRv.d.review.items = JSON.parse(JSON.stringify(_prRv.items)); _prRv.d.review.comps = JSON.parse(JSON.stringify(_prRv.comps)); _prRv.d.review.overall = _prRv.overall; _prRv.d.review.extras = JSON.parse(JSON.stringify(_prRv.extras || []));
+  _prRv.d.review.status = data.status; _prRv.d.review.items = JSON.parse(JSON.stringify(_prRv.items)); _prRv.d.review.comps = JSON.parse(JSON.stringify(_prRv.comps)); _prRv.d.review.overall = _prRv.overall; _prRv.d.review.strength = _prRv.strength; _prRv.d.review.improve = _prRv.improve; _prRv.d.review.extras = JSON.parse(JSON.stringify(_prRv.extras || []));
   _prRv.sig0 = prRvSig(); _prRv.notice = { type: 'success', text: '임시저장했습니다.' }; prRerender();
 }
 
@@ -4365,7 +4502,7 @@ function ntGo(item){
     if(l.cycleId){ _prCycleId = Number(l.cycleId); _prList = null; } // 전환 심사 등 해당 사이클을 바로 연다
     nav('reviews');
     if(item.kind === 'result_open') ntWhen(() => _prList && _prList.result, () => { if(_prList.result.open && _prList.result.target) prOpenResult(); });
-    else if(l.email && l.kind && l.cycleId) ntWhen(() => _prList && !_prList.error && _prList.cycle, () => prOpenReview(l.cycleId, l.email, l.kind));
+    else if(l.email && l.kind && l.cycleId) ntWhen(() => _prList && !_prList.error && _prList.cycle, () => (l.kind === 'peer_pick' || l.kind === 'peer_approve') ? prPeerOpen(l.cycleId, l.email) : prOpenReview(l.cycleId, l.email, l.kind));
     return;
   }
   if(l.page === 'team'){
