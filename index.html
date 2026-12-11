@@ -2559,7 +2559,14 @@ function pmChart(g, cks, cycle){
 // ── 목표 상세 패널(레몬베이스 오른쪽 패널) ──
 let _pmPanel = null;  // { goalId, mode:'view'|'checkin', tab:'checkin'|'comment'|'history' }
 let _pmDrY = 0;       // 패널 스크롤 위치(다시 그려도 유지)
+// 팀원 목표 패널이면 그 팀원의 시트, 아니면 내 시트
+function pmMemberSheet(email){ const s = _pmTeam?.sheets?.[email]; return s && s !== 'loading' && !s.error ? s : null; }
+function pmPanelData(){ return (_pmPanel?.email && pmMemberSheet(_pmPanel.email)) || _pmSheet; }
+// 체크인할 수 있나: 내 목표이거나, 내가 승인권자인 팀원의 승인된 목표(대신 기록)
+function pmCanCheckin(d){ return !!(d.canCheckin || (d._email && d.relation?.approver && !d.relation?.self && d.sheet?.status === 'approved')); }
 function pmOpenPanel(id, mode, email){
+  // 팀원 패널 안에서 상위·하위 목표로 옮겨 갈 때는 같은 팀원을 유지
+  if(!email && _pmPanel?.email && pmMemberSheet(_pmPanel.email)?.goals?.some(g=>g.id===id)) email = _pmPanel.email;
   _pmPanel = { goalId:id, mode: mode || 'view', tab: (_pmPanel?.goalId === id && _pmPanel.tab) || 'checkin', email: email || null };
   _pmDrY = 0;
   if(mode === 'checkin') pmInitCheckin(id); else _pmCk = null;
@@ -2569,11 +2576,11 @@ function pmClosePanel(){ _pmPanel = null; _pmCk = null; render(); }
 function pmPanelTab(t){ if(_pmPanel){ _pmPanel.tab = t; render(); } }
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && _pmPanel && state.page === 'goals') pmClosePanel(); });
 function pmInitCheckin(id){
-  const g = (_pmSheet?.goals||[]).find(x=>x.id===id); if(!g) return;
+  const g = (pmPanelData()?.goals||[]).find(x=>x.id===id); if(!g) return;
   delete _fa.ck; _pmCk = { goalId:id, date: pmKstToday(), state: g.state && g.state !== 'not_started' ? g.state : 'in_progress', stateOpen:false,
     value: g.current_value ?? '', values: pmMetricsOf(g).map(m=>m.current ?? ''), progress: g.progress ?? '', override: g.progress_override ?? '', showOverride: g.progress_override != null, note:'' };
 }
-function pmStartCheckin(id){ pmOpenPanel(id, 'checkin'); setTimeout(()=>document.getElementById('pm-ck-first')?.focus(), 0); }
+function pmStartCheckin(id, email){ pmOpenPanel(id, 'checkin', email); setTimeout(()=>document.getElementById('pm-ck-first')?.focus(), 0); }
 function pmCancelCheckin(){ if(_pmPanel) _pmPanel.mode = 'view'; _pmCk = null; delete _fa.ck; render(); }
 function pmCkState(s){ if(_pmCk){ _pmCk.state = s; _pmCk.stateOpen = false; render(); } }
 function pmRte(cmd){
@@ -2586,7 +2593,8 @@ function pmRte(cmd){
 async function pmSaveCheckin(){
   if(_pmBusy || !_pmCk) return;
   const ed = document.getElementById('pm-rte'); if(ed) _pmCk.note = ed.innerHTML;
-  const g = (_pmSheet?.goals||[]).find(x=>x.id===_pmCk.goalId); if(!g) return;
+  const g = (pmPanelData()?.goals||[]).find(x=>x.id===_pmCk.goalId); if(!g) return;
+  const email = _pmPanel?.email || null;
   const plain = (ed?.innerText || '').trim(); // 진행 상황은 필수
   if(plain.length < 2){ pmNotify('error', '진행 상황을 적어 주세요.'); render(); return; }
   if(faBusy('ck')){ pmNotify('error', '파일을 올리는 중입니다. 올리기가 끝난 뒤 저장해 주세요.'); render(); return; }
@@ -2598,8 +2606,8 @@ async function pmSaveCheckin(){
   const { ok, data } = await pmCall(body);
   _pmBusy = false;
   if(!ok){ pmNotify('error', data.error || '체크인을 저장하지 못했습니다.'); render(); return; }
-  pmNotify('success', `체크인했습니다. 진척도 ${data.goal?.progress_pct ?? '-'}%`);
-  _pmCk = null; delete _fa.ck; _pmPanel = { goalId: g.id, mode:'view', tab:'checkin' }; _pmMe = null;
+  pmNotify('success', `${email ? '대신 ' : ''}체크인했습니다. 진척도 ${data.goal?.progress_pct ?? '-'}%`);
+  _pmCk = null; delete _fa.ck; _pmPanel = { goalId: g.id, mode:'view', tab:'checkin', email }; _pmMe = null;
   await pmRefresh();
 }
 async function pmRefresh(){ const y = window.scrollY; await loadPmSheet(); if(_pmPanel?.email && _pmTeam) await pmLoadMember(_pmPanel.email); window.scrollTo(0, y); }
@@ -2754,6 +2762,7 @@ async function pmLoadMember(email){
   const { ok, data } = await pmCall({ action:'sheet', cycleId: _pmSheet.cycle.id, email });
   if(!_pmTeam) return;
   _pmTeam.sheets[email] = ok ? { ...data, _email: email } : { error: data.error || '목표를 불러오지 못했습니다.' };
+  const m = _pmTeam.members.find(x => x.email === email); if(m && ok) m.progress = data.progress; // 대신 체크인 뒤 목록 숫자도 갱신
   render();
 }
 function pmTeamToggle(email){
@@ -2834,7 +2843,7 @@ function pmTreeRow(n, depth, d, filtering){
   const ap = d.change?.status === 'pending' ? ['변경 승인 대기', 'wait'] : st === 'approved' ? ['승인 완료', 'ok'] : st === 'submitted' ? ['승인 대기 중', 'wait'] : ['승인 요청 전', 'none'];
   const icon = n.kind === 'task' ? `<span class="pm-ic" title="핵심 과제">${PM_SVG.flag}</span>` : `<span class="pm-ic" title="목표">${PM_SVG.target}</span>`;
   const kind = n.kind === 'task' ? ((d.goals||[]).find(x=>x.id===g.parent_goal_id)?.kind || 'business') : (g.kind || 'business');
-  const canCk = d.canCheckin && (n.kind === 'task' || mode !== 'children');
+  const canCk = pmCanCheckin(d) && (n.kind === 'task' || mode !== 'children');
   return `<div class="pm-tr pm-tr-click ${_pmPanel?.goalId===g.id?'pm-tr-sel':''}" onclick="pmOpenPanel(${g.id}${d._email ? `,null,'${escapeHtml(d._email)}'` : ''})">
     <div class="pm-tt ${n.kind === 'task' ? 'lb-task' : ''}" ${pad}>${tog}${icon}<b class="t" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</b>${n.kind === 'kpi' && g.weight ? `<span class="w">${g.weight}%</span>` : ''}</div>
     <div class="c-ap"><span class="lb-ap lb-ap-${ap[1]}" title="${ap[0]}">${ap[1] === 'ok' ? PM_SVG.check : ''}</span></div>
@@ -2876,7 +2885,7 @@ function pmRowMenu(e, id, canCk, email){
   const r = e.currentTarget.getBoundingClientRect(), m = document.createElement('div');
   m.id = 'lb-rowmenu'; m.className = 'lb-menu'; m.dataset.id = id;
   const open = email ? `pmOpenPanel(${id},null,'${email}')` : `pmOpenPanel(${id})`;
-  m.innerHTML = (canCk ? `<button onclick="document.getElementById('lb-rowmenu')?.remove();pmStartCheckin(${id})">체크인 하기</button>` : '') + `<button onclick="document.getElementById('lb-rowmenu')?.remove();${open}">자세히 보기</button>`;
+  m.innerHTML = (canCk ? `<button onclick="document.getElementById('lb-rowmenu')?.remove();pmStartCheckin(${id}${email ? `,'${email}'` : ''})">체크인 하기</button>` : '') + `<button onclick="document.getElementById('lb-rowmenu')?.remove();${open}">자세히 보기</button>`;
   m.style.top = (r.bottom + 4) + 'px'; m.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
   document.body.appendChild(m);
 }
@@ -2931,7 +2940,7 @@ function pmPanelHtml(d){
   const tags = `<div class="pm-tags"><span class="pm-tag">${isTask ? '핵심 과제' : '목표'}</span><span class="pm-tag" style="color:${st[1]};background:${st[2]}">${g.state==='in_progress'?'↗ ':''}${st[0]}</span><span class="pm-tag" style="color:#047857;background:#ECFDF5">승인 완료</span><span class="pm-tag ${kind==='ai'?'pm-tag-ai':'pm-tag-biz'}">${kind==='ai'?'AI KPI':'사업 KPI'}</span></div>`;
   const view = `
     ${pmPanelMeasure(g, d)}
-    <div class="pm-dr-btns">${d.canCheckin ? `<button class="lb-sbtn lb-sbtn-pri" onclick="pmStartCheckin(${g.id})">체크인</button>` : ''}<button class="lb-sbtn" onclick="_pmPanel.tab='comment';render();setTimeout(()=>document.getElementById('pm-cm-in')?.focus(),0)">코멘트</button></div>
+    <div class="pm-dr-btns">${pmCanCheckin(d) ? `<button class="lb-sbtn lb-sbtn-pri" onclick="pmStartCheckin(${g.id}${d._email ? `,'${escapeHtml(d._email)}'` : ''})">체크인</button>` : ''}<button class="lb-sbtn" onclick="_pmPanel.tab='comment';render();setTimeout(()=>document.getElementById('pm-cm-in')?.focus(),0)">코멘트</button></div>
     <div class="pm-props">
       <div><span>담당자 (1명)</span><b class="lb-person"><i class="pm-av">${escapeHtml(String(d.employee?.name || '').replace(/[A-Za-z0-9]+$/, '').slice(-2))}</i>${escapeHtml(d.employee?.name || '')}</b></div>
       <div><span>담당 조직</span><b>${escapeHtml(d.employee?.dept || d.sheet?.dept || '-')}</b></div>
@@ -2958,6 +2967,7 @@ function pmPanelHtml(d){
     }
   }
   const form = ck ? `
+    ${d._email ? `<div class="pm-tip" style="margin-bottom:12px"><b>${escapeHtml(d.employee?.name || '')}</b>님 목표를 대신 기록합니다. 기록에는 내 이름이 남고, 본인에게 알림이 갑니다.</div>` : ''}
     <label class="pm-lbl">체크인 날짜</label>
     <input class="pm-in pm-in-date" type="date" max="${pmKstToday()}" value="${escapeHtml(ck.date)}" onchange="_pmCk.date=this.value">
     <div class="pm-ck-row2">
@@ -2986,9 +2996,10 @@ function pmPanelHtml(d){
     const vals = Array.isArray(k.metric_values) ? k.metric_values : (k.value != null ? [k.value] : []);
     const ms = pmMetricsOf(g);
     const valTxt = !k.auto && mode === 'metric' && vals.length ? ` <span class="pm-meta">(${vals.map((v,vi)=>`${escapeHtml(ms[vi]?.name || '현재 값')} ${pmNum(v)}${escapeHtml(ms[vi]?.unit || '')}`).join(' · ')}${k.progress_override != null ? ' · 진척도 직접 수정' : ''})</span>` : '';
-    return `<div class="pm-feed"><div class="pm-feed-h"><span class="pm-av">${escapeHtml(name.slice(-2))}</span><b>${escapeHtml(name)}</b><span class="pm-meta">${escapeHtml(k.checkin_date || pmDay(k.created_at))}</span>${k.auto ? '<span class="pm-tag">자동</span>' : pmStateChip(k.state)}</div>
+    const who = k.on_behalf ? (k.author_name || '리더') : name;
+    return `<div class="pm-feed"><div class="pm-feed-h"><span class="pm-av">${escapeHtml(who.slice(-2))}</span><b>${escapeHtml(who)}</b>${k.on_behalf ? '<span class="pm-meta">(대신 기록)</span>' : ''}<span class="pm-meta">${escapeHtml(k.checkin_date || pmDay(k.created_at))}</span>${k.auto ? '<span class="pm-tag">자동</span>' : pmStateChip(k.state)}</div>
       <div class="pm-feed-s">${sentence}${valTxt}${!k.auto && pv && !pv.auto && pv.state !== k.state ? ` <span class="pm-meta">상태 ${PM_STATE[pv.state]?.[0]||''} → ${PM_STATE[k.state]?.[0]||''}</span>` : ''}</div>
-      ${k.note ? `<div class="pm-feed-b">${pmSafeHtml(k.note)}</div>` : ''}${faSavedHtml(k.files, 'pm')}</div>`; }).reverse().join('') || `<div class="pm-empty">아직 체크인 기록이 없습니다.${d.canCheckin ? ' [체크인 하기]로 첫 진행 상황을 남겨 보세요.' : ''}</div>`;
+      ${k.note ? `<div class="pm-feed-b">${pmSafeHtml(k.note)}</div>` : ''}${faSavedHtml(k.files, 'pm')}</div>`; }).reverse().join('') || `<div class="pm-empty">아직 체크인 기록이 없습니다.${pmCanCheckin(d) ? ' [체크인 하기]로 첫 진행 상황을 남겨 보세요.' : ''}</div>`;
   const cm = _pmCm[g.id] || {};
   const cmFeed = `
     <textarea id="pm-cm-in" class="pm-ta" rows="2" maxlength="2000" placeholder="리더에게 남길 말, 도움이 필요한 점" oninput="pmCmSet(${g.id},'body',this.value)">${escapeHtml(cm.body||'')}</textarea>
