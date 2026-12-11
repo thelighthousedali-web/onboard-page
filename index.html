@@ -1069,9 +1069,26 @@ body:has(.oob) .chat-fab{display:none}
 }
 .lb-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:64px 16px;border:1px solid #E2E5E9;border-radius:8px;color:#9AA3AD;text-align:center;margin-top:20px}
 .lb-empty b{color:#1A2128;font-size:14px;font-weight:600;margin-top:6px}.lb-empty span{font-size:13px;color:#6B7684}
+/* ── 성과관리 화면도 다른 페이지와 같은 모양: 경로·제목 / 흰 카드 / 주황 소제목 / 짙은 표 머리 ── */
+.pf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-title .pf-sub{font-size:12.5px;font-weight:400;color:var(--gray)}
+.sec-title .pf-acts{margin-left:auto;display:flex;gap:8px;font-weight:400}
+.content-block.lb-list,.content-block.lb-draft,.content-block.lb-rv,.content-block.lb-org,.content-block.lb-guide{margin:0 0 18px;padding:28px 32px;border:1px solid var(--border);border-radius:12px}
+.content-block .lb-empty{border:0;margin:0;padding:32px 16px}
+.content-block .lb-sub{margin:0}
+.content-block .oob-tbl,.content-block .lb-cy{margin-bottom:0}
+.content-block .lb-period{margin:14px 0 0}
+.lb-tabs button{font-size:14px;padding:8px 10px 10px}
+.lb-tabs button.on,.lb-tabs button.on:hover{color:var(--primary);border-bottom-color:var(--primary)}
+.lb-btn{height:36px;border-radius:9px;font-size:13px;padding:0 14px}
+.lb-search,.lb-filters select{height:36px;border-radius:9px;font-size:13px}
+.lb-search input,.lb-filters .lb-search input{font-size:13px}
+.lb-list .pm-th,.lb-dtbl .pm-dr-row.pm-th,.lb-dtbl .pm-dr-row.pm-th:hover,.lb-rv-th,.oob-tr.oob-th,.oob-tr.oob-th:hover,.lb-cy .lb-cy-th,.lb-cy .lb-cy-th:hover{background:var(--dark);color:#fff;border-radius:8px 8px 0 0;min-height:40px;font-size:13px;font-weight:600;border-bottom:0}
+@media(max-width:760px){.content-block.lb-list,.content-block.lb-draft,.content-block.lb-rv,.content-block.lb-org,.content-block.lb-guide{padding:18px 14px}}
 @media(max-width:760px){
   .lb-title{font-size:22px;line-height:30px}
-  .lb-list .pm-tr{grid-template-columns:minmax(0,1fr) 150px;padding:0 8px}
+  .lb-list .pm-tr{grid-template-columns:minmax(0,1fr) 108px;padding:0 6px;gap:8px}
+  .lb-list .lb-pst,.lb-list .pm-tt .w{display:none}
   .lb-list .pm-tr>.c-ap,.lb-list .pm-tr>.c-tag,.lb-list .pm-tr>.c-dept,.lb-list .pm-tr>.c-own,.lb-list .pm-tr>.c-act{display:none}
   .lb-pbar{width:40px}.lb-search{width:auto;flex:1}
 }
@@ -2893,7 +2910,8 @@ document.addEventListener('click', e => { if(!e.target.closest('#lb-rowmenu,.lb-
 window.addEventListener('scroll', () => document.getElementById('lb-rowmenu')?.remove(), true);
 function pmTreeHtml(d){
   return `
-<div class="lb-list">
+<div class="content-block lb-list">
+  <div class="sec-title">🎯 목표 현황</div>
   <div class="pm-ttabs lb-tabs" role="tablist">${Object.entries(pmTreeTabs()).map(([k,l])=>`<button type="button" role="tab" class="${_pmTree.tab===k?'on':''}" onclick="pmTreeSet('tab','${k}')">${l}</button>`).join('')}</div>
   <div class="pm-filters lb-filters">
     <label class="lb-search">${PM_SVG.search}<input type="search" placeholder="목표 검색" value="${escapeHtml(_pmTree.q)}" oninput="pmTreeSet('q',this.value)"></label>
@@ -3056,7 +3074,7 @@ function pmOrgTreeHtml(){
   const ids = new Set(list.map(o=>o.id));
   const roots = list.filter(o => !o.parent_id || !ids.has(o.parent_id));
   const node = (o, d) => `<div class="pm-org" style="margin-left:${d*18}px">${o.progress != null ? `<span class="pm-org-prog">${o.progress}%</span>` : ''}<span class="pm-lv pm-lv-${o.level}">${PM_LEVEL[o.level]}${o.dept?' · '+escapeHtml(o.dept):''}</span>${escapeHtml(o.title)}${o.description?`<div class="pm-org-desc">${escapeHtml(o.description)}</div>`:''}</div>` + (byParent[o.id]||[]).map(ch=>node(ch, d+1)).join('');
-  return `<div class="lb-org"><div class="lb-sec-h" style="font-size:15px"><span>우리 조직 목표 <span class="lb-rv-sub">내 KPI는 이 중 하나에 연결합니다</span></span></div><div class="lb-org-box">${roots.map(o=>node(o,0)).join('')}</div></div>`;
+  return `<div class="content-block lb-org"><div class="sec-title">🏢 우리 조직 목표 <span class="pf-sub">내 KPI는 이 중 하나에 연결합니다</span></div><div class="lb-org-box">${roots.map(o=>node(o,0)).join('')}</div></div>`;
 }
 function pmGoalEditor(g, i, c){
   const opts = (_pmSheet?.linkable||[]).map(o=>`<option value="${o.id}" ${String(g.parent_org_goal_id)===String(o.id)?'selected':''}>[${PM_LEVEL[o.level]}${o.dept?' '+escapeHtml(o.dept):''}] ${escapeHtml(o.title)}</option>`).join('');
@@ -3116,6 +3134,14 @@ function pmGoalEditor(g, i, c){
 </div>`;
 }
 
+// 성과관리 화면 머리말 — 다른 페이지와 같은 순서(경로 · 제목 · 설명), 오른쪽에 주요 버튼
+function pfHead(title, sub, acts){
+  return `<div class="page-head pf-head"><div><div class="breadcrumb"><span>홈</span><span>›</span><span class="cur">${title}</span></div>
+  <div class="page-title">${title}</div><div class="page-sub">${sub}</div></div>${acts ? `<div class="lb-acts">${acts}</div>` : ''}</div>`;
+}
+const PF_GOAL_SUB = '올해 이룰 목표를 쓰고 진행 상황을 기록합니다';
+const PF_REVIEW_SUB = '본인평가를 쓰고, 담당하는 구성원을 평가합니다';
+
 function renderGoals(user){
   if(_pmSheet === null){
     loadPmSheet();
@@ -3125,19 +3151,22 @@ function renderGoals(user){
   const notice = (_pmNotice && Date.now() < _pmNotice.until) ? `<div class="pm-notice pm-notice-${_pmNotice.type}">${escapeHtml(_pmNotice.text)}</div>` : '';
   if(_pmSheet.error) return `${notice}<div class="content-block">${escapeHtml(_pmSheet.error)}</div>`;
   const d = _pmSheet, c = d.cycle;
-  if(!c) return `<div class="lb-head"><h1 class="lb-title">내 목표</h1></div><div class="lb-empty">${PM_SVG.inbox}<b>지금 진행 중인 목표 수립이 없습니다.</b><span>목표 수립이 시작되면 여기에서 목표를 쓰고 진척을 기록합니다.</span></div>`;
+  if(!c) return `${pfHead('내 목표', PF_GOAL_SUB)}<div class="content-block"><div class="lb-empty">${PM_SVG.inbox}<b>지금 진행 중인 목표 수립이 없습니다.</b><span>목표 수립이 시작되면 여기에서 목표를 쓰고 진척을 기록합니다.</span></div></div>`;
   const st = d.sheet?.status || 'none';
   const period = (c.starts_on || c.ends_on) ? `${c.starts_on ? fmtGoalDate(c.starts_on) : ''} ~ ${c.ends_on ? fmtGoalDate(c.ends_on) : ''}` : '';
   const approverName = d.approver?.name ? `${escapeHtml(d.approver.name)}님` : '경영지원팀';
   const headActs = st === 'approved' && d.canChange && !_pmChange ? `<button class="lb-btn" onclick="pmStartChange()">${PM_SVG.swap}목표 변경 요청</button>`
     : d.canEdit && st !== 'approved' ? `<button class="lb-btn" onclick="pmSave(false)">임시저장</button><button class="lb-btn lb-btn-pri" onclick="pmSave(true)">${PM_SVG.send}제출</button>` : '';
   const head = `
-<div class="lb-head"><h1 class="lb-title">${escapeHtml(c.name)}</h1><div class="lb-acts">${headActs}</div></div>
+${pfHead('내 목표', PF_GOAL_SUB, headActs)}
+<div class="content-block">
+<div class="sec-title">📌 ${escapeHtml(c.name)}</div>
 <div class="lb-sub"><span class="pm-badge pm-badge-${st}">${PM_STATUS[st]}</span>
   <span>승인자 ${approverName}</span>
   ${period ? `<span>작성 기간 ${period}</span>` : ''}${c.status==='closed' ? '<span>작성 기간이 끝났습니다</span>' : ''}${c.status==='pilot' ? '<span>시범 운영</span>' : ''}
   ${d.sheet?.submitted_at ? `<span>제출 ${fmtGoalDate(d.sheet.submitted_at.slice(0,10))}</span>` : ''}
   ${st==='approved' && d.sheet?.decided_at ? `<span>승인 ${fmtGoalDate(d.sheet.decided_at.slice(0,10))}</span>` : ''}
+</div>
 </div>
 ${notice}`;
 
@@ -3154,9 +3183,9 @@ ${notice}`;
   if(_pmChange && st === 'approved'){
     const max = c.max_goals || 5;
     return head + pmOrgTreeHtml() + `
-<div class="lb-draft">
-  <div class="lb-sec-h"><span>목표 변경 요청 <span class="lb-rv-sub">리더가 승인하면 바뀝니다 · 그전까지는 지금 목표 유지</span></span>
-    ${(_pmDraft||[]).length < max ? `<button class="lb-btn" onclick="pmAddGoal()">+ 목표 생성</button>` : `<span class="lb-rv-sub">최대 ${max}개</span>`}</div>
+<div class="content-block lb-draft">
+  <div class="sec-title">✏️ 목표 변경 요청 <span class="pf-sub">리더가 승인하면 바뀝니다 · 그전까지는 지금 목표 유지</span>
+    <span class="pf-acts">${(_pmDraft||[]).length < max ? `<button class="lb-btn" onclick="pmAddGoal()">+ 목표 생성</button>` : `<span class="pf-sub">최대 ${max}개</span>`}</span></div>
   <div class="lb-f"><label>변경 사유<i class="lb-req">*</i><span>리더와 경영지원팀이 봅니다. 예: 조직 개편으로 담당 업무가 바뀜</span></label>
   <textarea class="pm-ta" rows="2" maxlength="1000" oninput="_pmChange.reason=this.value">${escapeHtml(_pmChange.reason)}</textarea></div>
   <div class="pm-rules lb-rules" id="pm-rules">${pmRulesHtml()}</div>
@@ -3168,15 +3197,15 @@ ${notice}`;
   if(d.canEdit){
     const max = c.max_goals || 5;
     return head + rejectBox + reopenBox + pmOrgTreeHtml() + `
-<div class="lb-draft">
-  <div class="lb-sec-h"><span>내 KPI <span class="lb-rv-sub">${c.min_goals}~${max}개${(c.ai_weight ?? 20) > 0 ? ` · AI KPI ${c.ai_min ?? 1}~${c.ai_max ?? 2}개 합 ${c.ai_weight ?? 20}%` : ''} · 가중치 합 100</span></span>
-    ${(_pmDraft||[]).length < max ? `<button class="lb-btn" onclick="pmAddGoal()">+ 목표 생성</button>` : `<span class="lb-rv-sub">최대 ${max}개</span>`}</div>
+<div class="content-block lb-draft">
+  <div class="sec-title">🎯 내 KPI <span class="pf-sub">${c.min_goals}~${max}개${(c.ai_weight ?? 20) > 0 ? ` · AI KPI ${c.ai_min ?? 1}~${c.ai_max ?? 2}개 합 ${c.ai_weight ?? 20}%` : ''} · 가중치 합 100</span>
+    <span class="pf-acts">${(_pmDraft||[]).length < max ? `<button class="lb-btn" onclick="pmAddGoal()">+ 목표 생성</button>` : `<span class="pf-sub">최대 ${max}개</span>`}</span></div>
   <div class="pm-rules lb-rules" id="pm-rules">${pmRulesHtml()}</div>
   ${pmDraftListHtml()}
   <div class="lb-draft-foot"><span class="lb-foot" style="margin:0">목표를 누르면 오른쪽에서 고칠 수 있습니다.</span><span style="flex:1"></span><button class="lb-btn" onclick="pmSave(false)">임시저장</button><button class="lb-btn lb-btn-pri" onclick="pmSave(true)">${PM_SVG.send}제출</button></div>
 </div>${pmEdDrawerHtml(c)}
-<div class="lb-guide">
-  <div class="lb-sec-h" style="font-size:15px"><span>작성 안내 <span class="lb-rv-sub">26년 성과관리 제도 안내 기준</span></span></div>
+<div class="content-block lb-guide">
+  <div class="sec-title">📝 작성 안내 <span class="pf-sub">26년 성과관리 제도 안내 기준</span></div>
   <ul>
     <li>회사·실·팀 목표 중 내가 기여할 목표를 골라 연결하고, 그 목표를 이루는 데 가장 임팩트 있는 활동을 KPI로 씁니다.</li>
     <li>가급적 숫자로 잴 수 있게(지표·시작값·목표값) 씁니다. 정성 목표라면 리더와 합의한 평가 기준을 꼭 적습니다.</li>
@@ -3209,7 +3238,7 @@ ${notice}`;
   const canRecall = st === 'submitted' && (c.status === 'open' || c.status === 'pilot');
   return head + rejectBox + weightBox + pmOrgTreeHtml() + `
 <div class="content-block">
-  <div class="sec-title">내 KPI</div>
+  <div class="sec-title">🎯 내 KPI</div>
   ${list}
   ${canRecall ? `<div class="pm-actions"><button class="btn btn-sm pm-btn-ghost" onclick="pmRecall()">제출 취소하고 고치기</button></div>` : ''}
 </div>`;
@@ -3326,18 +3355,18 @@ function prCycleRowsHtml(cs, curId){
     return `<div class="lb-cy-tr ${x.id === curId ? 'on' : ''}" onclick="prSetCycle(${x.id})"><div><span class="lb-chip lb-chip-org">${prIsConv(x) ? '전환 심사' : '정기 리뷰'}</span></div><div class="lb-cy-nm">${escapeHtml(x.name)}</div><div><span class="lb-ph lb-ph-${ph[1]}">${ph[0]}</span></div><div class="lb-cy-d">${a || b ? `${a || ''} ~ ${b || ''}` : '-'}</div></div>`; }).join('');
 }
 function prCycleTblHtml(cs, curId){
-  return `<div class="lb-filters pm-filters"><label class="lb-search">${PM_SVG.search}<input type="search" placeholder="리뷰 검색" value="${escapeHtml(_prQ)}" oninput="_prQ=this.value;document.getElementById('lb-cy-rows').innerHTML=prCycleRowsHtml(prCycles(),${curId || 'null'})"></label><span style="flex:1"></span>
+  return `<div class="content-block"><div class="sec-title">📋 리뷰 목록</div><div class="lb-filters pm-filters"><label class="lb-search">${PM_SVG.search}<input type="search" placeholder="리뷰 검색" value="${escapeHtml(_prQ)}" oninput="_prQ=this.value;document.getElementById('lb-cy-rows').innerHTML=prCycleRowsHtml(prCycles(),${curId || 'null'})"></label><span style="flex:1"></span>
     <label class="lb-tog"><input type="checkbox" ${_prShowDone ? 'checked' : ''} onchange="_prShowDone=this.checked;document.getElementById('lb-cy-rows').innerHTML=prCycleRowsHtml(prCycles(),${curId || 'null'})"><i></i>종료된 리뷰 보기</label></div>
-  <div class="lb-cy"><div class="lb-cy-tr lb-cy-th"><div>카테고리</div><div>리뷰</div><div>단계</div><div>기간</div></div><div id="lb-cy-rows">${prCycleRowsHtml(cs, curId)}</div></div>`;
+  <div class="lb-cy"><div class="lb-cy-tr lb-cy-th"><div>카테고리</div><div>리뷰</div><div>단계</div><div>기간</div></div><div id="lb-cy-rows">${prCycleRowsHtml(cs, curId)}</div></div></div>`;
 }
 function prSetCycle(id){ _prCycleId = Number(id); _prList = null; render(); }
 
 function renderReviews(user){
   if(_prMe === null){ prLoadMe(); return `<div class="content-block"><div class="loading"><div class="spinner"></div></div></div>`; }
   if(_prList === null){ prLoadList(); return `<div class="content-block"><div class="loading"><div class="spinner"></div></div></div>`; }
-  if(_prList.error) return `<div class="lb-head"><h1 class="lb-title">리뷰</h1></div><div class="pm-notice pm-notice-error">${escapeHtml(_prList.error)}</div>`;
+  if(_prList.error) return `${pfHead('내 리뷰', PF_REVIEW_SUB)}<div class="pm-notice pm-notice-error">${escapeHtml(_prList.error)}</div>`;
   const d = _prList, c = d.cycle, cs = prCycles(), conv = prIsConv(c);
-  if(!c) return `<div class="lb-head"><h1 class="lb-title">리뷰</h1></div>${prCycleTblHtml(cs, null)}`;
+  if(!c) return `${pfHead('내 리뷰', PF_REVIEW_SUB)}${prCycleTblHtml(cs, null)}`;
   const sel = prCycleTblHtml(cs, c.id);
   const tasks = d.tasks || [];
   const row = t => {
@@ -3353,7 +3382,7 @@ function renderReviews(user){
   };
   const mine = tasks.filter(t => t.kind === 'self'), down = tasks.filter(t => t.kind !== 'self');
   return `
-<div class="lb-head"><h1 class="lb-title">리뷰</h1></div>
+${pfHead('내 리뷰', PF_REVIEW_SUB)}
 ${(_pmNotice && Date.now() < _pmNotice.until) ? `<div class="pm-notice pm-notice-${_pmNotice.type}">${escapeHtml(_pmNotice.text)}</div>` : ''}
 ${sel}
 ${conv ? '<div class="pr-conv-note">계약직 → 정규직 전환 심사입니다. 본인평가 → 팀장 평가·추천 → 실장 평가 순으로 진행되고, 이후 경영지원팀 심사와 대표 보고를 거쳐 결정됩니다. 점수·결과는 평가자에게 공개되지 않습니다.</div>' : ''}
@@ -3362,8 +3391,8 @@ ${down.length && d.guide?.dist ? `<div class="content-block pr-guide"><div class
   <div class="pr-dist">${['S', 'A', 'B', 'C'].map(g => `<div><b>${g}</b><span>${d.guide.dist[g][0]}~${d.guide.dist[g][1]}%</span></div>`).join('')}</div></div>` : ''}
 ${d.result?.open && d.result.target ? `<div class="content-block pr-resbox"><div><div class="sec-title" style="margin-bottom:4px">평가 결과가 공개되었습니다</div><div class="pm-meta">최종 등급과 1·2차 평가자 종합 의견을 확인할 수 있습니다.</div></div>
   <div style="display:flex;align-items:center;gap:16px">${d.result.grade ? `<div class="pr-bigg" style="width:54px;height:54px;font-size:26px">${escapeHtml(d.result.grade)}</div>` : ''}<button class="btn btn-primary btn-sm" onclick="prOpenResult()">결과 확인</button></div></div>` : ''}
-<div class="lb-rv">
-  <div class="lb-sec-h" style="margin-top:32px"><span>${escapeHtml(c.name)} <span class="lb-rv-sub">${conv ? '정규직 전환 심사 · ' : ''}본인평가 ${prRange(c.self_from, c.self_to)} · 1차 ${prRange(c.d1_from, c.d1_to)} · 2차 ${prRange(c.d2_from, c.d2_to)}${c.status === 'closed' ? ' · 마감' : ''}</span></span></div>
+<div class="content-block lb-rv">
+  <div class="sec-title" style="flex-wrap:wrap">✍️ ${escapeHtml(c.name)} <span class="pf-sub">${conv ? '정규직 전환 심사 · ' : ''}본인평가 ${prRange(c.self_from, c.self_to)} · 1차 ${prRange(c.d1_from, c.d1_to)} · 2차 ${prRange(c.d2_from, c.d2_to)}${c.status === 'closed' ? ' · 마감' : ''}</span></div>
   <div class="lb-rv-th"><div>단계</div><div>대상</div><div>상태 · 기한</div></div>
   ${tasks.length ? mine.map(row).join('') + (down.length ? `<div class="pr-sep">내가 평가할 구성원 (${down.length}명)</div>` + down.map(row).join('') : '') : '<div class="pm-tbl-empty">작성할 리뷰가 없습니다. 평가 대상이 아니거나 아직 대상자 확정 전입니다.</div>'}
 </div>
@@ -4181,14 +4210,17 @@ function renderOneOnOne(){
       return `<button class="oob-card" onclick="ooGo(${x.pair_id},${x.meeting_id})">${ooAvHtml(x.other.name)}<div><b>${escapeHtml(x.other.name)}</b><span>${ooYmdDow(x.meet_on)}${x.meet_at ? ' ' + escapeHtml(x.meet_at) : ''}</span></div><em>${dd <= 0 ? '오늘' : dd === 1 ? '내일' : 'D-' + dd}</em></button>`; }).join('')}</div>`
     : `<div class="lb-empty lb-empty-sm">${PM_SVG.inbox}<span>5일 내 예정된 1:1 미팅이 없습니다.</span></div>`;
   return `
-<div class="lb-head"><h1 class="lb-title">1:1 미팅</h1><div class="lb-acts"><button class="lb-btn lb-btn-pri" onclick="ooOpenCreate()">+ 1:1 미팅 생성</button></div></div>
-<div class="lb-sub"><span>함께 정한 어젠다와 메모는 두 사람만 볼 수 있습니다. 관리자도 내용은 볼 수 없습니다.</span></div>
+${pfHead('1:1 미팅', '함께 정한 어젠다와 메모는 두 사람만 볼 수 있습니다. 관리자도 내용은 볼 수 없습니다', '<button class="lb-btn lb-btn-pri" onclick="ooOpenCreate()">+ 1:1 미팅 생성</button>')}
 ${(!sel && _oo.msg && Date.now() < _oo.msg.until) ? `<div class="pm-notice pm-notice-${_oo.msg.type}">${escapeHtml(_oo.msg.text)}</div>` : ''}
 ${me.error ? `<div class="pm-notice pm-notice-error">${escapeHtml(me.error)}</div>` : ''}
-<div class="lb-sec-h">5일 내 미팅 (${soon.length})</div>
+<div class="content-block">
+<div class="sec-title">📅 5일 내 미팅 <span class="pf-sub">${soon.length}건</span></div>
 ${soonHtml}
-<div class="lb-sec-h" style="margin-top:36px"><span>전체 미팅 리스트</span><label class="lb-search">${PM_SVG.search}<input type="search" placeholder="구성원 검색" value="${escapeHtml(_oo.q || '')}" oninput="ooListQ(this.value)"></label></div>
+</div>
+<div class="content-block">
+<div class="sec-title">🤝 전체 미팅 리스트 <span class="pf-acts"><label class="lb-search">${PM_SVG.search}<input type="search" placeholder="구성원 검색" value="${escapeHtml(_oo.q || '')}" oninput="ooListQ(this.value)"></label></span></div>
 <div class="oob-tbl"><div class="oob-tr oob-th"><div>이름</div><div>조직</div><div>역할</div><div>다음 미팅</div><div>최근 미팅</div><div>반복</div></div><div id="oob-rows">${ooRowsHtml()}</div></div>
+</div>
 ${sel ? ooFullHtml() : ''}${ooModalHtml()}`;
 }
 
