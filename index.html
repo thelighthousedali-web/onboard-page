@@ -1069,6 +1069,19 @@ body:has(.oob) .chat-fab{display:none}
 }
 .lb-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:64px 16px;border:1px solid #E2E5E9;border-radius:8px;color:#9AA3AD;text-align:center;margin-top:20px}
 .lb-empty b{color:#1A2128;font-size:14px;font-weight:600;margin-top:6px}.lb-empty span{font-size:13px;color:#6B7684}
+.pm-oc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.pm-oc-h{font-size:13px;font-weight:700;color:var(--gray);margin:0 0 8px}
+.pm-oc-card{border:1px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.pm-oc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:var(--light);padding:10px 14px;font:inherit;font-size:13.5px;cursor:pointer;text-align:left}
+.pm-oc-gbtn{display:flex;flex-direction:column;gap:6px;width:100%;border:0;border-top:1px solid var(--border);background:#fff;padding:11px 14px;font:inherit;cursor:pointer;text-align:left}
+.pm-oc-gbtn:hover{background:#FAFAFB}
+.pm-oc-gt{font-size:13.5px;line-height:1.5;color:var(--dark)}
+.pm-oc-prog{display:flex;align-items:center;gap:8px;font-size:12.5px}.pm-oc-prog .pm-bar{flex:1}
+.pm-oc-kpis{padding:6px 14px 8px;background:#FFF8F3}
+.pm-oc-kpi{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:6px 0;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.pm-oc-kpi .pm-oc-gt{flex:1;min-width:0;font-size:13px}
+.pm-oc-only{display:block;margin:8px 14px 10px}
+@media(max-width:768px){.pm-oc{grid-template-columns:1fr}}
 /* ── 성과관리 화면도 다른 페이지와 같은 모양: 경로·제목 / 흰 카드 / 주황 소제목 / 짙은 표 머리 ── */
 .pf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sec-title .pf-sub{font-size:12.5px;font-weight:400;color:var(--gray)}
@@ -2265,7 +2278,7 @@ async function pmCall(body){
     return { ok: false, status: 0, data: { error: '서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.' } };
   }
 }
-function pmReset(){ prReset(); ntReset(); ooReset(); _pmVis = null; _pmTeam = null; _pmMe = null; _pmSheet = null; _pmDraft = null; _pmNotice = null; _pmOpen = {}; _pmCk = null; _pmChange = null; _pmCm = {}; }
+function pmReset(){ prReset(); ntReset(); ooReset(); _pmOrg = null; _pmOrgSel = { div:'', open:{}, goal:{} }; _pmVis = null; _pmTeam = null; _pmMe = null; _pmSheet = null; _pmDraft = null; _pmNotice = null; _pmOpen = {}; _pmCk = null; _pmChange = null; _pmCm = {}; }
 let _pmOpen = {};     // 펼친 목표(기록·코멘트) {goalId:true}
 let _pmCk = null;     // 작성 중인 체크인 {goalId, value, progress, state, note}
 let _pmChange = null; // 작성 중인 변경 요청 {reason}
@@ -2359,7 +2372,7 @@ async function loadPmSheet(){
   if(!ok){
     _pmSheet = { error: status === 401 ? '로그인이 만료되었습니다. 로그아웃 후 다시 로그인해 주세요.' : (data.error || '목표 정보를 불러오지 못했습니다.') };
   } else {
-    _pmSheet = data;
+    _pmSheet = data; _pmOrg = null;
     const goals = pmDraftFromRows(data.goals, data.cycle);
     const min = data.cycle?.min_goals || 3;
     while(goals.length < min) goals.push(pmBlankGoal(data.cycle));
@@ -2758,7 +2771,7 @@ function pmApprovedCard(g, i, d){
 // ── 승인 후 목표 목록: 레몬베이스 '목표' 화면 배치(탭 + 진행 상황·검색 필터 + 트리 표) ──
 // 내 목표 = 내 KPI·핵심 과제 / 내 팀 목표 = 우리 팀 목표와 거기 연결된 내 KPI / 전체 목표 = 전사→실→팀 목표 트리에 내 KPI를 연결 위치에
 let _pmTree = { tab:'mine', q:'', st:'', closed:{} };
-const PM_TREE_TABS = { mine:'내 목표', team:'내 팀 목표', all:'전체 목표' };
+const PM_TREE_TABS = { mine:'내 목표', team:'내 팀 목표', all:'전체 목표', org:'조직도' };
 // 리더(팀원이 있는 사람)에게만 '내 팀원 목표' 탭이 '내 팀 목표' 다음에 보인다
 function pmTreeTabs(){
   const lead = ((_pmMe?.teamCount || 0) + (_pmMe?.dirCount || 0)) > 0, out = {};
@@ -2869,7 +2882,55 @@ function pmTreeRow(n, depth, d, filtering){
     <div>${mode === 'none' ? `<div class="lb-prog"><b>-</b><span class="lb-pst">${(PM_STATE[g.state]||PM_STATE.not_started)[0]}</span></div>` : pmSBar(g.progress_pct, g.state || 'not_started')}</div>
     <div class="c-act"><button class="lb-more" onclick="event.stopPropagation();pmRowMenu(event,${g.id},${canCk ? 1 : 0}${d._email ? `,'${escapeHtml(d._email)}'` : ''})" aria-label="더보기">${PM_SVG.more}</button></div></div>${sub}`;
 }
+// ── 조직도 보기: 전사 → 실 → 팀 3단. 조직 목표는 org_goals(내가 볼 수 있는 것만), 그 아래 펼치는 KPI는 내 것 ──
+let _pmOrg = null, _pmOrgSel = { div:'', open:{}, goal:{} };
+async function pmLoadOrg(cid){
+  if(_pmOrg) return;
+  _pmOrg = { loading:true };
+  const { ok, data } = await pmCall({ action:'org_goals', cycleId: cid });
+  _pmOrg = ok ? { goals: data.goals || [] } : { error: data.error || '조직 목표를 불러오지 못했습니다.' };
+  render();
+}
+function pmOrgToggle(key, cur){ _pmOrgSel.open[key] = !cur; render(); }
+function pmOrgGoalToggle(id){ _pmOrgSel.goal[id] = !_pmOrgSel.goal[id]; render(); }
+function pmOrgOnlyDiv(dept){ _pmOrgSel.div = _pmOrgSel.div === dept ? '' : dept; render(); }
+function pmOrgChartHtml(d){
+  if(!_pmOrg){ pmLoadOrg(d.cycle.id); return `<div class="pm-tbl-empty">불러오는 중…</div>`; }
+  if(_pmOrg.loading) return `<div class="pm-tbl-empty">불러오는 중…</div>`;
+  if(_pmOrg.error) return `<div class="pm-tbl-empty">${escapeHtml(_pmOrg.error)}</div>`;
+  const all = _pmOrg.goals;
+  if(!all.length) return `<div class="pm-tbl-empty">등록된 조직 목표가 아직 없습니다.</div>`;
+  const byId = new Map(all.map(o=>[o.id, o]));
+  const divOf = o => { for(let p = o, n = 0; p && n < 10; p = byId.get(p.parent_id), n++) if(p.level === 'division') return p.dept; return ''; };
+  const divs = [...new Set(all.filter(o=>o.level==='division').map(o=>o.dept))];
+  const sel = divs.includes(_pmOrgSel.div) ? _pmOrgSel.div : '';
+  const mobile = window.innerWidth < 769;
+  const mine = (d.goals||[]).filter(g=>!g.parent_goal_id);
+  const myName = d.employee?.name || '';
+  const goalHtml = o => {
+    const kids = mine.filter(k=>String(k.parent_org_goal_id)===String(o.id));
+    const open = !!_pmOrgSel.goal[o.id], others = Math.max((o.linked_count||0) - kids.length, 0);
+    return `<div><button type="button" class="pm-oc-gbtn" aria-expanded="${open}" onclick="pmOrgGoalToggle(${o.id})">
+      <span class="pm-oc-gt">${escapeHtml(o.title)}</span><span class="pm-oc-prog">${pmBar(o.progress)}<b>${o.progress == null ? '-' : o.progress + '%'}</b></span>
+      <span class="pm-meta">연결된 KPI ${o.linked_count||0}개${kids.length ? ` · 내 KPI ${kids.length}개` : ''} ${open ? '▲' : '▼'}</span></button>
+      ${open ? `<div class="pm-oc-kpis">${kids.map(k=>`<button type="button" class="pm-oc-kpi" onclick="pmOpenPanel(${k.id})"><span class="pm-av">${escapeHtml(myName.slice(-2))}</span><span class="pm-oc-gt">${escapeHtml(k.title)}</span><b>${k.progress_pct == null ? '-' : k.progress_pct + '%'}</b></button>`).join('')}
+        ${others ? `<div class="pm-meta" style="padding:6px 0">다른 구성원의 KPI ${others}개는 본인과 리더가 볼 수 있습니다.</div>` : ''}${!kids.length && !others ? '<div class="pm-meta" style="padding:6px 0">연결된 KPI가 없습니다.</div>' : ''}</div>` : ''}</div>`;
+  };
+  const card = (key, name, goals, defOpen, extra) => {
+    const open = _pmOrgSel.open[key] ?? defOpen;
+    return `<div class="pm-oc-card"><button type="button" class="pm-oc-head" aria-expanded="${open}" onclick="pmOrgToggle('${escapeHtml(key)}',${open})"><b>${escapeHtml(name)}</b><span class="pm-meta">목표 ${goals.length}개 ${open ? '▲' : '▼'}</span></button>${open ? goals.map(goalHtml).join('') + (extra || '') : ''}</div>`;
+  };
+  const group = list => [...new Set(list.map(o=>o.dept))].map(dept => ({ dept, goals: list.filter(o=>o.dept===dept) }));
+  const col = (title, cards) => `<div><h4 class="pm-oc-h">${title}</h4>${cards || '<div class="pm-meta" style="padding:8px 0">등록된 목표가 없습니다.</div>'}</div>`;
+  const company = all.filter(o=>o.level==='company');
+  const divCards = group(all.filter(o=>o.level==='division' && (!sel || o.dept===sel))).map(g => card('division:' + g.dept, g.dept, g.goals, !mobile,
+    divs.length > 1 ? `<button type="button" class="pm-link pm-oc-only" onclick="pmOrgOnlyDiv('${escapeHtml(g.dept)}')">${sel ? '전체 실 보기' : '이 실의 팀만 보기'}</button>` : '')).join('');
+  const teamCards = group(all.filter(o=>o.level==='team' && (!sel || divOf(o)===sel))).map(g => card('team:' + g.dept, g.dept, g.goals, !mobile)).join('');
+  return `${divs.length > 1 ? `<div class="pm-filters lb-filters"><select onchange="_pmOrgSel.div=this.value;render()" aria-label="실 선택"><option value="">전체 실</option>${divs.map(x=>`<option ${x===sel?'selected':''}>${escapeHtml(x)}</option>`).join('')}</select></div>` : ''}
+  <div class="pm-oc">${col('전사', company.length ? card('company', '전사', company, true) : '')}${col('실', divCards)}${col('팀', teamCards)}</div>`;
+}
 function pmTreeBody(d){
+  if(_pmTree.tab === 'org') return pmOrgChartHtml(d);
   if(_pmTree.tab === 'tm' && pmTreeTabs().tm) return pmTeamBody(d);
   if(_pmTree.tab === 'tm') _pmTree.tab = 'mine';
   const q = String(_pmTree.q || '').trim().toLowerCase(), st = _pmTree.st;
@@ -2909,19 +2970,20 @@ function pmRowMenu(e, id, canCk, email){
 document.addEventListener('click', e => { if(!e.target.closest('#lb-rowmenu,.lb-more')) document.getElementById('lb-rowmenu')?.remove(); });
 window.addEventListener('scroll', () => document.getElementById('lb-rowmenu')?.remove(), true);
 function pmTreeHtml(d){
+  const org = _pmTree.tab === 'org';
   return `
 <div class="content-block lb-list">
   <div class="sec-title">🎯 목표 현황</div>
   <div class="pm-ttabs lb-tabs" role="tablist">${Object.entries(pmTreeTabs()).map(([k,l])=>`<button type="button" role="tab" class="${_pmTree.tab===k?'on':''}" onclick="pmTreeSet('tab','${k}')">${l}</button>`).join('')}</div>
-  <div class="pm-filters lb-filters">
+  ${org ? '' : `<div class="pm-filters lb-filters">
     <label class="lb-search">${PM_SVG.search}<input type="search" placeholder="목표 검색" value="${escapeHtml(_pmTree.q)}" oninput="pmTreeSet('q',this.value)"></label>
     <select onchange="pmTreeSet('st',this.value)" aria-label="진행 상황" ${_pmTree.tab==='tm' ? 'disabled title="팀원 목표 탭에서는 검색만 쓸 수 있습니다"' : ''}><option value="">진행 상황 전체</option>${PM_STATE_ORDER.map(s=>`<option value="${s}" ${_pmTree.st===s?'selected':''}>${PM_STATE[s][0]}</option>`).join('')}</select>
     <span style="flex:1"></span>
     <span class="pm-meta" style="display:flex;align-items:center;gap:8px;min-width:200px">내 전체 진척도 <span style="flex:1;min-width:80px">${pmBar(d.progress)}</span><b style="color:var(--dark)">${d.progress == null ? '-' : d.progress + '%'}</b></span>
   </div>
-  <div class="pm-tr pm-th"><div>목표</div><div class="c-ap"></div><div class="c-tag">태그</div><div class="c-dept">담당 조직</div><div class="c-own">담당자</div><div>진척도</div><div class="c-act"></div></div>
+  <div class="pm-tr pm-th"><div>목표</div><div class="c-ap"></div><div class="c-tag">태그</div><div class="c-dept">담당 조직</div><div class="c-own">담당자</div><div>진척도</div><div class="c-act"></div></div>`}
   <div id="pm-tree-body">${pmTreeBody(d)}</div>
-  <div class="lb-foot">목표를 누르면 진척 그래프·체크인·코멘트·변경 내역을 볼 수 있습니다. 체크인은 한 달에 한 번 이상 권장. 내 전체 진척도는 가중치 반영(목표별 100% 상한).</div>
+  <div class="lb-foot">${org ? '조직 목표를 누르면 연결된 KPI가 펼쳐집니다. 내가 볼 수 있는 조직의 목표만 보입니다.' : `목표를 누르면 진척 그래프·체크인·코멘트·변경 내역을 볼 수 있습니다. 체크인은 한 달에 한 번 이상 권장. 내 전체 진척도는 가중치 반영(목표별 100% 상한).`}</div>
 </div>`;
 }
 
