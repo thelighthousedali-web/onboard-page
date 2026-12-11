@@ -1480,21 +1480,40 @@ const DB = {
 let state = {page:'login', sub:null};
 let _pageContent = {};
 
+// 장표 슬라이드쇼 — 헥토 그룹 소개(hg)·헥토큐앤엠 소개(co, 12-11 소개서 REV.2610 31장) 공통
 const HG_SLIDES = Array.from({length:25}, (_,i) => `hectogroup-slides/slide-${String(i+1).padStart(2,'0')}.png`);
-let _hgSlideIdx = 0;
-function hgSlideNav(dir){
-  _hgSlideIdx = Math.max(0, Math.min(HG_SLIDES.length-1, _hgSlideIdx + dir));
-  const img = document.getElementById('hg-slide-img');
-  const counter = document.getElementById('hg-slide-counter');
-  if(img) img.src = HG_SLIDES[_hgSlideIdx];
-  if(counter) counter.textContent = `${_hgSlideIdx+1} / ${HG_SLIDES.length}`;
+const CO_SLIDES = Array.from({length:31}, (_,i) => `company-slides/slide-${String(i+1).padStart(2,'0')}.jpg`);
+const SLIDE_SETS = { hg: HG_SLIDES, co: CO_SLIDES };
+const _slideIdx = { hg: 0, co: 0 };
+function slideNav(k, dir){
+  const list = SLIDE_SETS[k]; if(!list) return;
+  _slideIdx[k] = Math.max(0, Math.min(list.length-1, _slideIdx[k] + dir));
+  const img = document.getElementById(`${k}-slide-img`);
+  const counter = document.getElementById(`${k}-slide-counter`);
+  if(img) img.src = list[_slideIdx[k]];
+  if(counter) counter.textContent = `${_slideIdx[k]+1} / ${list.length}`;
+  if(list[_slideIdx[k]+1]) (new Image()).src = list[_slideIdx[k]+1]; // 다음 장 미리 받아 두기
 }
-function hgSlideFullscreen(){
-  const el = document.getElementById('hg-slideshow');
+function slideFullscreen(k){
+  const el = document.getElementById(`${k}-slideshow`);
   if(!el) return;
   if(document.fullscreenElement) document.exitFullscreen();
   else el.requestFullscreen?.();
 }
+function slideshowHtml(k, alt){
+  _slideIdx[k] = 0;
+  const list = SLIDE_SETS[k];
+  return `<div class="hg-slideshow" id="${k}-slideshow">
+    <img id="${k}-slide-img" src="${list[0]}" alt="${alt}">
+    <button type="button" class="hg-slide-btn hg-slide-prev" onclick="slideNav('${k}',-1)" aria-label="이전 슬라이드">‹</button>
+    <button type="button" class="hg-slide-btn hg-slide-next" onclick="slideNav('${k}',1)" aria-label="다음 슬라이드">›</button>
+    <button type="button" class="hg-slide-fullscreen" onclick="slideFullscreen('${k}')" aria-label="전체화면">⛶</button>
+    <div class="hg-slide-counter" id="${k}-slide-counter">1 / ${list.length}</div>
+  </div>`;
+}
+// 예전 이름 — HR 허브 편집 화면에 저장된 헥토 그룹 소개 HTML(onclick="hgSlideNav(-1)")이 계속 동작하도록 남겨 둠
+function hgSlideNav(dir){ slideNav('hg', dir); }
+function hgSlideFullscreen(){ slideFullscreen('hg'); }
 
 const PAGE_META = [
   {key:'company',        label:'헥토큐앤엠 소개',  icon:'🏢'},
@@ -4612,7 +4631,6 @@ function renderOnboardingSurveyBanner(user){
    HECTO GROUP PAGE
 ════════════════════════════════════════ */
 function renderHectoGroup(){
-  _hgSlideIdx = 0;
   return `
 <div class="page-head">
   <div class="breadcrumb"><span>홈</span><span>›</span><span class="cur">헥토 그룹 소개</span></div>
@@ -4623,13 +4641,7 @@ function renderHectoGroup(){
 <!-- 헥토 그룹사 소개 자료 슬라이드쇼 -->
 <div class="content-block">
   <div class="sec-title">📑 헥토 그룹사 소개 자료</div>
-  <div class="hg-slideshow" id="hg-slideshow">
-    <img id="hg-slide-img" src="${HG_SLIDES[0]}" alt="헥토 그룹사 소개 자료">
-    <button type="button" class="hg-slide-btn hg-slide-prev" onclick="hgSlideNav(-1)" aria-label="이전 슬라이드">‹</button>
-    <button type="button" class="hg-slide-btn hg-slide-next" onclick="hgSlideNav(1)" aria-label="다음 슬라이드">›</button>
-    <button type="button" class="hg-slide-fullscreen" onclick="hgSlideFullscreen()" aria-label="전체화면">⛶</button>
-    <div class="hg-slide-counter" id="hg-slide-counter">1 / ${HG_SLIDES.length}</div>
-  </div>
+  ${slideshowHtml('hg', '헥토 그룹사 소개 자료')}
 </div>
 
 <!-- 비전 선포식 영상 -->
@@ -5041,6 +5053,7 @@ function renderMission(user){
    COMPANY PAGE
 ════════════════════════════════════════ */
 function renderCompany(){
+  // 12-11: 소개서(HQ_헥토큐앤엠_소개서_REV.2610, 31장)를 헥토 그룹 소개처럼 넘겨 보는 장표로 교체 — 예전 개요·연혁·핵심가치 이미지 묶음은 뺌
   return `
 <div class="page-head">
   <div class="breadcrumb"><span>홈</span><span>›</span><span class="cur">헥토큐앤엠 소개</span></div>
@@ -5049,52 +5062,8 @@ function renderCompany(){
 </div>
 
 <div class="content-block">
-  <div class="sec-title">🏢 회사 개요</div>
-  <div class="highlight">
-    <p>2018년 설립된 <strong>소프트웨어 테스트 전문기업</strong>으로, QA·모니터링·동향 등을 통해 지속적으로 품질 향상을 추구합니다.<br>
-    프로젝트 초기부터 전문 QA 컨설팅 및 체계화로 고객의 최적화된 서비스 고도화를 위해 함께합니다.</p>
-  </div>
-  <div class="img-wrap"><img src="company-overview.png" alt="회사 개요" class="guide-img"></div>
-</div>
-
-<div class="content-block">
-  <div class="sec-title">📅 연혁</div>
-  <div class="img-wrap"><img src="company-history.png" alt="회사 연혁" class="guide-img"></div>
-</div>
-
-<div class="content-block">
-  <div class="sec-title">💡 핵심 가치 (Core Value)</div>
-  <ul class="blist">
-    <li><div><strong>맞춤형 품질보증</strong><div class="sub">고객 요구사항에 최적화된 테스트 전략 제공</div></div></li>
-    <li><div><strong>24시간 365일 모니터링</strong><div class="sub">실시간 이슈 감지 및 즉각 대응</div></div></li>
-    <li><div><strong>테스트 자동화</strong><div class="sub">효율적인 반복 테스트로 품질과 속도를 동시에</div></div></li>
-  </ul>
-  <div class="img-wrap"><img src="company-value.png" alt="핵심 가치" class="guide-img"></div>
-</div>
-
-<div class="content-block">
-  <div class="sec-title">🛠️ QA 서비스</div>
-  <div class="img-wrap"><img src="company-service.png" alt="QA 서비스" class="guide-img"></div>
-</div>
-
-<div class="content-block">
-  <div class="sec-title">🏆 핵심 경쟁력</div>
-  <ul class="blist">
-    <li><div><strong>AAA급 게임 QA 경험 실무진</strong><div class="sub">리니지2레볼루션, B&S레볼루션, 검은사막 등 QA 경험자 보유 · QA 자격증 보유 비율 85%</div></div></li>
-    <li><div><strong>성과 중심의 체계적인 업무 관리</strong><div class="sub">성과지표 수립 및 관리 도구 활용을 통한 시스템화</div></div></li>
-    <li><div><strong>요구사항에 최적화된 테스트 환경 구축</strong><div class="sub">테스트 디바이스, 아이트래커, 자동화 디바이스팜 등 전문장비 보유</div></div></li>
-  </ul>
-  <div class="img-wrap"><img src="company-strength.png" alt="핵심 경쟁력" class="guide-img"></div>
-</div>
-
-<div class="content-block">
-  <div class="sec-title">🤝 주요 고객사 &amp; 프로젝트</div>
-  <div class="img-wrap"><img src="company-clients.png" alt="주요 고객사 및 프로젝트" class="guide-img"></div>
-</div>
-
-<div class="content-block">
-  <div class="sec-title">🎮 게임 프로젝트 수행 사례</div>
-  <div class="img-wrap"><img src="company-game-cases.png" alt="게임 프로젝트 수행 사례" class="guide-img"></div>
+  <div class="sec-title">📑 헥토큐앤엠 소개서</div>
+  ${slideshowHtml('co', '헥토큐앤엠 소개서')}
 </div>`;
 }
 
