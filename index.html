@@ -505,6 +505,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pm-lbl{display:block;font-size:12.5px;font-weight:700;color:#374151;margin:4px 0 4px}
 .pm-lbl span{font-weight:400;color:var(--gray)}
 .pm-hint{font-size:12px;color:#B45309;margin:-4px 0 8px}
+.lb-seg.pm-tagseg button{flex:0 0 auto;min-width:72px;padding-left:14px;padding-right:14px}
 .pm-metric{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px}
 .pm-row2{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end}
 .pm-dates{display:flex;align-items:center;gap:6px}.pm-dates .pm-in{margin-bottom:0}
@@ -2270,6 +2271,19 @@ function pmNotify(type, text){ _pmNotice = { type, text, until: Date.now() + 800
 let _pmBusy = false;
 const PM_STATUS = { none:'미작성', draft:'작성중', submitted:'제출 · 승인 대기', approved:'승인 완료', rejected:'반려 · 수정 필요' };
 
+// 사이클 설정(태그 이름·추가 태그). 목표 응답에 cycle.settings가 있으면 기억해 둔다
+let _pmSettings = {};
+const pmKindLabel = k => _pmSettings.kind_labels?.[k === 'ai' ? 'ai' : 'business'] || (k === 'ai' ? 'AI KPI' : '사업 KPI');
+const pmKindShort = k => _pmSettings.kind_labels?.[k === 'ai' ? 'ai' : 'business'] || (k === 'ai' ? 'AI' : 'KPI');
+const PM_TAG_COLORS = { gray:['#F1F3F5','#4C5967'], blue:['#EFF6FF','#1D4ED8'], green:['#ECFDF5','#047857'], orange:['#FFF4E5','#C2410C'], red:['#FEF2F2','#B91C1C'], purple:['#F5F3FF','#6D28D9'] };
+const pmTagChips = (g, st = _pmSettings) => (g?.tags || []).map(k => (st?.tags || []).find(t => t.key === k)).filter(Boolean)
+  .map(t => { const [bg, fg] = PM_TAG_COLORS[t.color] || PM_TAG_COLORS.gray; return `<span class="pm-tag" style="display:inline-block;margin:0 4px 0 0;background:${bg};color:${fg}">${escapeHtml(t.label)}</span>`; }).join('');
+function pmTag(i, key){
+  const g = _pmDraft?.[i];
+  if(!g) return;
+  g.tags = (g.tags || []).includes(key) ? g.tags.filter(x => x !== key) : [...(g.tags || []), key];
+  render();
+}
 async function pmCall(body){
   try {
     const res = await fetch(PM_URL, {
@@ -2278,6 +2292,7 @@ async function pmCall(body){
       body: JSON.stringify({ portalToken: DB.getToken(), ...body }),
     });
     const data = await res.json().catch(()=>({}));
+    if(data?.cycle?.settings) _pmSettings = data.cycle.settings;
     return { ok: res.ok, status: res.status, data };
   } catch(e){
     return { ok: false, status: 0, data: { error: '서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.' } };
@@ -2357,7 +2372,7 @@ const pmBlankMetric = () => ({ name:'', start:'', target:'', unit:'', contrib:''
 function pmBlankTask(){ return { title:'', progress_mode:'metric', metrics:[pmBlankMetric()], criteria:'', contrib:'' }; }
 function pmBlankGoal(c){
   const y = c?.year || (new Date().getFullYear() + 1);
-  return { kind:'business', parent_org_goal_id:'', title:'', progress_mode:'metric', metrics:[pmBlankMetric()], criteria:'', description:'', starts_on:`${y}-01-01`, ends_on:`${y}-12-31`, weight:'', tasks:[] };
+  return { kind:'business', tags:[], parent_org_goal_id:'', title:'', progress_mode: c?.settings?.default_progress_mode || 'metric', metrics:[pmBlankMetric()], criteria:'', description:'', starts_on:`${y}-01-01`, ends_on:`${y}-12-31`, weight:'', tasks:[] };
 }
 // 서버 행(지표 1개 예전 칸 포함) → 편집용 지표 목록
 function pmMetricsOf(g){
@@ -2368,7 +2383,7 @@ function pmMetricsOf(g){
 function pmDraftFromRows(rows, cycle){
   const blank = pmBlankGoal(cycle);
   const clean = g => Object.fromEntries(Object.entries(g).filter(([,v])=>v!=null));
-  return (rows||[]).filter(r=>!r.parent_goal_id).map(k=>({ ...blank, ...clean(k), parent_org_goal_id: k.parent_org_goal_id || '', weight: k.weight ?? '',
+  return (rows||[]).filter(r=>!r.parent_goal_id).map(k=>({ ...blank, progress_mode:'metric', ...clean(k), tags:[...(k.tags||[])], parent_org_goal_id: k.parent_org_goal_id || '', weight: k.weight ?? '',
     metrics: pmMetricsOf(k).length ? pmMetricsOf(k) : [pmBlankMetric()],
     tasks: rows.filter(t=>t.parent_goal_id===k.id).map(t=>({ ...pmBlankTask(), ...clean(t), contrib: t.contrib ?? '', metrics: pmMetricsOf(t).length ? pmMetricsOf(t) : [pmBlankMetric()] })) }));
 }
@@ -2442,7 +2457,7 @@ function pmDraftRowsHtml(){
     const pr = pmDraftProblems(g, c), par = g.parent_org_goal_id ? pmOrgTitle(g.parent_org_goal_id) : '';
     const filled = !!(g.title || parseInt(g.weight,10));
     return `<div class="pm-dr-row ${_pmEd===i?'pm-tr-sel':''}" onclick="pmEdOpen(${i})">
-      <div class="pm-tt"><span class="pm-ic">${PM_SVG.target}</span><span class="lb-chip lb-chip-${g.kind||'business'}">${g.kind==='ai'?'AI KPI':'사업 KPI'}</span><b class="t" title="${escapeHtml(g.title)}" ${g.title ? '' : 'style="color:#9CA3AF;font-weight:600"'}>${g.title ? escapeHtml(g.title) : '(제목 없음)'}</b></div>
+      <div class="pm-tt"><span class="pm-ic">${PM_SVG.target}</span><span class="lb-chip lb-chip-${g.kind||'business'}">${escapeHtml(pmKindLabel(g.kind))}</span>${pmTagChips(g)}<b class="t" title="${escapeHtml(g.title)}" ${g.title ? '' : 'style="color:#9CA3AF;font-weight:600"'}>${g.title ? escapeHtml(g.title) : '(제목 없음)'}</b></div>
       <div class="c-par pm-dr-par" title="${escapeHtml(par)}">${par ? escapeHtml(par) : '<span style="color:#B45309">상위 목표 미연결</span>'}</div>
       <div class="c-mode" style="font-size:12.5px">${escapeHtml(PM_MODES[g.progress_mode||'metric']||'')}</div>
       <div><b>${parseInt(g.weight,10) ? parseInt(g.weight,10) + '%' : '-'}</b></div>
@@ -2703,7 +2718,7 @@ const PM_FIELDS = { title:'목표', kind:'유형', weight:'가중치', parent_or
 function pmCmpVal(k, v){ if(k === 'metrics') return (v||[]).map(m=>[m.name||null, m.start==null||m.start===''?null:Number(m.start), m.target==null||m.target===''?null:Number(m.target), m.unit||null, m.contrib==null||m.contrib===''?null:Number(m.contrib)]); return v == null || v === '' ? '' : String(v); }
 function pmChangeLines(before, after){
   after = (after||[]).flatMap(k=>[k, ...((k.tasks||[]).map(t=>({ ...t, _task:true })))]);
-  const fmt = (k, v) => k === 'kind' ? (v === 'ai' ? 'AI KPI' : '사업 KPI') : k === 'progress_mode' ? (PM_MODES[v] || v) : k === 'metrics' ? ((v||[]).map(m=>`${m.name||'지표'}(${m.start ?? 0}→${m.target ?? '-'}${m.unit||''})`).join(', ') || '(없음)') : k === 'parent_org_goal_id' ? (pmOrgTitle(v) || '(없음)') : (v == null || v === '' ? '(없음)' : String(v));
+  const fmt = (k, v) => k === 'kind' ? pmKindLabel(v) : k === 'progress_mode' ? (PM_MODES[v] || v) : k === 'metrics' ? ((v||[]).map(m=>`${m.name||'지표'}(${m.start ?? 0}→${m.target ?? '-'}${m.unit||''})`).join(', ') || '(없음)') : k === 'parent_org_goal_id' ? (pmOrgTitle(v) || '(없음)') : (v == null || v === '' ? '(없음)' : String(v));
   const out = [];
   (after||[]).forEach(b => {
     const a = b.id ? (before||[]).find(x=>x.id===b.id) : null;
@@ -2732,7 +2747,7 @@ function pmChangeBox(d){
 const PM_ACT = { goal_submit:'승인 요청', goal_recall:'승인 요청 취소', goal_approve:'승인', goal_reject:'반려', goal_unapprove:'승인 취소', admin_set_status:'관리자 상태 변경', change_request:'목표 변경 요청', change_cancel:'변경 요청 취소', goal_change:'목표 변경 승인', change_reject:'변경 요청 반려' };
 function pmGoalHistory(g, d){
   const hist = [...(d.history||[])].sort((a,b)=>String(a.at).localeCompare(String(b.at)));
-  const fmt = (k, v) => k === 'kind' ? (v === 'ai' ? 'AI KPI' : '사업 KPI') : k === 'progress_mode' ? (PM_MODES[v] || v) : k === 'metrics' ? ((v||[]).map(m=>`${m.name||'지표'}(${m.start ?? 0}→${m.target ?? '-'}${m.unit||''})`).join(', ') || '(없음)') : k === 'parent_org_goal_id' ? (pmOrgTitle(v) || '(없음)') : (v == null || v === '' ? '(없음)' : String(v));
+  const fmt = (k, v) => k === 'kind' ? pmKindLabel(v) : k === 'progress_mode' ? (PM_MODES[v] || v) : k === 'metrics' ? ((v||[]).map(m=>`${m.name||'지표'}(${m.start ?? 0}→${m.target ?? '-'}${m.unit||''})`).join(', ') || '(없음)') : k === 'parent_org_goal_id' ? (pmOrgTitle(v) || '(없음)') : (v == null || v === '' ? '(없음)' : String(v));
   let prev = null; const rows = [];
   for(const h of hist){
     const mine = (h.after?.goals||[]).find(x=>x.id===g.id);
@@ -2760,7 +2775,7 @@ function pmApprovedCard(g, i, d){
   const ms = pmMetricsOf(g), u = ms[0]?.unit ? ' ' + escapeHtml(ms[0].unit) : '';
   return `
 <div class="pm-goal pm-goal-ro pm-goal-click ${_pmPanel?.goalId===g.id?'pm-goal-sel':''}" onclick="pmOpenPanel(${g.id})">
-  <div class="pm-goal-head"><b><span class="pm-kind pm-kind-${g.kind||'business'}">${g.kind==='ai'?'AI KPI':'사업 KPI'}</span> ${i+1}. ${escapeHtml(g.title)}</b><span class="pm-wt">${g.weight}%</span></div>
+  <div class="pm-goal-head"><b><span class="pm-kind pm-kind-${g.kind||'business'}">${escapeHtml(pmKindLabel(g.kind))}</span> ${i+1}. ${escapeHtml(g.title)} ${pmTagChips(g)}</b><span class="pm-wt">${g.weight}%</span></div>
   ${g.parent_org_goal_id ? `<div class="pm-parent">↳ ${escapeHtml(pmOrgTitle(g.parent_org_goal_id))}</div>` : ''}
   <div class="pm-prog">${mode === 'none' ? '<span>진척도 없음 · 상태로 관리</span>' : `${pmBar(p, g.state)}<span class="pm-pct">${p == null ? '-' : p + '%'}</span>`}${pmStateChip(g.state)}
     ${mode === 'metric' && ms.length === 1 && ms[0].current != null ? `<span>현재 ${pmNum(ms[0].current)}${u}</span>` : ''}${mode === 'metric' && ms.length > 1 ? `<span>지표 ${ms.length}개</span>` : ''}${mode === 'children' ? '<span>하위 과제로 계산</span>' : ''}
@@ -2882,7 +2897,7 @@ function pmTreeRow(n, depth, d, filtering){
   return `<div class="pm-tr pm-tr-click ${_pmPanel?.goalId===g.id?'pm-tr-sel':''}" onclick="pmOpenPanel(${g.id}${d._email ? `,null,'${escapeHtml(d._email)}'` : ''})">
     <div class="pm-tt ${n.kind === 'task' ? 'lb-task' : ''}" ${pad}>${tog}${icon}<b class="t" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</b>${n.kind === 'kpi' && g.weight ? `<span class="w">${g.weight}%</span>` : ''}</div>
     <div class="c-ap"><span class="lb-ap lb-ap-${ap[1]}" title="${ap[0]}">${ap[1] === 'ok' ? PM_SVG.check : ''}</span></div>
-    <div class="c-tag"><span class="lb-chip lb-chip-${kind}">${kind === 'ai' ? 'AI KPI' : '사업 KPI'}</span></div><div class="c-dept">${escapeHtml(n.dept || '-')}</div>
+    <div class="c-tag"><span class="lb-chip lb-chip-${kind}">${escapeHtml(pmKindLabel(kind))}</span></div><div class="c-dept">${escapeHtml(n.dept || '-')}</div>
     <div class="c-own"><span class="pm-av" title="${escapeHtml(n.owner)}">${escapeHtml(String(n.owner || '').replace(/[A-Za-z0-9]+$/, '').slice(-2))}</span></div>
     <div>${mode === 'none' ? `<div class="lb-prog"><b>-</b><span class="lb-pst">${(PM_STATE[g.state]||PM_STATE.not_started)[0]}</span></div>` : pmSBar(g.progress_pct, g.state || 'not_started')}</div>
     <div class="c-act"><button class="lb-more" onclick="event.stopPropagation();pmRowMenu(event,${g.id},${canCk ? 1 : 0}${d._email ? `,'${escapeHtml(d._email)}'` : ''})" aria-label="더보기">${PM_SVG.more}</button></div></div>${sub}`;
@@ -3022,7 +3037,7 @@ function pmPanelHtml(d){
   const st = PM_STATE[g.state] || PM_STATE.not_started;
   const parent = (d.linkable||[]).find(o=>String(o.id)===String((kpi || g).parent_org_goal_id));
   const kind = (kpi || g).kind;
-  const tags = `<div class="pm-tags"><span class="pm-tag">${isTask ? '핵심 과제' : '목표'}</span><span class="pm-tag" style="color:${st[1]};background:${st[2]}">${g.state==='in_progress'?'↗ ':''}${st[0]}</span><span class="pm-tag" style="color:#047857;background:#ECFDF5">승인 완료</span><span class="pm-tag ${kind==='ai'?'pm-tag-ai':'pm-tag-biz'}">${kind==='ai'?'AI KPI':'사업 KPI'}</span></div>`;
+  const tags = `<div class="pm-tags"><span class="pm-tag">${isTask ? '핵심 과제' : '목표'}</span>${pmTagChips(kpi || g)}<span class="pm-tag" style="color:${st[1]};background:${st[2]}">${g.state==='in_progress'?'↗ ':''}${st[0]}</span><span class="pm-tag" style="color:#047857;background:#ECFDF5">승인 완료</span><span class="pm-tag ${kind==='ai'?'pm-tag-ai':'pm-tag-biz'}">${kind==='ai'?'AI KPI':'사업 KPI'}</span></div>`;
   const view = `
     ${pmPanelMeasure(g, d)}
     <div class="pm-dr-btns">${pmCanCheckin(d) ? `<button class="lb-sbtn lb-sbtn-pri" onclick="pmStartCheckin(${g.id}${d._email ? `,'${escapeHtml(d._email)}'` : ''})">체크인</button>` : ''}<button class="lb-sbtn" onclick="_pmPanel.tab='comment';render();setTimeout(()=>document.getElementById('pm-cm-in')?.focus(),0)">코멘트</button></div>
@@ -3176,8 +3191,8 @@ function pmGoalEditor(g, i, c){
   return `
 <div class="lb-form">
   <div class="lb-f"><label>태그${req}</label><div class="lb-seg">
-    <button type="button" class="${!isAi?'on':''}" onclick="pmSet(${i},'kind','business')">사업 KPI</button>
-    <button type="button" class="${isAi?'on':''}" onclick="pmSet(${i},'kind','ai')">AI KPI</button></div></div>
+    <button type="button" class="${!isAi?'on':''}" onclick="pmSet(${i},'kind','business')">${escapeHtml(pmKindLabel('business'))}</button>
+    <button type="button" class="${isAi?'on':''}" onclick="pmSet(${i},'kind','ai')">${escapeHtml(pmKindLabel('ai'))}</button></div>${(_pmSettings.tags || []).length ? `<div class="lb-seg pm-tagseg" style="flex-wrap:wrap;margin-top:6px">${_pmSettings.tags.map(t => `<button type="button" class="${(g.tags || []).includes(t.key) ? 'on' : ''}" aria-pressed="${(g.tags || []).includes(t.key)}" onclick="pmTag(${i},'${escapeHtml(t.key)}')">${(g.tags || []).includes(t.key) ? '✓ ' : ''}${escapeHtml(t.label)}</button>`).join('')}</div>` : ''}</div>
   <div class="lb-f"><label>목표${req}</label>
     <input class="pm-in" maxlength="200" placeholder="${isAi ? '예) AI로 급여 대사 시간을 줄여 확보한 시간을 제도 개선에 재투자' : '예) 2027년 채용 수수료 20% 절감'}" value="${escapeHtml(g.title)}" oninput="pmSet(${i},'title',this.value)"></div>
   <div class="lb-f"><label>상위 목표${(c?.require_link !== false) ? req : ''}<span>팀·실·전사 목표 중 하나에 연결합니다.</span></label>
@@ -3230,6 +3245,7 @@ ${pfHead('내 목표', PF_GOAL_SUB, headActs)}
 <div class="sec-title">📌 ${escapeHtml(c.name)}</div>
 <div class="lb-sub"><span class="pm-badge pm-badge-${st}">${PM_STATUS[st]}</span>
   <span>승인자 ${approverName}</span>
+  ${c.read_only ? '<span class="pm-badge pm-badge-draft" title="지금은 목표를 추가·수정할 수 없습니다. 체크인과 코멘트는 됩니다">읽기 모드</span>' : ''}
   ${period ? `<span>작성 기간 ${period}</span>` : ''}${c.status==='closed' ? '<span>작성 기간이 끝났습니다</span>' : ''}${c.status==='pilot' ? '<span>시범 운영</span>' : ''}
   ${d.sheet?.submitted_at ? `<span>제출 ${fmtGoalDate(d.sheet.submitted_at.slice(0,10))}</span>` : ''}
   ${st==='approved' && d.sheet?.decided_at ? `<span>승인 ${fmtGoalDate(d.sheet.decided_at.slice(0,10))}</span>` : ''}
@@ -3296,7 +3312,7 @@ ${notice}`;
   const goals = d.goals || [];
   const list = goals.length ? goals.map((g,i)=>`
 <div class="pm-goal pm-goal-ro">
-  <div class="pm-goal-head"><b><span class="pm-kind pm-kind-${g.kind||'business'}">${g.kind==='ai'?'AI':'KPI'}</span> ${i+1}. ${escapeHtml(g.title)}</b><span class="pm-wt">${g.weight}%</span></div>
+  <div class="pm-goal-head"><b><span class="pm-kind pm-kind-${g.kind||'business'}">${escapeHtml(pmKindShort(g.kind))}</span> ${i+1}. ${escapeHtml(g.title)}</b><span class="pm-wt">${g.weight}%</span></div>
   ${g.parent_org_goal_id ? `<div class="pm-parent">↳ ${escapeHtml(pmOrgTitle(g.parent_org_goal_id))}</div>` : ''}
   <div class="pm-crit">${escapeHtml(pmMetricText(g))}${g.starts_on ? ` · ${fmtGoalDate(g.starts_on)} ~ ${fmtGoalDate(g.ends_on)}` : ''}</div>
   ${g.criteria ? `<div class="pm-crit">${escapeHtml(g.criteria).replace(/\n/g,'<br>')}</div>` : ''}
@@ -3957,13 +3973,17 @@ function prRefHtml(){
   }
   const goals = ref.goals || [], kpis = goals.filter(g => !g.parent_goal_id);
   if(!kpis.length) return tabs + '<div class="pm-tbl-empty">승인된 목표가 없습니다.</div>';
+  const st = ref.goal_settings || {}, show = st.review_card_fields || ['progress', 'state', 'checkin'], has = k => show.includes(k);
+  const label = k => st.kind_labels?.[k === 'ai' ? 'ai' : 'business'] || (k === 'ai' ? 'AI' : 'KPI');
   return tabs + kpis.map(g => {
     const tasks = goals.filter(t => t.parent_goal_id === g.id);
+    const extra = `${has('status') ? '<span class="pm-tag" style="color:#047857;background:#ECFDF5">승인 완료</span> ' : ''}${has('tags') ? pmTagChips(g, st) : ''}`;
     return `<div class="pr-refcard">
-      <div class="pr-refcard-h"><span class="pm-kind pm-kind-${g.kind==='ai'?'ai':'business'}" style="margin:0">${g.kind==='ai'?'AI':'KPI'}</span> ${escapeHtml(g.title)} <span class="pm-meta">${g.weight == null ? '' : g.weight + '%'}</span></div>
-      <div class="pr-prog">${pmBar(g.progress_pct, g.state)}<b>${g.progress_pct == null ? '-' : g.progress_pct + '%'}</b>${pmStateChip(g.state)}</div>
-      ${(g.checkins || []).map(k => `<div class="pr-ck"><div class="pm-meta">${prMD(k.date)} 체크인</div><div class="pr-rich">${pmSafeHtml(k.note)}</div></div>`).join('')}
-      ${tasks.map(t => `<div class="pr-task-ref">⚑ ${escapeHtml(t.title)} <span class="pm-meta">${t.progress_pct == null ? '' : t.progress_pct + '%'}</span> ${pmStateChip(t.state)}</div>`).join('')}
+      <div class="pr-refcard-h"><span class="pm-kind pm-kind-${g.kind==='ai'?'ai':'business'}" style="margin:0">${escapeHtml(label(g.kind))}</span> ${escapeHtml(g.title)} <span class="pm-meta">${g.weight == null ? '' : g.weight + '%'}</span></div>
+      ${extra ? `<div style="margin:4px 0">${extra}</div>` : ''}
+      ${has('progress') || has('state') ? `<div class="pr-prog">${has('progress') ? `${pmBar(g.progress_pct, g.state)}<b>${g.progress_pct == null ? '-' : g.progress_pct + '%'}</b>` : ''}${has('state') ? pmStateChip(g.state) : ''}</div>` : ''}
+      ${has('checkin') ? (g.checkins || []).map(k => `<div class="pr-ck"><div class="pm-meta">${prMD(k.date)} 체크인</div><div class="pr-rich">${pmSafeHtml(k.note)}</div></div>`).join('') : ''}
+      ${tasks.map(t => `<div class="pr-task-ref">⚑ ${escapeHtml(t.title)} ${has('progress') ? `<span class="pm-meta">${t.progress_pct == null ? '' : t.progress_pct + '%'}</span> ` : ''}${has('state') ? pmStateChip(t.state) : ''}</div>`).join('')}
     </div>`;
   }).join('');
 }
