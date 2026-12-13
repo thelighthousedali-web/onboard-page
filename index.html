@@ -2613,7 +2613,7 @@ let _pmDrY = 0;       // 패널 스크롤 위치(다시 그려도 유지)
 function pmMemberSheet(email){ const s = _pmTeam?.sheets?.[email]; return s && s !== 'loading' && !s.error ? s : null; }
 function pmPanelData(){ return (_pmPanel?.email && pmMemberSheet(_pmPanel.email)) || _pmSheet; }
 // 체크인할 수 있나: 내 목표이거나, 내가 승인권자인 팀원의 승인된 목표(대신 기록)
-function pmCanCheckin(d){ return !!(d.canCheckin || (d._email && d.relation?.approver && !d.relation?.self && d.sheet?.status === 'approved')); }
+function pmCanCheckin(d){ return !!(d.canCheckin || (d._email && d.relation?.approver && !d.relation?.self && d.sheet?.status === 'approved' && d.perm?.leader_checkin !== false)); }
 function pmOpenPanel(id, mode, email){
   // 팀원 패널 안에서 상위·하위 목표로 옮겨 갈 때는 같은 팀원을 유지
   if(!email && _pmPanel?.email && pmMemberSheet(_pmPanel.email)?.goals?.some(g=>g.id===id)) email = _pmPanel.email;
