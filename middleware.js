@@ -87,11 +87,8 @@ async function callHrAuth(payload) {
 // 비밀번호+OTP 검증 — 성공 시 null, 실패 시 화면에 보여줄 문구
 async function verifyLoginWithOtp(email, password, code) {
   if (!email || !password || !/^\d{6}$/.test(code)) return '이메일, 비밀번호, OTP 6자리를 모두 입력해 주세요.';
-  const login = await callHrAuth({ action: 'login', email, password });
-  if (!login.ok) return login.data.error || '로그인에 실패했습니다.';
-  if (!login.data.needsTotp) return '2차 인증(OTP)이 설정된 계정만 회사 밖에서 등록할 수 있습니다. 회사 Wi-Fi에서 접속해 주세요.';
-  const otp = await callHrAuth({ action: 'totp_verify_login', pendingToken: login.data.pendingToken, code });
-  if (!otp.ok) return otp.data.error || 'OTP 인증에 실패했습니다.';
+  const r = await callHrAuth({ action: 'device_verify', email, password, code });
+  if (!r.ok) return r.data.error || '인증에 실패했습니다.';
   return null;
 }
 
