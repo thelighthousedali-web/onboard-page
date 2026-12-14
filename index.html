@@ -1969,7 +1969,7 @@ function renderLayout(user, content){
       return grpBox(g.key, g.icon, g.label, items.some(x => x[0] === state.page),
         items.map(x => `<div class="nav-item nav-sub ${state.page===x[0]?'active':''}" data-nav="${x[0]}"><span class="ni">${x[2]}</span>${x[1]}</div>`).join(''));
     };
-    // 성과관리(내 목표·내 리뷰·1:1 미팅) — 각 항목은 열려 있을 때만 생김(2월 공개 전엔 관리자만). 하나도 없으면 묶음도 없음
+    // 성과관리(내 목표·내 리뷰·1:1 미팅) — 목표·1:1은 전사 공개(12-14), 내 리뷰는 본인 평가가 있을 때만. 하나도 없으면 묶음도 없음
     const perfItems = [renderGoalNavItem(), renderReviewNavItem(), renderOoNavItem()].filter(Boolean);
     const perfDots = perfItems.reduce((n, h) => n + (Number((h.match(/class="pr-dot">(\d+)</) || [])[1]) || 0), 0);
     const perfHtml = perfItems.length ? grpBox('perf', '📈', '성과관리', ['goals','reviews','oneonone'].includes(state.page),
@@ -3405,7 +3405,8 @@ async function prLoadMe(){
 function renderReviewNavItem(){
   if(!DB.getCurrent() || !DB.getToken()) return '';
   if(_prMe === null){ prLoadMe(); return ''; }
-  if(!prAllowed()) return ''; // 진행 중인 평가가 없어도 메뉴는 보임(빈 화면 안내 있음, 2026-12-10)
+  // 리뷰는 아직 공개 전(12-14 목표·1:1만 전사 공개) — 본인에게 진행 중인 평가·심사가 있거나 마감된 평가가 있을 때만 메뉴가 생긴다
+  if(!prAllowed() || !((_prMe.tasks||[]).length || (_prMe.conv_cycles||[]).length || (_prMe.cycles||[]).some(c => c.status === 'closed'))) return '';
   const n = (_prMe.tasks||[]).filter(t => t.open).length;
   return `<div class="nav-item ${state.page==='reviews'?'active':''}" data-nav="reviews"><span class="ni">🧾</span>내 리뷰${n ? ` <span class="pr-dot">${n}</span>` : ''}</div>`;
 }
