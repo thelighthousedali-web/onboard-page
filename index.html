@@ -137,7 +137,12 @@ body.impersonating .nt-bell{top:54px}
 .fa-chips{display:contents}.fa-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 6px 3px 10px;border-radius:99px;background:#F3F4F6;font-size:12px;color:#374151}.fa-chip i{font-style:normal;color:#9CA3AF}.fa-chip em{font-style:normal}
 .fa-nm{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fa-uploading{color:#6B7280}.fa-error{background:#FEE2E2;color:#B91C1C}.fa-ready{background:#ECFDF5;color:#047857}.fa-saved{background:#F3F4F6;padding-right:10px}.fa-saved a{color:inherit;text-decoration:none;display:inline-flex;gap:5px;align-items:center}.fa-saved a:hover .fa-nm{text-decoration:underline}
 .fa-x{border:0;background:transparent;cursor:pointer;color:#9CA3AF;font-size:12px;padding:0 4px}.fa-x:hover{color:#B91C1C}.fa-err{flex-basis:100%;color:#B91C1C;font-size:12px}.fa-hint{margin-left:auto}.fa-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.oo-memo-files{margin:-4px 0 12px}
-.oo-common{display:flex;gap:6px;align-items:center;overflow-x:auto;margin-top:10px;padding-bottom:2px}.oo-common>*{flex:none;white-space:nowrap}.oo-common .oo-chip.used{opacity:.45}
+.oo-chip.oo-recbtn{border-color:var(--primary);color:var(--primary);font-weight:700}
+.oo-rec{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff;border-left:1px solid #E2E5E9;box-shadow:-8px 0 24px rgba(0,0,0,.1);z-index:60;display:none;flex-direction:column;text-align:left}.oo-rec.on{display:flex}
+.oo-rec-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #EEF0F2;font-size:16px}.oo-rec-h button{border:0;background:transparent;font-size:15px;cursor:pointer;color:#6B7684;padding:4px 8px}
+.oo-rec-tabs{display:flex;gap:18px;padding:0 20px;border-bottom:1px solid #EEF0F2}.oo-rec-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:11px 2px;font-family:inherit;font-size:14px;font-weight:600;color:#6B7684;cursor:pointer}.oo-rec-tabs button.on{color:#1A2128;border-bottom-color:var(--primary)}
+.oo-rec-list{flex:1;overflow-y:auto}.oo-rec-it{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #F1F3F5;background:#fff;padding:13px 20px;font-family:inherit;font-size:14px;line-height:1.55;color:#1A2128;cursor:pointer;word-break:keep-all}.oo-rec-it:hover{background:#FFF7F2}.oo-rec-it.used{color:#9CA3AF}.oo-rec-it[hidden]{display:none}
+.oo-rec-f{padding:12px 20px;border-top:1px solid #EEF0F2;font-size:12.5px;color:#6B7684}
 .oo-add .btn{white-space:nowrap}.oo-add{display:flex;gap:8px;margin-top:10px}.oo-add .finput{padding:10px 14px}
 .oo-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.oo-chip{border:1px solid var(--border);background:#fff;border-radius:99px;padding:5px 11px;font-size:12.5px;cursor:pointer;color:#374151}.oo-chip:hover{border-color:var(--primary);color:var(--primary)}
 .oo-memo{margin-bottom:16px}.oo-memo-h{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.oo-tools button{border:1px solid var(--border);background:#fff;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer;margin-right:4px}.oo-sv{margin-left:auto}
@@ -933,12 +938,13 @@ body.impersonating .lb-panel{top:38px}
 .oob-soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .oob-card{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #E2E5E9;border-radius:8px;background:#fff;cursor:pointer;text-align:left;font-family:inherit}
 .oob-card:hover{border-color:#C5CAD1;background:#FAFBFC}
-.oob-card div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.oob-card b{font-size:14px;color:#1A2128}.oob-card span{font-size:13px;color:#6B7684}
+.oob-card div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.oob-card b{font-size:14px;color:#1A2128}.oob-card div span{font-size:13px;color:#6B7684}
 .oob-card em{font-style:normal;font-size:12px;font-weight:600;color:#C2410C;background:#FFF3EC;border-radius:4px;padding:2px 6px}
 .oob-av{display:inline-flex;flex:none;width:28px;height:28px;border-radius:50%;background:#FF7A3D;color:#fff;font-size:10.5px;font-weight:700;align-items:center;justify-content:center}
 .oob-tbl{margin-bottom:24px}
-.oob-tr{display:grid;grid-template-columns:minmax(160px,1.3fr) 1fr 1fr 1.2fr 1fr 90px;gap:12px;align-items:center;padding:0 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px;color:#1A2128;cursor:pointer}
+.oob-tr{display:grid;grid-template-columns:minmax(130px,1.1fr) 1fr .7fr 1.7fr 1.1fr 70px 108px;gap:12px;align-items:center;padding:0 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px;color:#1A2128;cursor:pointer}
 .oob-tr:hover{background:#F9FAFB}
+.oob-acts{display:flex;gap:6px;cursor:default}.oob-acts button{font-family:inherit;font-size:12.5px;border:1px solid #E2E5E9;background:#fff;color:#374151;border-radius:6px;padding:4px 9px;cursor:pointer;white-space:nowrap}.oob-acts button:hover{border-color:#C5CAD1;background:#F7F8F9}.oob-acts button.del{color:#B91C1C}
 .oob-th{min-height:48px;background:#F7F8F9;border-bottom:0;border-radius:6px;cursor:default}.oob-th:hover{background:#F7F8F9}
 .oob-nm{display:flex;align-items:center;gap:8px;min-width:0}.oob-nm b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oob{position:fixed;inset:0;z-index:9050;background:#fff;display:flex;flex-direction:column}
@@ -1070,7 +1076,9 @@ body:has(.oob) .chat-fab{display:none}
   .oob-grid{display:block;overflow-y:auto}
   .oob .oo-mtabs{display:flex;padding:10px 12px 0}
   .oob-grid>.oo-l,.oob-grid>.oo-c,.oob-grid>.oo-r{border:0;padding:16px}
-  .oob-tr{grid-template-columns:minmax(0,1fr) 130px}.oob-tr>:nth-child(2),.oob-tr>:nth-child(3),.oob-tr>:nth-child(5),.oob-tr>:nth-child(6){display:none}
+  .oob-tr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 12px}.oob-tr>:nth-child(2),.oob-tr>:nth-child(3),.oob-tr>:nth-child(5),.oob-tr>:nth-child(6),.oob-th>:nth-child(4){display:none}
+  .oob-tr:not(.oob-th)>:nth-child(1){grid-column:1;grid-row:1}.oob-tr:not(.oob-th)>:nth-child(7){grid-column:2;grid-row:1}.oob-tr:not(.oob-th)>:nth-child(4){grid-column:1/-1;grid-row:2;font-size:13px;color:#6B7684}
+  .sec-title:has(.lb-search){flex-wrap:wrap}.sec-title .pf-acts:has(.lb-search){width:100%;margin-left:0}.sec-title .pf-acts .lb-search{width:100%}
   .oob-who{display:none}.oob-title{font-size:15px}
 }
 .lb-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:64px 16px;border:1px solid #E2E5E9;border-radius:8px;color:#9AA3AD;text-align:center;margin-top:20px}
@@ -4186,11 +4194,11 @@ ${soon.length ? `<div class="oo-sub">5일 안에 있는 1:1</div>${soon.map(s =>
 </div>`;
 }
 function ooGo(pairId, meetingId){
-  ooFlush();
+  _oo.rec = false; ooFlush();
   delete _fa.ooag; delete _fa.oomemo; _oo.pairId = pairId; _oo.meetingId = meetingId || null; _oo.board = null; _oo.bkey = ''; _oo.view = 'board'; _oo.memo = { s:null, p:null };
   nav('oneonone');
 }
-function ooSelectPair(id){ ooFlush(); delete _fa.ooag; delete _fa.oomemo; _oo.pairId = id; _oo.meetingId = null; _oo.board = null; _oo.bkey = ''; _oo.view = 'board'; _oo.memo = { s:null, p:null }; _oo.menu = false; render(); }
+function ooSelectPair(id){ _oo.rec = false; ooFlush(); delete _fa.ooag; delete _fa.oomemo; _oo.pairId = id; _oo.meetingId = null; _oo.board = null; _oo.bkey = ''; _oo.view = 'board'; _oo.memo = { s:null, p:null }; _oo.menu = false; render(); }
 function ooPickMeeting(id){ ooFlush(); delete _fa.ooag; delete _fa.oomemo; _oo.meetingId = Number(id); _oo.board = null; _oo.bkey = ''; _oo.memo = { s:null, p:null }; _oo.menu = false; render(); }
 function ooView(v){ _oo.view = v; render(); }
 async function ooLoadBoard(){
@@ -4280,7 +4288,7 @@ async function ooSetStatus(status){
 }
 async function ooArchive(){
   _oo.menu = false;
-  if(!confirm('이 1:1을 보관할까요? 목록에서 사라지고 반복 일정도 더 만들어지지 않습니다. (같은 상대로 다시 만들면 복원됩니다)')){ render(); return; }
+  if(!confirm('이 1:1을 삭제할까요?\n목록에서 사라지고 반복 일정도 멈춥니다. 어젠다·메모는 남아 있어, 같은 상대로 다시 만들면 되살아납니다.')){ render(); return; }
   const d = await ooDo({ action:'pair_update', pairId:_oo.pairId, archived:true }); if(!d) return;
   _oo.pairId = null; _oo.board = null; _oo.bkey = ''; _oo.meetingId = null; _oo.view = 'list'; ooLoadMe();
 }
@@ -4360,6 +4368,11 @@ function ooModalHtml(){
       <div><label class="oo-lab">시간(선택)</label><input id="oo-c-at" type="time" class="finput"></div></div>
       <label class="oo-lab">반복</label><select id="oo-c-rec" class="fselect">${Object.entries(OO_RECUR).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
       <div class="pm-meta" style="margin-top:6px">반복을 고르면 다음 미팅이 자동으로 만들어지고, 끝내지 못한 어젠다는 다음 미팅으로 넘어옵니다.</div>`;
+  } else if(m.kind === 'row'){
+    title = `${escapeHtml(m.name)}님과의 1:1 수정`; go = 'ooRowSave()';
+    body = `<div class="oo-row"><div><label class="oo-lab">다음 미팅 날짜</label><input id="oo-m-on" type="date" class="finput" value="${escapeHtml(m.on)}"></div>
+      <div><label class="oo-lab">시간(선택)</label><input id="oo-m-at" type="time" class="finput" value="${escapeHtml(m.at)}"></div></div>
+      <label class="oo-lab">반복</label><select id="oo-m-rec" class="fselect">${Object.entries(OO_RECUR).map(([k, v]) => `<option value="${k}" ${m.recur === k ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
   } else if(m.kind === 'recur'){
     const p = _oo.board?.pair || {};
     title = '반복 설정';
@@ -4377,12 +4390,29 @@ function ooModalHtml(){
 }
 // ── 화면 ──
 // 회사 공통 추천 주제: 누르면 입력칸에 채워지고, 이미 이번 미팅에 있는 주제는 흐리게
-function ooCommonHtml(list, agenda){
-  if(!list || !list.length) return '';
+// 추천 어젠다: 관리자가 정한 질문을 오른쪽 창에서 고른다. 누르면 입력칸에 들어가고 [추가]해야 어젠다가 된다
+const OO_WHO = [['leader', '리더용'], ['member', '구성원용']];
+function ooRecList(){ const b = _oo.board; return b?.recommend || (b?.common_agenda || []).map(text => ({ text, who:'' })); }
+function ooRecHtml(agenda){
+  const list = ooRecList(); if(!list.length) return '';
+  const who = _oo.recWho || (hasHubAccess() ? 'leader' : 'member');
   const have = new Set((agenda || []).map(a => String(a.text).trim()));
-  return `<div class="oo-common"><span class="pm-meta">추천 주제</span>${list.map(t => `<button type="button" class="oo-chip${have.has(t) ? ' used' : ''}" data-t="${escapeHtml(t)}" onclick="ooUseCommon(this.dataset.t)">${escapeHtml(t)}</button>`).join('')}</div>`;
+  const typed = list.some(x => x.who);
+  return `<div class="oo-rec ${_oo.rec ? 'on' : ''}" role="dialog" aria-label="추천 어젠다">
+    <div class="oo-rec-h"><b>추천 어젠다</b><button type="button" onclick="ooRecOpen(false)" aria-label="닫기">✕</button></div>
+    ${typed ? `<div class="oo-rec-tabs">${OO_WHO.map(([k, v]) => `<button type="button" class="${who === k ? 'on' : ''}" data-who="${k}" onclick="ooRecWho('${k}')">${v}</button>`).join('')}</div>` : ''}
+    <div class="oo-rec-list">${list.map(x => `<button type="button" class="oo-rec-it${have.has(x.text) ? ' used' : ''}" data-who="${x.who}" data-t="${escapeHtml(x.text)}" ${typed && x.who && x.who !== who ? 'hidden' : ''} onclick="ooRecPick(this.dataset.t)">${escapeHtml(x.text)}</button>`).join('')}</div>
+    <div class="oo-rec-f">누르면 입력칸에 들어갑니다. 고친 뒤 [추가]를 눌러 주세요.</div></div>`;
 }
-function ooUseCommon(t){
+// 창 열고 닫기·탭 전환은 다시 그리지 않아 스크롤과 입력 중인 내용이 그대로다
+function ooRecOpen(v){ _oo.rec = v; document.querySelector('.oo-rec')?.classList.toggle('on', v); }
+function ooRecWho(k){
+  _oo.recWho = k;
+  document.querySelectorAll('.oo-rec-tabs button').forEach(b => b.classList.toggle('on', b.dataset.who === k));
+  document.querySelectorAll('.oo-rec-it').forEach(el => { el.hidden = !!el.dataset.who && el.dataset.who !== k; });
+}
+function ooRecPick(t){
+  ooRecOpen(false);
   const i = document.getElementById('oo-ag-in'); if(!i) return;
   i.value = t; ooDraft('ag', t); i.focus();
 }
@@ -4394,7 +4424,7 @@ function ooBoardHtml(){
   const meetOptsUnused = (b.meetings || []).map(x => `<option value="${x.id}" ${m && x.id === m.id ? 'selected' : ''}>${ooDayFull(x.meet_on)}${x.meet_at ? ' ' + escapeHtml(x.meet_at) : ''} · ${OO_ST[x.status] || x.status}${x.agenda_n ? ` · 어젠다 ${x.agenda_n}` : ''}</option>`).join('');
   const menuHtml = `<div style="position:relative"><button class="lb-more" onclick="ooMenu()" aria-label="더보기">${PM_SVG.more}</button>${_oo.menu ? `<div class="oo-menu">
       ${m ? `<button onclick="ooOpenMeet('edit')">일정 변경</button>${m.status === 'done' ? `<button onclick="ooSetStatus('scheduled')">예정으로 되돌리기</button>` : `<button onclick="ooSetStatus('done')">완료로 표시</button>`}${m.status !== 'canceled' ? `<button onclick="ooSetStatus('canceled')">이 미팅 취소</button>` : `<button onclick="ooSetStatus('scheduled')">취소 되돌리기</button>`}` : ''}
-      <button onclick="ooOpenMeet('recur')">반복 설정</button><button onclick="ooRefresh()">새로고침</button><button onclick="ooArchive()" style="color:#B91C1C">1:1 보관</button></div>` : ''}</div>`;
+      <button onclick="ooOpenMeet('recur')">반복 설정</button><button onclick="ooRefresh()">새로고침</button><button onclick="ooArchive()" style="color:#B91C1C">1:1 삭제</button></div>` : ''}</div>`;
   const head = `<div class="oob-dh"><h2>${m ? ooYmdDow(m.meet_on) + (m.meet_at ? ' ' + escapeHtml(m.meet_at) : '') : '미팅'}</h2>${m ? `<span class="oob-st oob-st-${m.status}">${OO_ST[m.status] || m.status}</span>` : ''}<span style="flex:1"></span>${menuHtml}</div>`;
   if(!m) return head + `<div class="oo-empty">아직 미팅이 없습니다.<div style="margin-top:10px"><button class="btn btn-primary btn-sm" onclick="ooOpenMeet('new')">+ 첫 미팅 추가</button></div></div>`;
   const ag = (m.agenda || []).map(a => `<div class="oo-ag ${a.done ? 'oo-done' : ''}"><label class="oo-chk"><input type="checkbox" ${a.done ? 'checked' : ''} onchange="ooToggleAg(${a.id}, this.checked)"></label>
@@ -4407,10 +4437,10 @@ function ooBoardHtml(){
   return head + `${m.status !== 'scheduled' ? `<div class="oo-note">${m.status === 'done' ? '완료된 미팅입니다.' : '취소된 미팅입니다.'}</div>` : ''}
   <div class="oo-sec"><div class="oo-sec-h">미팅 어젠다 <span class="pm-meta">${(m.agenda || []).filter(a => a.done).length}/${(m.agenda || []).length} 완료</span></div>
     ${ag || '<div class="pm-tbl-empty">아직 어젠다가 없습니다. 아래에서 추가해 보세요.</div>'}
-    ${ooCommonHtml(b.common_agenda, m.agenda)}
+    ${ooRecHtml(m.agenda)}
     <div class="oo-add"><input id="oo-ag-in" class="finput" placeholder="어젠다를 입력하고 Enter" value="${escapeHtml(_oo.draft.ag)}" oninput="ooDraft('ag', this.value)" onkeydown="if(event.key==='Enter')ooAddAg()" maxlength="500"><button class="btn btn-primary btn-sm" onclick="ooAddAg()">추가</button></div>
     ${faBarHtml('ooag')}
-    <div class="oo-chips">${OO_SUGGEST.map(s => `<button class="oo-chip" onclick="ooAddAg('${escapeHtml(s)}')">+ ${escapeHtml(s)}</button>`).join('')}</div></div>
+    <div class="oo-chips">${ooRecList().length ? '<button type="button" class="oo-chip oo-recbtn" onclick="ooRecOpen(true)">💡 추천 어젠다</button>' : ''}${OO_SUGGEST.map(s => `<button class="oo-chip" onclick="ooAddAg('${escapeHtml(s)}')">+ ${escapeHtml(s)}</button>`).join('')}</div></div>
   <div class="oob-mtabs"><button class="${_oo.memoTab === 'p' ? '' : 'on'}" data-w="s" onclick="ooMemoTab('s')">공유 메모</button><button class="${_oo.memoTab === 'p' ? 'on' : ''}" data-w="p" onclick="ooMemoTab('p')">비공개 메모</button></div>
   <div class="oob-mp ${_oo.memoTab === 'p' ? '' : 'on'}" data-w="s">${rte('s', '공유 메모', _oo.memo.s ?? m.shared_memo, '두 사람 모두 보고 고칠 수 있습니다')}<div class="oo-memo-files">${faSavedHtml(m.files, 'oo')}${faBarHtml('oomemo')}</div></div>
   <div class="oob-mp ${_oo.memoTab === 'p' ? 'on' : ''}" data-w="p">${rte('p', '비공개 메모', _oo.memo.p ?? m.private_memo, '나만 볼 수 있습니다')}</div>`;
@@ -4425,7 +4455,7 @@ function ooSideHtml(){
 const ooYmdDow = d => { if(!d) return ''; const x = new Date(String(d).slice(0,10) + 'T00:00:00Z'); return `${String(d).slice(0,10)} (${OO_DOW[x.getUTCDay()]})`; };
 const ooMdDow = d => { if(!d) return ''; const x = new Date(String(d).slice(0,10) + 'T00:00:00Z'); return `${String(d).slice(5,10)} (${OO_DOW[x.getUTCDay()]})`; };
 function ooAvHtml(name, cls = ''){ return `<span class="oob-av ${cls}">${escapeHtml(String(name || '?').replace(/[A-Za-z0-9]+$/, '').slice(-2) || '?')}</span>`; }
-function ooCloseBoard(){ ooFlush(); delete _fa.ooag; delete _fa.oomemo; _oo.pairId = null; _oo.meetingId = null; _oo.board = null; _oo.bkey = ''; _oo.menu = false; _oo.view = 'board'; _oo.memo = { s:null, p:null }; render(); }
+function ooCloseBoard(){ _oo.rec = false; ooFlush(); delete _fa.ooag; delete _fa.oomemo; _oo.pairId = null; _oo.meetingId = null; _oo.board = null; _oo.bkey = ''; _oo.menu = false; _oo.view = 'board'; _oo.memo = { s:null, p:null }; render(); }
 function ooMemoTab(w){ _oo.memoTab = w; document.querySelectorAll('.oob-mtabs button,.oob-mp').forEach(el => el.classList.toggle('on', el.dataset.w === w)); }
 function ooListQ(v){ _oo.q = v; const el = document.getElementById('oob-rows'); if(el) el.innerHTML = ooRowsHtml(); }
 function ooRowsHtml(){
@@ -4435,7 +4465,34 @@ function ooRowsHtml(){
   return ps.map(p => `<div class="oob-tr" onclick="ooSelectPair(${p.id})"><div class="oob-nm">${ooAvHtml(p.other.name)}<b>${escapeHtml(p.other.name)}</b>${p.other.retired ? '<span class="lb-chip lb-chip-org" style="color:#B91C1C;background:#FEE2E2">퇴직</span>' : ''}</div>
     <div>${escapeHtml(p.other.dept || '-')}</div><div>${escapeHtml(p.other.position || '-')}</div>
     <div>${p.next ? ooYmdDow(p.next.meet_on) + (p.next.meet_at ? ' ' + escapeHtml(p.next.meet_at) : '') + (p.next.meet_on === today ? ' <span class="lb-chip lb-chip-ai">오늘</span>' : '') : '<span style="color:#9AA3AD">예정 없음</span>'}</div>
-    <div>${p.last_on ? ooYmdDow(p.last_on) : '-'}</div><div>${OO_RECUR[p.recur] || '-'}</div></div>`).join('');
+    <div>${p.last_on ? ooYmdDow(p.last_on) : '-'}</div><div>${OO_RECUR[p.recur] || '-'}</div>
+    <div class="oob-acts" onclick="event.stopPropagation()"><button type="button" onclick="ooRowEdit(${p.id})">수정</button><button type="button" class="del" onclick="ooRowDel(${p.id})">삭제</button></div></div>`).join('');
+}
+// 목록에서 바로 고치고 지우기. 삭제는 서버의 보관(archived)이라 같은 상대로 다시 만들면 내용이 돌아온다
+function ooRowEdit(id){
+  const p = (_oo.me?.pairs || []).find(x => x.id === id); if(!p) return;
+  _oo.modal = { kind:'row', pairId:id, name:p.other.name, meetingId:p.next?.id || null, on:p.next?.meet_on || '', at:p.next?.meet_at || p.recur_time || '', recur:p.recur || 'none' }; render();
+}
+async function ooRowSave(){
+  const m = _oo.modal; if(!m || m.kind !== 'row') return;
+  const on = document.getElementById('oo-m-on')?.value || '', at = document.getElementById('oo-m-at')?.value || '', rec = document.getElementById('oo-m-rec')?.value || 'none';
+  if(m.meetingId && !on){ ooMsg('error', '다음 미팅 날짜를 비울 수 없습니다. 날짜를 정해 주세요.'); render(); return; }
+  if(on && (on !== m.on || at !== m.at)){
+    const d = m.meetingId ? await ooDo({ action:'meeting_update', meetingId:m.meetingId, meet_on:on, meet_at:at || null })
+      : await ooDo({ action:'meeting_create', pairId:m.pairId, meet_on:on, meet_at:at || null });
+    if(!d) return;
+    m.meetingId = d.meeting?.id || m.meetingId; m.on = on;   // 반복 저장이 실패해 다시 눌러도 같은 미팅을 또 만들지 않는다
+  }
+  if(rec !== m.recur || (rec !== 'none' && at !== m.at)){
+    const d = await ooDo({ action:'pair_update', pairId:m.pairId, recur:rec, recur_time:at || null }); if(!d) return;
+  }
+  _oo.modal = null; ooMsg('success', '저장했습니다.'); render(); ooLoadMe();
+}
+async function ooRowDel(id){
+  const p = (_oo.me?.pairs || []).find(x => x.id === id); if(!p) return;
+  if(!confirm(`${p.other.name}님과의 1:1을 삭제할까요?\n목록에서 사라지고 반복 일정도 멈춥니다. 어젠다·메모는 남아 있어, 같은 상대로 다시 만들면 되살아납니다.`)) return;
+  const d = await ooDo({ action:'pair_update', pairId:id, archived:true }); if(!d) return;
+  ooMsg('success', '1:1을 삭제했습니다.'); render(); ooLoadMe();
 }
 function ooFullHtml(){
   const b = _oo.board, me = _oo.me, pair = (me?.pairs || []).find(p => p.id === _oo.pairId) || {}, o = b?.pair?.other || pair.other || {};
@@ -4477,7 +4534,7 @@ ${soonHtml}
 </div>
 <div class="content-block">
 <div class="sec-title">🤝 전체 미팅 리스트 <span class="pf-acts"><label class="lb-search">${PM_SVG.search}<input type="search" placeholder="구성원 검색" value="${escapeHtml(_oo.q || '')}" oninput="ooListQ(this.value)"></label></span></div>
-<div class="oob-tbl"><div class="oob-tr oob-th"><div>이름</div><div>조직</div><div>역할</div><div>다음 미팅</div><div>최근 미팅</div><div>반복</div></div><div id="oob-rows">${ooRowsHtml()}</div></div>
+<div class="oob-tbl"><div class="oob-tr oob-th"><div>이름</div><div>조직</div><div>역할</div><div>다음 미팅</div><div>최근 미팅</div><div>반복</div><div>관리</div></div><div id="oob-rows">${ooRowsHtml()}</div></div>
 </div>
 ${sel ? ooFullHtml() : ''}${ooModalHtml()}`;
 }
