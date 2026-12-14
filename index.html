@@ -1119,6 +1119,22 @@ body:has(.oob) .chat-fab{display:none}
   .lb-list .pm-tr>.c-ap,.lb-list .pm-tr>.c-tag,.lb-list .pm-tr>.c-dept,.lb-list .pm-tr>.c-own,.lb-list .pm-tr>.c-act{display:none}
   .lb-pbar{width:40px}.lb-search{width:auto;flex:1}
 }
+/* ════ 휴대폰 화면 정리(2026-12-14 점검): 좁은 칸에서 글자가 세로로 서는 것·메뉴 윗부분이 머리줄에 가리는 것 ════ */
+@media(max-width:768px){
+  .main{word-break:keep-all;overflow-wrap:break-word}
+  .blist li{display:block;position:relative;padding-left:36px}
+  .blist li::before{position:absolute;left:14px;top:11px;margin:0}
+  .blist li>strong{display:inline}
+  table.info-tbl{font-size:12px}
+  .info-tbl th,.info-tbl td{padding:8px 6px}
+  .info-tbl:has(th:nth-child(5)){min-width:480px}
+  .content-block:has(.info-tbl th:nth-child(5)){overflow-x:auto}
+  .sidebar{top:52px;height:calc(100vh - 52px);height:calc(100dvh - 52px)}
+  .sb-head{display:none}
+  body.impersonating .mob-header{top:38px}
+  body.impersonating .sidebar{top:90px;height:calc(100vh - 90px);height:calc(100dvh - 90px)}
+  body.mob-open .chat-fab{display:none !important}
+}
 </style>
 </head>
 <body>
