@@ -4137,14 +4137,14 @@ async function prRvSave(submit){
 }
 
 // ════════════════════════════════════════
-// 🤝 1:1 미팅 — 두 사람만 보는 어젠다·메모·액션 아이템 (서버: oo 함수)
+// 🤝 1:1 미팅 — 두 사람만 보는 어젠다·메모 (서버: oo 함수). 액션 아이템은 어렵다는 의견으로 화면에서 뺌(12-14, 서버 기능·자료는 그대로)
 // ════════════════════════════════════════
 const OO_URL = `${SUPA_CFG.url}/functions/v1/oo`;
 const OO_DOW = ['일','월','화','수','목','금','토'];
 const OO_ST = { scheduled:'예정', done:'완료', canceled:'취소' };
 const OO_RECUR = { none:'반복 없음', weekly:'매주', biweekly:'격주', monthly:'매월' };
 const OO_SUGGEST = ['이번 주 업무에서 막힌 점', '목표 진행 상황 점검', '필요한 지원·자원', '커리어·성장 고민', '서로에게 주는 피드백', '컨디션·업무량'];
-function ooFresh(){ return { me:null, at:0, loading:false, pairId:null, meetingId:null, board:null, bkey:'', bLoading:false, tab:'act', modal:null, menu:false, view:'list', msg:null, open:{}, memo:{ s:null, p:null }, saving:{ s:'', p:'' }, timers:{}, draft:{ ag:'', act:'', due:'' }, emps:null, busy:false }; }
+function ooFresh(){ return { me:null, at:0, loading:false, pairId:null, meetingId:null, board:null, bkey:'', bLoading:false, modal:null, menu:false, view:'list', msg:null, open:{}, memo:{ s:null, p:null }, saving:{ s:'', p:'' }, timers:{}, draft:{ ag:'', act:'', due:'' }, emps:null, busy:false }; }
 let _oo = ooFresh();
 _oo.memoKey = null;
 function ooReset(){ delete _fa.ooag; delete _fa.oomemo; Object.values(_oo.timers || {}).forEach(clearTimeout); _oo = ooFresh(); }
@@ -4174,16 +4174,16 @@ function renderOoNavItem(){
   const n = (_oo.me?.soon || []).length;
   return `<div class="nav-item ${state.page==='oneonone'?'active':''}" data-nav="oneonone"><span class="ni">🤝</span>1:1 미팅${n ? ` <span class="pr-dot">${n}</span>` : ''}</div>`;
 }
-// 대시보드: 5일 안 1:1 + 내 액션 아이템(미완료, 기한 순 5개)
+// 대시보드: 5일 안 1:1
 function renderOoCard(){
   if(!pmAllowed()) return '';
   if(_oo.me === null){ ooLoadMe(); return ''; }
-  const soon = (_oo.me.soon || []).slice(0, 5), acts = (_oo.me.actions || []).slice(0, 5);
-  if(!soon.length && !acts.length) return '';
+  const soon = (_oo.me.soon || []).slice(0, 5);
+  if(!soon.length) return '';
   const today = pmKstToday();
   return `<div class="content-block oo-card"><div class="sec-title">🤝 1:1 미팅</div>
 ${soon.length ? `<div class="oo-sub">5일 안에 있는 1:1</div>${soon.map(s => `<div class="nt-todo-row" onclick="ooGo(${s.pair_id},${s.meeting_id})"><div><b>${escapeHtml(s.other.name)}</b>님과 1:1<span class="pm-meta"> · ${ooDay(s.meet_on)}${s.meet_at ? ' ' + escapeHtml(s.meet_at) : ''}</span></div><span class="pm-meta">${s.meet_on === today ? '오늘' : ''}</span></div>`).join('')}` : ''}
-${acts.length ? `<div class="oo-sub" style="margin-top:10px">내 액션 아이템</div>${acts.map(a => `<div class="nt-todo-row" onclick="ooGo(${a.pair_id},${a.meeting_id || 'null'})"><div>${escapeHtml(a.text)}<span class="pm-meta"> · ${a.other ? escapeHtml(a.other.name) + '님과' : ''}</span></div><span class="pm-meta" style="${a.due && a.due < today ? 'color:#B91C1C' : ''}">${a.due ? ooDay(a.due) : ''}</span></div>`).join('')}` : ''}</div>`;
+</div>`;
 }
 function ooGo(pairId, meetingId){
   ooFlush();
@@ -4285,15 +4285,6 @@ async function ooArchive(){
   _oo.pairId = null; _oo.board = null; _oo.bkey = ''; _oo.meetingId = null; _oo.view = 'list'; ooLoadMe();
 }
 function ooMenu(){ _oo.menu = !_oo.menu; render(); }
-// ── 액션 아이템 ──
-async function ooAddAction(){
-  const t = (document.getElementById('oo-act-t')?.value || '').trim(); if(!t) return;
-  const who = document.getElementById('oo-act-w')?.value || ooMyEmail(), due = document.getElementById('oo-act-d')?.value || null;
-  const d = await ooDo({ action:'action_add', pairId:_oo.pairId, meetingId:_oo.meetingId, text:t, assignee_email:who, due }); if(d){ _oo.draft.act = ''; await ooLoadBoard(); ooLoadMe(); }
-}
-async function ooToggleAction(id, done){ const d = await ooDo({ action:'action_update', id, done }); await ooLoadBoard(); ooLoadMe(); }
-async function ooDelAction(id){ if(!confirm('이 액션 아이템을 삭제할까요?')) return; const d = await ooDo({ action:'action_delete', id }); if(d){ await ooLoadBoard(); ooLoadMe(); } }
-function ooTab(t){ _oo.tab = t; render(); }
 // ── 모달(1:1 만들기 · 미팅 추가 · 일정 변경 · 반복 설정) ──
 function ooCloseModal(){ _oo.modal = null; render(); }
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && _oo.modal && state.page === 'oneonone') ooCloseModal(); });
@@ -4426,22 +4417,10 @@ function ooBoardHtml(){
 }
 function ooSideHtml(){
   const b = _oo.board; if(!b || b.error) return '';
-  const me = ooMyEmail(), o = b.pair.other, today = pmKstToday();
-  const tabs = `<div class="pr-rtabs"><button class="${_oo.tab === 'act' ? 'on' : ''}" onclick="ooTab('act')">액션 아이템</button><button class="${_oo.tab === 'ref' ? 'on' : ''}" onclick="ooTab('ref')">목표</button></div>`;
-  if(_oo.tab === 'ref'){
-    const g = b.ref?.goals || [];
-    return tabs + (g.length ? `<div class="pm-meta" style="margin:6px 0 10px">${escapeHtml(o.name)}님의 목표${b.ref.cycle ? ' · ' + escapeHtml(b.ref.cycle.name) : ''}</div>` + g.map(x => `<div class="pr-refcard"><div class="pr-refcard-h">${escapeHtml(x.title)} <span class="pm-meta">${x.weight}%</span></div><div class="pr-prog">${pmBar(x.progress_pct, x.state)}<b>${x.progress_pct == null ? '-' : x.progress_pct + '%'}</b>${pmStateChip(x.state)}</div></div>`).join('')
-      : '<div class="pm-tbl-empty">열람 권한이 있는 목표가 없습니다.<div class="pm-meta" style="margin-top:6px">상대가 내 승인권자이거나 내가 상대의 승인권자일 때만 보입니다.</div></div>');
-  }
-  const acts = b.actions || [], open = acts.filter(a => !a.done), done = acts.filter(a => a.done);
-  const row = a => `<div class="oo-act ${a.done ? 'oo-done' : ''}"><label class="oo-chk"><input type="checkbox" ${a.done ? 'checked' : ''} onchange="ooToggleAction(${a.id}, this.checked)"></label>
-    <div class="oo-act-b"><div>${escapeHtml(a.text)}</div><div class="pm-meta"><span class="oo-who ${a.assignee_email === me ? 'oo-me' : ''}">${a.assignee_email === me ? '나' : escapeHtml(o.name)}</span>${a.due ? ` · <span style="${!a.done && a.due < today ? 'color:#B91C1C;font-weight:700' : ''}">${ooDay(a.due)}까지</span>` : ''}${a.meeting_id ? ` · <a href="#" onclick="ooPickMeeting(${a.meeting_id});return false">${ooDay(a.meet_on)} 미팅</a>` : ''}</div></div>
-    <button class="oo-lnk" onclick="ooDelAction(${a.id})" aria-label="삭제">✕</button></div>`;
-  return tabs + `${open.map(row).join('') || '<div class="pm-tbl-empty">진행할 액션 아이템이 없습니다.</div>'}
-    <div class="oo-actadd"><input id="oo-act-t" class="finput" placeholder="액션 아이템 추가" maxlength="500" onkeydown="if(event.key==='Enter')ooAddAction()">
-    <div class="oo-row" style="margin-top:6px"><select id="oo-act-w" class="fselect"><option value="${escapeHtml(me)}">담당: 나</option><option value="${escapeHtml(o.email)}">담당: ${escapeHtml(o.name)}</option></select><input id="oo-act-d" type="date" class="finput" title="기한(선택)"></div>
-    <button class="btn btn-primary btn-sm" style="margin-top:8px;width:100%" onclick="ooAddAction()">추가</button></div>
-    ${done.length ? `<div class="pr-sep" style="margin-top:14px">완료 (${done.length})</div>${done.map(row).join('')}` : ''}`;
+  const o = b.pair.other;
+  const g = b.ref?.goals || [];
+  return g.length ? `<div class="pm-meta" style="margin:6px 0 10px">${escapeHtml(o.name)}님의 목표${b.ref.cycle ? ' · ' + escapeHtml(b.ref.cycle.name) : ''}</div>` + g.map(x => `<div class="pr-refcard"><div class="pr-refcard-h">${escapeHtml(x.title)} <span class="pm-meta">${x.weight}%</span></div><div class="pr-prog">${pmBar(x.progress_pct, x.state)}<b>${x.progress_pct == null ? '-' : x.progress_pct + '%'}</b>${pmStateChip(x.state)}</div></div>`).join('')
+    : '<div class="pm-tbl-empty">열람 권한이 있는 목표가 없습니다.<div class="pm-meta" style="margin-top:6px">상대가 내 승인권자이거나 내가 상대의 승인권자일 때만 보입니다.</div></div>';
 }
 const ooYmdDow = d => { if(!d) return ''; const x = new Date(String(d).slice(0,10) + 'T00:00:00Z'); return `${String(d).slice(0,10)} (${OO_DOW[x.getUTCDay()]})`; };
 const ooMdDow = d => { if(!d) return ''; const x = new Date(String(d).slice(0,10) + 'T00:00:00Z'); return `${String(d).slice(5,10)} (${OO_DOW[x.getUTCDay()]})`; };
