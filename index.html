@@ -4528,6 +4528,7 @@ function ntEnabled(){ return pmAllowed(); }
   } catch(e){}
 })();
 function ntDeepLink(){
+  if(_pmVis === null && sessionStorage.getItem('hq_go') && DB.getCurrent() && DB.getToken()){ pmAllowed(); ntWhen(() => _pmVis !== null, ntDeepLink); return false; }
   let link = null;
   try { link = JSON.parse(sessionStorage.getItem('hq_go') || 'null'); sessionStorage.removeItem('hq_go'); } catch(e){}
   if(link && link.page === 'desimone'){ // 드시모네몰 안내 메일 버튼(?go=desimone) → 입사 첫날 안내의 신청 칸(12-11 복지제도 안내에서 옮김)
