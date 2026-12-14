@@ -46,6 +46,10 @@ button,input,select,textarea{font-family:inherit} /* 입력칸·버튼도 Preten
 .auth-badge{display:inline-block;background:rgba(255,85,0,.1);color:#E84E00;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.8px;text-transform:uppercase;border:1px solid rgba(255,85,0,.2)}
 .auth-h{font-size:26px;font-weight:800;margin-bottom:6px;letter-spacing:-.5px;color:#111318}
 .auth-sub{font-size:13px;color:#6B7280;margin-bottom:30px}
+/* 네이버웍스 로그인 버튼 — 평소 흰 바탕·주황 테두리, 마우스를 올리면 주황(2026-12-14, 두 허브 공통) */
+.auth-wrap .nw-btn{background:#fff;color:#374151;border:1.5px solid #EE5A0E;font-weight:700;padding:15px;font-size:15px;border-radius:10px;transition:background .15s,color .15s,border-color .15s}
+@media(hover:hover){.auth-wrap .nw-btn:hover{background:#FF5500;border-color:#FF5500;color:#fff}}
+.auth-wrap .nw-btn:focus-visible{background:#FF5500;border-color:#FF5500;color:#fff}
 .auth-wrap .flabel{color:#374151;font-size:12px;font-weight:500}
 .auth-wrap .finput{background:#F9FAFB;border-color:#E5E7EB;color:#111318;border-radius:10px}
 .auth-wrap .finput::placeholder{color:#9CA3AF}
@@ -1848,7 +1852,7 @@ function renderLogin(){
       <p class="auth-sub">네이버웍스 계정으로 로그인하세요</p>
       <div id="login-msg"></div>
       <!-- 2026-11-13: 신규입사자도 입사 후에만 쓰므로 비밀번호 로그인 없이 네이버웍스 로그인만. 리더는 로그인 후 위쪽 '리더용'으로 HR 허브 이동 -->
-      <button class="btn btn-full" id="nw-login-btn" style="background:#fff;color:#374151;border:1.5px solid #EE5A0E;font-weight:700;padding:15px;font-size:15px;border-radius:10px">네이버웍스로 로그인</button>
+      <button class="btn btn-full nw-btn" id="nw-login-btn">네이버웍스로 로그인</button>
       <div class="auth-footer">
         계정 생성 문의는 김강현 책임에게 연락해 주세요
       </div>
