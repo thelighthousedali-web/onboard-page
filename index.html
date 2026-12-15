@@ -785,6 +785,9 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .logout-btn{background:none;color:#6B7280;font-size:13.5px;padding:9px 12px;gap:10px}
 .logout-btn:hover{background:#F5F6F8;color:#111318}
 .logout-btn svg{color:#9CA3AF}
+.manual-link{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:2px;border-radius:8px;color:#6B7280;font-size:13.5px;text-decoration:none}
+.manual-link:hover{background:#F5F6F8;color:#111318}
+.manual-link svg{color:#9CA3AF}
 .mob-header{background:#fff;border-bottom:1px solid #ECEEF1}
 .mob-hamburger{color:#374151}
 .mob-logo-mask{height:20px;width:102px}
@@ -2055,6 +2058,7 @@ ${impersonating ? `
     </div>
     <nav class="sb-nav">${navHtml}</nav>
     <div class="sb-foot">
+      <a class="manual-link" href="manual/${user.employeeType==='regular' ? 'guide-r' : 'guide-c'}.pdf" target="_blank" rel="noopener">${navSvg('rules', 17)} 사용 안내</a>
       <button class="logout-btn" id="logout-btn">
         ${navSvg('logout', 17)} 로그아웃
       </button>
