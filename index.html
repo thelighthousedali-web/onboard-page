@@ -4474,7 +4474,7 @@ function ooBoardHtml(){
     <div class="oo-chips">${ooRecList().length ? '<button type="button" class="oo-chip oo-recbtn" onclick="ooRecOpen(true)">💡 추천 어젠다</button>' : ''}${OO_SUGGEST.map(s => `<button class="oo-chip" onclick="ooAddAg('${escapeHtml(s)}')">+ ${escapeHtml(s)}</button>`).join('')}</div></div>
   <div class="oob-mtabs"><button class="${_oo.memoTab === 'p' ? '' : 'on'}" data-w="s" onclick="ooMemoTab('s')">공유 메모</button><button class="${_oo.memoTab === 'p' ? 'on' : ''}" data-w="p" onclick="ooMemoTab('p')">비공개 메모</button></div>
   <div class="oob-mp ${_oo.memoTab === 'p' ? '' : 'on'}" data-w="s">${rte('s', '공유 메모', _oo.memo.s ?? m.shared_memo, '두 사람 모두 보고 고칠 수 있습니다')}<div class="oo-memo-files">${faSavedHtml(m.files, 'oo')}${faBarHtml('oomemo')}</div></div>
-  <div class="oob-mp ${_oo.memoTab === 'p' ? 'on' : ''}" data-w="p">${rte('p', '비공개 메모', _oo.memo.p ?? m.private_memo, '나만 볼 수 있습니다')}</div>`;
+  <div class="oob-mp ${_oo.memoTab === 'p' ? 'on' : ''}" data-w="p">${m.private_locked ? '<div class="pm-tbl-empty">비공개 메모는 본인만 볼 수 있어 대행 로그인에서는 표시하지 않습니다.</div>' : rte('p', '비공개 메모', _oo.memo.p ?? m.private_memo, '나만 볼 수 있습니다')}</div>`;
 }
 function ooSideHtml(){
   const b = _oo.board; if(!b || b.error) return '';
