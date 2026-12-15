@@ -4594,6 +4594,16 @@ function ntEnabled(){ return pmAllowed(); }
     history.replaceState({}, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
   } catch(e){}
 })();
+// 네이버웍스 봇 버튼(?from=nw): 로그인 전이면 로그인 버튼을 누르지 않아도 네이버웍스 로그인으로 이어 준다(init).
+// 표시는 바로 지워서 뒤로가기·로그아웃 때 다시 자동으로 넘어가지 않게 한다
+const fromNwBot = (function ntCaptureFromNw(){
+  try {
+    const p = new URLSearchParams(location.search);
+    if(p.get('from') !== 'nw') return false;
+    p.delete('from'); history.replaceState({}, '', location.pathname + (p.toString() ? '?' + p.toString() : '') + location.hash);
+    return true;
+  } catch(e){ return false; }
+})();
 function ntDeepLink(){
   if(_pmVis === null && sessionStorage.getItem('hq_go') && DB.getCurrent() && DB.getToken()){ pmAllowed(); ntWhen(() => _pmVis !== null, ntDeepLink); return false; }
   let link = null;
@@ -6719,6 +6729,7 @@ PrivacyConsent.init({
     state.page = 'login';
     render();
     if(nwError || handoffError) showMsg('login-msg', 'error', nwError || handoffError);
+    else if(fromNwBot) startNaverWorksLogin();
   } else {
     // 세션이 localStorage로 오래 유지돼서 로그인 폼을 다시 안 타는 재방문자가 많아
     // "로그인 이력"에 실사용이 거의 안 잡히던 문제(2026-08-05 발견) — 대행 로그인이
