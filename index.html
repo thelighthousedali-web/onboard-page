@@ -233,7 +233,6 @@ body.impersonating .nt-bell{top:54px}
 .welcome-banner::after{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;background:rgba(255,255,255,.09);border-radius:50%}
 .wb-title{font-size:22px;font-weight:700;position:relative;z-index:1}
 .wb-sub{font-size:14px;opacity:.9;margin-top:5px;position:relative;z-index:1}
-.wb-badge{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;margin-top:12px;position:relative;z-index:1}
 .wb-slogan{position:absolute;right:28px;bottom:18px;opacity:1;z-index:2;pointer-events:none}
 .wb-slogan img{height:40px;filter:brightness(0) invert(1)}
 .wb-hero-img{position:absolute;right:0;bottom:0;height:130%;opacity:.18;z-index:0;pointer-events:none;overflow:hidden}
@@ -4877,7 +4876,6 @@ function renderDashboard(user){
 <div class="welcome-banner">
   <div class="wb-title">환영합니다, ${user.name}님! 👋</div>
   <div class="wb-sub">헥토큐앤엠 임직원 허브에 오신 것을 환영합니다.</div>
-  <div class="wb-badge">${isRegular?'정규직':'계약직'} 입사자 가이드</div>
   <div class="wb-slogan"><img src="slogan.png" alt="Perfecting Forward"></div>
 </div>
 ${(() => {
