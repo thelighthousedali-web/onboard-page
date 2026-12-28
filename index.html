@@ -272,6 +272,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .info-tbl th{background:var(--dark);color:#fff;padding:11px 14px;text-align:left;font-weight:600}
 .info-tbl th:first-child{border-radius:8px 0 0 0}
 .info-tbl th:last-child{border-radius:0 8px 0 0}
+.info-tbl tr+tr th:first-child,.info-tbl tr+tr th:last-child{border-radius:0}
 .info-tbl td{padding:10px 14px;border-bottom:1px solid var(--border)}
 .info-tbl tr:last-child td{border-bottom:none}
 .info-tbl tr:hover td{background:var(--light)}
@@ -1599,7 +1600,7 @@ const PAGE_META = [
   {key:'vacation-rules', label:'휴가 사용 규정',   icon:'🌴', regular:true},
   {key:'meal-parking',   label:'식대 & 주차비',    icon:'🍱', regular:true},
   {key:'expense-rules',  label:'협업비 & 직무비',  icon:'💳', regular:true},
-  {key:'biztrip',        label:'출장 경비 기준',   icon:'✈️', regular:true},
+  {key:'biztrip',        label:'출장여비 규정',   icon:'✈️', regular:true},
   {key:'wifi',           label:'Wi-Fi',            icon:'📶'},
   {key:'workthru',       label:'워크쓰루 안내',    icon:'💻'},
   {key:'eapproval',      label:'전자결재 작성',    icon:'✍️'},
@@ -4731,7 +4732,7 @@ const NAV_GROUPS = [
   { key:'about',  icon:'🏢', label:'회사소개', tabs:true, items:[['company','헥토큐앤엠 소개','🏢'],['hectogroup','헥토 그룹 소개','🌐']] },
   { key:'perks',  icon:'🎁', label:'복리후생', items:[['benefits','복지제도 안내','🎁'],['points','현금성 포인트','💰',1],['loan','사내 대출제도','🏦',1],['longservice','장기 근속 포상','🏆',1],['maternity','모성보호 제도','🤰'],['funeral','상조서비스','🕊️']] },
   // 사내 규정은 정규직·계약직 모두(2026-12-10 사용자 결정 — 예전엔 정규직 전용)
-  { key:'rules',  icon:'📘', label:'사내규정', items:[['work-rules','취업규칙','📘'],['vacation-rules','휴가 사용','🌴'],['meal-parking','식대 &amp; 주차비','🍱'],['expense-rules','협업비 &amp; 직무비','💳'],['biztrip','출장','✈️']] },
+  { key:'rules',  icon:'📘', label:'사내규정', items:[['work-rules','취업규칙','📘'],['vacation-rules','휴가 사용','🌴'],['meal-parking','식대 &amp; 주차비','🍱'],['expense-rules','협업비 &amp; 직무비','💳'],['biztrip','출장여비','✈️']] },
 ];
 // 선 아이콘(레몬베이스풍, 2026-12-10) — 좌측 메뉴·상단 바 공통
 const NAV_SVG = {
@@ -4892,7 +4893,7 @@ function renderDashboard(user){
     <div class="card" data-nav="vacation-rules"><div class="card-icon">🌴</div><div class="card-title">휴가 사용 규정</div><div class="card-desc">시간 단위 휴가(2·4·8시간) 신청 규정</div></div>
     <div class="card" data-nav="meal-parking"><div class="card-icon">🍱</div><div class="card-title">식대 &amp; 주차비</div><div class="card-desc">외근·휴일 식대 기준 및 주차비 지원 조건</div></div>
     <div class="card" data-nav="expense-rules"><div class="card-icon">💳</div><div class="card-title">협업비 &amp; 직무비</div><div class="card-desc">협업비·소통비 사용 목적 및 유의사항</div></div>
-    <div class="card" data-nav="biztrip"><div class="card-icon">✈️</div><div class="card-title">출장 경비 기준</div><div class="card-desc">숙박비·일비·식비·교통비 기준표</div></div>`;
+    <div class="card" data-nav="biztrip"><div class="card-icon">✈️</div><div class="card-title">출장여비 규정</div><div class="card-desc">국내·해외 출장비 한도, 신청·정산 방법</div></div>`;
   return `
 <div class="welcome-banner">
   <div class="wb-title">환영합니다, ${user.name}님! 👋</div>
@@ -6009,31 +6010,31 @@ function renderExpenseRules(){
 }
 
 /* ════════════════════════════════════════
-   BIZTRIP PAGE (정규직 전용)
+   BIZTRIP PAGE — 출장여비규정(QO-CR-7003) 요약 + 원문
+   원문은 챗봇 hub-chatbot/index.ts의 TRIP_RULES와 같은 값. 규정이 바뀌면 두 곳을 같이 바꿀 것
 ════════════════════════════════════════ */
+const TRIP_RULES = {"doc":"QO-CR-7003","ver":"Ver.1","enacted":"2024-09-12","items":[{"no":1,"title":"목적","body":["이 규정은 주식회사 큐오피스(이하 \"회사\"라 한다)의 임직원이 근무에 임함에 있어 발생하는 각종 경비를 항목별로 분류하고, 항목별 지급한도 금액을 규정하는데 목적이 있다."]},{"no":2,"title":"항목별 한도","body":["회사는 다음 각 항목의 해당하는 범위에서 임직원의 신청에 따라 경비를 지급한다.","① 국내출장여비","- 임원: 숙박비 1박 150,000원 한도(휴일 200,000원) / 일비 1일 50,000원 / 식비 1식 15,000원 한도 / 철도 KTX(특실) / 버스 우등","- 수석(팀장) 이하: 숙박비 1박 70,000원 한도(휴일 90,000원) / 일비 1일 30,000원 / 식비 1식 10,000원 한도 / 철도 KTX(일반실) / 버스 우등","[안내] 수석(팀장) 이하 식비는 2024년 11월 업데이트에 따라 현재 13,000원 한도를 적용합니다.","※ 제주를 제외한 지역의 항공편 이용을 금지함. (항공편은 Economy Class 이용)","※ 국내출장비용은 실비정산을 원칙으로 하며 본 규정에서 정한 한도내에서만 가능하다.","※ 규정외의 지출비용은 지급하지 아니함.","※ 일비는 1박이상인 경우 지급을 원칙으로 하며, 당일 출장은 지급하지 않는다.","※ 출장지 내 대중교통에 의한 이동수단은 실비 정산을 원칙으로 한다.","② 국내자차이용여비","국내자차 이용여비는 길찾기(네이버) 프로그램에서 산정되는 주유비에 차량감가상각비를 가산하여 산정하며, 차량감가상각비는 총 주유비의 20%로 한다. 단. 톨게이트비, 주차비는 실비로 정산한다.","③ 해외출장여비","- 가(미국/유럽/오세아니아): 임원 숙박비 실비(250 한도), 일비 250 / 수석(팀장) 이하 숙박비 실비(180 한도), 일비 150","- 나(일본/중화권(중국,홍콩,대만)/싱가폴): 임원 숙박비 실비(200 한도), 일비 200 / 수석(팀장) 이하 숙박비 실비(130 한도), 일비 130","- 다(동남아/아프리카/기타): 임원 숙박비 실비(150 한도), 일비 180 / 수석(팀장) 이하 숙박비 실비(90 한도), 일비 100","- 교통비는 구분 없이 실비","※ 해외 출장 시 항공편은 Economy Class로, 호텔은 3성급을 기준으로 함. (단, 임원의 경우 비행시간 7시간 이상의 경우 Business Class로 변경할 수 있다.)","※ 일비에는 식비, 수화물 추가 비용을 포함한다.","※ 일비 산정은 출발일 기준으로 하되, 도착일 기준 12시 이전은 일비에 해당하지 아니 한다.","※ 교통비는 택시, 리무진 비용을 포함한다."]},{"no":3,"title":"경비승인절차","body":["월 사용한 경비 증빙을 매월 23일까지 경영지원실로 접수하고, 접수된 경비에 한하여 검토 후 매월 말일 온라인으로 송금한다."]},{"no":4,"title":"교통수단의 선택","body":["출장자는 출장목적을 가장 효율적이며 경제적으로 수행할 수 있는 교통수단과 경로를 우선 선택하여야 한다."]},{"no":5,"title":"여비사용 원칙","body":["모든 여비는 영수증을 첨부한 경우에 한하여 비용으로 인정하는 것을 원칙으로 한다. 단, 시내 버스비, 전철비 등 일부 비용은 예외로 할 수 있다."]},{"no":6,"title":"중복사용 제한","body":["출장자의 여비 전부 또는 일부를 회사 이외의 기관이 부담하는 경우에는 해당 여비를 비용으로 인정하지 않는다."]},{"no":7,"title":"여비사용 기준 예외","body":["본 규정에서 정한 비용 범위 한도 내에서 사용하는 것을 원칙으로 하며 여비 사용기준에도 불구하고 현지 출장지의 업무수행 상 부득이한 상황으로 추가 비용의 발생이 예상되는 경우 때에는 임원의 구두승인을 득한 후 사용하는 것을 원칙으로 한다."]},{"no":8,"title":"여비의 전도 및 정산","body":["① 여비는 출발 전 계산금액에 의하여 전도함을 원칙으로 한다.","② 여비정산은 귀임 후 3일 이내에 하여야 한다.","③ 업무수행 상 부득이한 지출은 증빙서류를 첨부하여 정산할 수 있다."]},{"no":9,"title":"출장계획 보고","body":["① 1박 이상의 국내 출장 및 해외 출장을 갈 경우에는 출장계획을 미리 작성하여 업무보고로 하여야 한다.","② 출장자가 2명 이상일 경우에는 1명이 대표하여 작성 보고할 수 있다.","③ 긴급을 요하는 출장 또는 국내출장 중 사안이 경미한 경우는 출장계획의 업무보고를 생략할 수 있다.","④ 출장자는 출장지의 교통편, 숙박 환경 등을 면밀히 조사하여 업무에 차질이 발생하지 않게 하여야 한다."]},{"no":10,"title":"출장비 신청","body":["① 출장자는 '출장계획 및 복명서'를 작성하여 출장비를 사전에 신청, 수령할 수 있다.","② 해외 출장 시 외화는 출장비 신청 당일 국내 시중은행 최초 고시환율(현찰살 때 환율)을 적용하여 신청한다.","③ 출장비를 사전에 신청할 경우에는 자금관련 부서에서 통상적으로 업무를 처리할 수 있는 최소한의 기일 전에(통상 근무일 기준 2일전) 신청하는 것을 원칙으로 한다.","④ '출장계획 및 복명서'는 전자결재의 기본 기안서 작성에 첨부하여 결재 상신 한다."]},{"no":11,"title":"출장 종료","body":["출장이 종료되면 출장자는 출장보고서를 작성하여 보고한다."]},{"no":12,"title":"비용정산 및 청구","body":["출장 후 비용정산 시 필요한 자료는 다음 각 호1과 같다.","1. 표지 : 복명서 및 개인경비 정산서","2. 첨부 : 증빙영수증"]},{"no":13,"title":"출장자의 환차손 방지","body":["① 본 규정에 의하여 출장 여비를 실비 정산할 경우 해외 출장지에서 카드 사용시 카드사에서 비용을 청구하는 기준 환율은 가맹점에서 카드사에 전표를 접수한 날짜의 최초 고시 환율(송금 보낼 때 환율)을 적용하므로 경우에 따라 직원이 회사에서 지급받는 금액보다 더 많은 금액이 청구될 수 있어 다음 2항에 따라 출장자에게 손해가 없도록 하여야 한다.","② 다음 각 호1에 해당할 경우에는 현금으로 살 때의 환율과 송금 보낼 때 환율 중 높은 환율을 적용하여 출장자에게 여비(해외여행 일비 포함)를 지급한다. 또한, 환율 기준일은 출장기간 중 환율이 가장 높은 날의 환율을 적용한다.","1. 본인의 현금(또는 카드)으로 환전하여 출장 여비에 사용한 경우","2. 회사에서 개인별로 지급받은 기명 법인카드로 출장 여비에 사용한 경우"]},{"no":14,"title":"정산 및 청구시기","body":["① 시내출장(외근) 등 출장지가 가까워 청구 금액이 5만원 미만일 경우에는 다른 출장 여비와 합산하여 청구할 수 있다.","② 청구금액이 5만원 이상일 경우에는 출장 후 바로 정산, 청구할 수 있다."]},{"no":15,"title":"지급특례","body":["1. 특별한 임무 또는 기타 사유로 인하여 본 규정에 의한 정액 여비로 그 실비를 감당하기 어려울 때에는 그 실비를 지급할 수 있다.","2. 출장자가 임원 또는 임원과 동일하게 대우받는 자와 동행하여 국내·외 출장업무를 수행하는 때에는 체제비 중 교통비, 숙박비와 식비에 한하여 각 본인의 소정등급에 불구하고 상위자의 소정등급에 준하여 지급할 수 있다.","3. 상위직책을 대리하는 경우에는 그 보직에 해당하는 지급의 여비를 지급한다.","4. 제1항의 경우는 증빙서류를 첨부하여야 한다."]},{"no":16,"title":"출장중의 사사","body":["출장 기간 중에 개인사유로 지체하거나 체류하는 경우에는 이에 요하는 일정 및 일수에 대하여 여비를 지급하지 아니한다."]},{"no":17,"title":"기타","body":["전보 등의 인사발령으로 부득이하게 발생되는 개인적 비용의 일부 또는 전액에 대하여 대표이사 승인을 득한 후 지급할 수 있으며 구체적 사항은 사안별로 결정한다."]}],"addenda":["제1조(시행일) 이 규정은 2024년 9월 12일부터 시행한다."]};
 function renderBizTrip(){
+  const sub = t => `<br><span style="font-weight:400;font-size:12px">${t}</span>`;
+  const gray = t => `<br><span style="font-size:12px;color:var(--gray)">${t}</span>`;
   return `
 <div class="page-head">
-  <div class="breadcrumb"><span>홈</span><span>›</span><span>규정</span><span>›</span><span class="cur">출장</span></div>
-  <div class="page-title">출장 경비 기준</div>
-  <div class="page-sub">국내 출장 기준 · 2024년 11월 업데이트</div>
+  <div class="breadcrumb"><span>홈</span><span>›</span><span>사내규정</span><span>›</span><span class="cur">출장여비</span></div>
+  <div class="page-title">출장여비 규정</div>
+  <div class="page-sub">국내·해외 출장비 한도와 신청·정산 방법</div>
+  <div class="wr-meta"><span>문서번호 ${TRIP_RULES.doc}</span><span>${TRIP_RULES.ver}</span><span>제정·시행 ${TRIP_RULES.enacted.replace(/-/g,'.')}</span></div>
 </div>
 
 <div class="content-block">
-  <div class="sec-title">✈️ 경비 기준표</div>
-  <div class="highlight">
-    <p>아래는 <strong>국내 출장</strong> 기준으로 작성됨<br>
-    제주를 제외한 지역 항공편 이용 금지 (제주 노선은 Economy Class 이용)<br>
-    일비는 <strong>1박 이상인 경우에만 지급</strong>, 당일 출장은 지급하지 않음</p>
-  </div>
+  <div class="sec-title">🚆 국내출장</div>
   <div class="t-wrap">
   <table class="info-tbl">
     <thead>
       <tr>
         <th rowspan="2">구분</th>
-        <th rowspan="2">숙박비<br><span style="font-weight:400;font-size:12px">(1박 기준/실비)</span></th>
-        <th rowspan="2">일비<br><span style="font-weight:400;font-size:12px">(1일 기준)</span></th>
-        <th rowspan="2">식비<br><span style="font-weight:400;font-size:12px">(1식 기준/실비)</span></th>
+        <th rowspan="2">숙박비${sub('(1박 기준/실비)')}</th>
+        <th rowspan="2">일비${sub('(1일 기준)')}</th>
+        <th rowspan="2">식비${sub('(1식 기준/실비)')}</th>
         <th colspan="2">교통비</th>
       </tr>
       <tr><th>철도</th><th>버스</th></tr>
@@ -6041,7 +6042,7 @@ function renderBizTrip(){
     <tbody>
       <tr>
         <td><strong>임원</strong></td>
-        <td>15만원 한도<br><span style="font-size:12px;color:var(--gray)">(휴일 20만원)</span></td>
+        <td>15만원 한도${gray('(휴일 20만원)')}</td>
         <td>5만원</td>
         <td>15,000원 한도</td>
         <td>KTX 특실</td>
@@ -6049,7 +6050,7 @@ function renderBizTrip(){
       </tr>
       <tr>
         <td><strong>수석(팀장) 이하</strong></td>
-        <td>7만원 한도<br><span style="font-size:12px;color:var(--gray)">(휴일 9만원)</span></td>
+        <td>7만원 한도${gray('(휴일 9만원)')}</td>
         <td>3만원</td>
         <td>13,000원 한도</td>
         <td>KTX 일반실</td>
@@ -6057,6 +6058,59 @@ function renderBizTrip(){
     </tbody>
   </table>
   </div>
+  <ul class="blist" style="margin-top:14px">
+    <li><div><strong>일비는 1박 이상일 때만 지급</strong><div class="sub">당일 출장은 일비가 없습니다</div></div></li>
+    <li><div><strong>항공편은 제주만 가능</strong><div class="sub">Economy Class 이용, 제주 외 지역은 항공편 이용 금지</div></div></li>
+    <li><div><strong>한도 안에서 실비 정산</strong><div class="sub">출장지 안에서 이용한 대중교통도 실비로 정산하며, 규정에 없는 지출은 지급하지 않습니다</div></div></li>
+  </ul>
+</div>
+
+<div class="content-block">
+  <div class="sec-title">🚗 자차 이용</div>
+  <div class="highlight">
+    <p><strong>네이버 길찾기 주유비 + 차량감가상각비(주유비의 20%)</strong><br>
+    톨게이트비와 주차비는 실비로 따로 정산합니다</p>
+  </div>
+  <div class="note">예시) 네이버 길찾기 주유비가 30,000원이면 30,000원 + 6,000원 = 36,000원, 여기에 톨게이트비·주차비 실비를 더합니다</div>
+</div>
+
+<div class="content-block">
+  <div class="sec-title">✈️ 해외출장</div>
+  <div class="t-wrap">
+  <table class="info-tbl">
+    <thead>
+      <tr><th rowspan="2">지역</th><th colspan="2">임원</th><th colspan="2">수석(팀장) 이하</th></tr>
+      <tr><th>숙박비${sub('(실비)')}</th><th>일비</th><th>숙박비${sub('(실비)')}</th><th>일비</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>가</strong>${gray('미국·유럽·오세아니아')}</td><td>250 한도</td><td>250</td><td>180 한도</td><td>150</td></tr>
+      <tr><td><strong>나</strong>${gray('일본·중화권(중국·홍콩·대만)·싱가폴')}</td><td>200 한도</td><td>200</td><td>130 한도</td><td>130</td></tr>
+      <tr><td><strong>다</strong>${gray('동남아·아프리카·기타')}</td><td>150 한도</td><td>180</td><td>90 한도</td><td>100</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">규정 원문에 통화 단위가 적혀 있지 않습니다. 해외출장 전에 경영지원팀에 확인해 주세요.</div>
+  <ul class="blist" style="margin-top:14px">
+    <li><div><strong>교통비는 실비</strong><div class="sub">택시·리무진 비용을 포함합니다</div></div></li>
+    <li><div><strong>일비에 식비와 수화물 추가 비용 포함</strong><div class="sub">출발일부터 계산하고, 도착일은 12시 이전에 도착하면 일비가 없습니다</div></div></li>
+    <li><div><strong>항공은 Economy Class, 호텔은 3성급 기준</strong><div class="sub">임원은 비행시간 7시간 이상이면 Business Class로 변경할 수 있습니다</div></div></li>
+  </ul>
+</div>
+
+<div class="content-block">
+  <div class="sec-title">📝 신청부터 정산까지</div>
+  <div class="step-list">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">출장계획 보고</div><div class="step-desc">1박 이상 국내출장과 해외출장은 미리 보고합니다. 전자결재 기본 기안서에 <strong>'출장계획 및 복명서'</strong>를 첨부해 상신하세요.<br><span style="color:var(--gray);font-size:12px">2명 이상이면 1명이 대표로 작성할 수 있고, 긴급하거나 경미한 국내출장은 생략할 수 있습니다</span></div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">출장비를 미리 받으려면</div><div class="step-desc">통상 <strong>근무일 기준 2일 전</strong>까지 신청합니다</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">출장 중</div><div class="step-desc"><strong>영수증을 꼭 챙기세요.</strong> 영수증이 있어야 비용으로 인정됩니다(시내버스·전철비 등 일부 예외).<br><span style="color:var(--gray);font-size:12px">부득이하게 한도를 넘을 것 같으면 먼저 임원의 구두승인을 받습니다</span></div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">복귀 후 3일 이내 정산</div><div class="step-desc">출장보고서를 작성하고, <strong>복명서 + 개인경비 정산서 + 증빙영수증</strong>으로 정산합니다.<br><span style="color:var(--gray);font-size:12px">가까운 외근 등 5만원 미만은 다른 출장 여비와 합산해 청구할 수 있습니다</span></div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">지급</div><div class="step-desc"><strong>매월 23일</strong>까지 접수된 경비를 검토해 <strong>매월 말일</strong>에 송금합니다</div></div></div>
+  </div>
+</div>
+
+<div class="content-block">
+  <div class="sec-title">📘 규정 원문</div>
+  <details class="wr-ch"><summary>출장여비규정 전체 보기<span class="wr-range">제1조 ~ 제${TRIP_RULES.items.length}조</span></summary><div class="wr-body">${TRIP_RULES.items.map(a => `<div class="wr-art"><div class="wr-art-h">제${a.no}조 (${wrEsc(a.title)})</div><div class="wr-art-b">${a.body.map(wrEsc).join('<br>')}</div></div>`).join('')}<div class="wr-art"><div class="wr-art-h">부칙</div><div class="wr-art-b">${TRIP_RULES.addenda.map(wrEsc).join('<br>')}</div></div></div></details>
 </div>`;
 }
 
