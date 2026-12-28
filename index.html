@@ -2198,7 +2198,6 @@ function renderAdminAll(users){
           <td>${formatDate(u.createdAt)}</td>
           <td>
             <div class="btn-gap">
-              <button class="btn btn-sm btn-ghost" data-action="reset-pw" data-id="${u.id}" data-name="${u.name}">🔑 비번초기화</button>
               <button class="btn btn-sm btn-danger" data-action="delete-user" data-id="${u.id}" data-name="${u.name}">🗑️ 삭제</button>
             </div>
           </td>
@@ -4867,11 +4866,13 @@ function renderDashboard(user){
     <div class="card" data-nav="leave"><div class="card-icon">📅</div><div class="card-title">연차 신청</div><div class="card-desc">연차·반차·반반차 신청 방법 안내</div></div>
     <div class="card" data-nav="welfare"><div class="card-icon">💊</div><div class="card-title">복지물품 신청</div><div class="card-desc">유산균(드시모네/오투부스터) 신청 방법</div></div>
     <div class="card" data-nav="certificate"><div class="card-icon">📄</div><div class="card-title">증명서 신청</div><div class="card-desc">재직증명서 등 각종 증명서 발급 방법</div></div>`;
-  const ruleCards = isRegular ? `
-    <div class="card" data-nav="vacation-rules"><div class="card-icon">🌴</div><div class="card-title">휴가 사용 규정</div><div class="card-desc">시간 단위 휴가(2·4·8시간) 신청 규정</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>
-    <div class="card" data-nav="meal-parking"><div class="card-icon">🍱</div><div class="card-title">식대 &amp; 주차비</div><div class="card-desc">외근·휴일 식대 기준 및 주차비 지원 조건</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>
-    <div class="card" data-nav="expense-rules"><div class="card-icon">💳</div><div class="card-title">협업비 &amp; 직무비</div><div class="card-desc">협업비·소통비 사용 목적 및 유의사항</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>
-    <div class="card" data-nav="biztrip"><div class="card-icon">✈️</div><div class="card-title">출장 경비 기준</div><div class="card-desc">숙박비·일비·식비·교통비 기준표</div><div class="card-tag exclusive-tag">✨ 정규직</div></div>` : '';
+  // 사내규정은 정규직·계약직 모두에게(왼쪽 메뉴와 같은 기준, 2026-12-10 결정 → 홈 카드는 12-28 반영)
+  const ruleCards = `
+    <div class="card" data-nav="work-rules"><div class="card-icon">📘</div><div class="card-title">취업규칙</div><div class="card-desc">근무·휴가·임금 등 회사 기본 규칙 조문 검색</div></div>
+    <div class="card" data-nav="vacation-rules"><div class="card-icon">🌴</div><div class="card-title">휴가 사용 규정</div><div class="card-desc">시간 단위 휴가(2·4·8시간) 신청 규정</div></div>
+    <div class="card" data-nav="meal-parking"><div class="card-icon">🍱</div><div class="card-title">식대 &amp; 주차비</div><div class="card-desc">외근·휴일 식대 기준 및 주차비 지원 조건</div></div>
+    <div class="card" data-nav="expense-rules"><div class="card-icon">💳</div><div class="card-title">협업비 &amp; 직무비</div><div class="card-desc">협업비·소통비 사용 목적 및 유의사항</div></div>
+    <div class="card" data-nav="biztrip"><div class="card-icon">✈️</div><div class="card-title">출장 경비 기준</div><div class="card-desc">숙박비·일비·식비·교통비 기준표</div></div>`;
   return `
 <div class="welcome-banner">
   <div class="wb-title">환영합니다, ${user.name}님! 👋</div>
@@ -6445,10 +6446,6 @@ function bindPageActions(){
           if(approvedUser) sendApprovalEmail(approvedUser);
         }
         if(action==='reject') await DB.adminAction('admin_set_status', { id, status: 'rejected' });
-        if(action==='reset-pw'){
-          const r = await DB.adminAction('admin_reset_password', { id });
-          alert(`🔑 ${name}님의 비밀번호가 초기화되었습니다.\n\n초기 비밀번호: ${r.temp_password}\n\n사용자는 로그인 후 새 비밀번호를 설정해야 합니다.`);
-        }
         if(action==='delete-user'){
           if(!confirm(`⚠️ ${name}님의 계정을 삭제하시겠습니까?\n\n삭제 후에는 복구할 수 없습니다.`)) return;
           await DB.adminAction('admin_delete', { id });
