@@ -31,7 +31,7 @@ button,input,select,textarea{font-family:inherit} /* 입력칸·버튼도 Preten
 .auth-hero-top{position:relative;z-index:2;display:flex;align-items:center}
 .auth-hero-slogan{position:absolute;bottom:56px;right:48px;height:44px;width:auto;filter:brightness(0) invert(1);opacity:.45;z-index:2;pointer-events:none}
 .auth-hero-bottom{position:relative;z-index:2}
-.auth-hero-eyebrow{font-size:10px;font-weight:700;color:rgba(255,170,90,.95);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.auth-hero-eyebrow{font-size:12px;font-weight:700;color:rgba(255,170,90,.95);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
 .auth-hero-title{font-size:32px;font-weight:900;color:#fff;line-height:1.2;letter-spacing:-1px}
 .auth-hero-title span{color:#FFAB5E}
 .auth-hero-sub{font-size:13px;color:rgba(255,255,255,.6);line-height:1.8;margin-top:10px;max-width:340px}
@@ -43,7 +43,7 @@ button,input,select,textarea{font-family:inherit} /* 입력칸·버튼도 Preten
 .auth-logo{margin-bottom:22px}
 /* logo-wide.png는 흰색 로고라 흰 배경에선 안 보임 → 마스크로 헥토 오렌지로 칠함. 원본은 왼쪽에 투명 여백이 있어 아래 배지와 줄이 안 맞아 여백을 잘라 낸 logo-wide-tight.png 사용(2026-12-10) */
 .auth-logo-img{display:block;height:36px;width:184px;background:#FF6114;-webkit-mask:url(logo-wide-tight.png) no-repeat left center/contain;mask:url(logo-wide-tight.png) no-repeat left center/contain}
-.auth-badge{display:inline-block;background:rgba(255,85,0,.1);color:#E84E00;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.8px;text-transform:uppercase;border:1px solid rgba(255,85,0,.2)}
+.auth-badge{display:inline-block;background:rgba(255,85,0,.1);color:#E84E00;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;letter-spacing:.8px;text-transform:uppercase;border:1px solid rgba(255,85,0,.2)}
 .auth-h{font-size:26px;font-weight:800;margin-bottom:6px;letter-spacing:-.5px;color:#111318}
 .auth-sub{font-size:13px;color:#6B7280;margin-bottom:30px}
 /* 네이버웍스 로그인 버튼 — 평소 흰 바탕·주황 테두리, 마우스를 올리면 주황(2026-12-14, 두 허브 공통) */
@@ -64,7 +64,7 @@ button,input,select,textarea{font-family:inherit} /* 입력칸·버튼도 Preten
 .btn-full{width:100%;padding:14px}
 .btn-primary{background:var(--primary);color:#fff}
 .btn-primary:hover{background:var(--primary-dark)}
-.btn-sm{padding:6px 14px;font-size:13px}
+.btn-sm{padding:6px 14px;font-size:13px;min-height:32px}
 .btn-success{background:var(--success);color:#fff}
 .btn-danger{background:var(--error);color:#fff}
 .btn-ghost{background:var(--light);color:var(--dark)}
@@ -95,7 +95,7 @@ body.impersonating .layout{margin-top:38px}
 .sb-head{padding:16px 18px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
 .sb-logo-wrap{display:block;padding:2px 0;margin-left:-19px}
 .sb-logo-wrap img{height:36px;width:auto;display:block}
-.sb-tagline{font-size:10px;color:rgba(255,255,255,.35);margin-top:8px;letter-spacing:.3px}
+.sb-tagline{font-size:12px;color:rgba(255,255,255,.35);margin-top:8px;letter-spacing:.3px}
 .sb-user{padding:14px 18px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.08);position:relative}
 /* 알림 벨: PC는 화면 오른쪽 위에 고정(2026-12-10, 예전엔 좌측 이름 옆), 휴대폰은 상단 헤더의 nt-bell-m */
 .nt-bell{position:fixed;top:16px;right:24px;z-index:60;background:#fff;border:1px solid var(--border);color:var(--dark);width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer;line-height:1;box-shadow:0 2px 8px rgba(17,19,24,.06)}
@@ -103,7 +103,7 @@ body.impersonating .layout{margin-top:38px}
 body.impersonating .nt-bell{top:54px}
 @media(max-width:768px){.nt-bell{display:none}}
 .nt-bell-m{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;position:relative;padding:4px 6px;line-height:1;flex-shrink:0}
-.nt-badge{position:absolute;top:-4px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#EF4444;color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.nt-badge{position:absolute;top:-4px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#EF4444;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
 .nt-back{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:290}
 .nt-panel{position:fixed;top:0;right:0;bottom:0;width:360px;max-width:100%;background:#fff;z-index:300;box-shadow:-6px 0 24px rgba(0,0,0,.15);display:flex;flex-direction:column}
 .nt-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border);font-size:16px}
@@ -134,7 +134,7 @@ body.impersonating .nt-bell{top:54px}
 .oo-ag{display:flex;gap:8px;padding:10px 4px;border-bottom:1px solid #F3F4F6}.oo-ag-b{flex:1;min-width:0}.oo-ag-t{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.oo-ag-text{word-break:break-word}.oo-done .oo-ag-text,.oo-done .oo-act-b>div:first-child{text-decoration:line-through;color:#9CA3AF}
 .oo-chk{padding-top:2px}.oo-chk input{width:16px;height:16px;cursor:pointer}
 .oo-who{font-size:11.5px;border-radius:99px;padding:1px 8px;background:#E5E7EB;color:#374151;font-weight:600;white-space:nowrap}.oo-who.oo-me{background:#DBEAFE;color:#1D4ED8}
-.oo-tag{font-size:11px;border-radius:99px;padding:1px 7px;background:#F3F4F6;color:#6B7280}
+.oo-tag{font-size:12px;border-radius:99px;padding:1px 7px;background:#F3F4F6;color:#6B7280}
 .oo-ag-a{display:flex;gap:10px;margin-top:2px}.oo-lnk{border:0;background:none;color:#6B7280;font-size:12px;cursor:pointer;padding:2px 0}.oo-lnk:hover{color:var(--primary)}
 .oo-cms{margin:6px 0 2px;padding:8px 10px;background:#F9FAFB;border-radius:8px}.oo-cm{font-size:13px;margin-bottom:6px;word-break:break-word}
 .fa-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.fa-btn{border:1px solid var(--border);background:#fff;border-radius:8px;padding:5px 11px;font-size:12.5px;cursor:pointer;color:#374151}.fa-btn:hover{border-color:var(--primary);color:var(--primary)}
@@ -164,9 +164,9 @@ body.impersonating .nt-bell{top:54px}
   .oo-back-m{display:inline-block}.oo-msel{min-width:0;width:100%}.oo-bh-r{width:100%}
 }
 .sb-user-name{font-size:14px;font-weight:600}
-.sb-user-type{font-size:11px;color:var(--primary);margin-top:2px;font-weight:500}
+.sb-user-type{font-size:12px;color:var(--primary);margin-top:2px;font-weight:500}
 .sb-nav{padding:12px 0;flex:1}
-.nav-sec{font-size:10px;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.8px;padding:12px 18px 5px}
+.nav-sec{font-size:12px;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.8px;padding:12px 18px 5px}
 .nav-item{display:flex;align-items:center;gap:11px;padding:10px 18px;cursor:pointer;transition:all .15s;font-size:13.5px;color:rgba(255,255,255,.65);border-left:3px solid transparent}
 .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
 .nav-item.active{background:rgba(255,85,0,.18);color:var(--primary);border-left-color:var(--primary)}
@@ -175,7 +175,7 @@ body.impersonating .nt-bell{top:54px}
 .nav-grp-h{display:flex;align-items:center;gap:11px;padding:10px 18px;cursor:pointer;font-size:13.5px;color:rgba(255,255,255,.75);transition:all .15s;border-left:3px solid transparent;user-select:none}
 .nav-grp-h:hover{background:rgba(255,255,255,.07);color:#fff}
 .nav-grp-h .ni{font-size:15px;width:20px;text-align:center}
-.nav-grp-h .nav-chev{margin-left:auto;font-size:10px;opacity:.45;transition:transform .2s}
+.nav-grp-h .nav-chev{margin-left:auto;font-size:12px;opacity:.45;transition:transform .2s}
 .nav-grp.open .nav-grp-h .nav-chev{transform:rotate(90deg)}
 .nav-grp.has-active .nav-grp-h{color:#fff;font-weight:600}
 .nav-grp-items{display:none;padding:2px 0 6px}
@@ -204,7 +204,7 @@ body.impersonating .nt-bell{top:54px}
 .wr-art-b{font-size:13.5px;line-height:1.75;color:#374151}
 .wr-art mark{background:#FFE3CC;color:inherit;padding:0 1px;border-radius:2px}
 .wr-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--gray);margin-top:6px}
-.nav-badge{margin-left:auto;background:var(--primary);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px}
+.nav-badge{margin-left:auto;background:var(--primary);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px}
 .sb-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08)}
 .logout-btn{display:flex;align-items:center;gap:9px;width:100%;padding:10px 12px;background:rgba(255,255,255,.04);border:none;border-radius:8px;color:rgba(255,255,255,.5);font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s}
 .logout-btn:hover{background:rgba(239,68,68,.2);color:#FCA5A5}
@@ -258,7 +258,7 @@ body.impersonating .nt-bell{top:54px}
 .highlight{border-left:4px solid var(--primary);background:var(--primary-light);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}
 .highlight p{font-size:13.5px;line-height:1.65}
 .highlight strong{color:var(--primary)}
-.exc-badge{display:inline-flex;align-items:center;gap:5px;background:var(--primary);color:#fff;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:14px}
+.exc-badge{display:inline-flex;align-items:center;gap:5px;background:var(--primary);color:#fff;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:14px}
 .exc-badge-gold{background:linear-gradient(135deg,#F59E0B,#D97706)}
 .step-list{display:flex;flex-direction:column;gap:13px}
 .step{display:flex;gap:14px;padding:14px;background:var(--light);border-radius:10px;align-items:flex-start}
@@ -289,15 +289,15 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .stat-val.green{color:var(--success)}
 .stat-val.blue{color:#3B82F6}
 .utbl{width:100%;border-collapse:collapse;font-size:13px}
-.utbl th{text-align:left;padding:11px 14px;background:var(--light);font-weight:600;border-bottom:2px solid var(--border);color:var(--gray);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.utbl th{text-align:left;padding:11px 14px;background:var(--light);font-weight:600;border-bottom:2px solid var(--border);color:var(--gray);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
 .utbl td{padding:13px 14px;border-bottom:1px solid var(--border)}
 .utbl tr:last-child td{border-bottom:none}
 .utbl tr:hover td{background:var(--light)}
-.sbadge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.sbadge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600}
 .s-pending{background:#FEF3C7;color:#92400E}
 .s-approved{background:#D1FAE5;color:#065F46}
 .s-rejected{background:#FEE2E2;color:#991B1B}
-.tbadge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600}
+.tbadge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600}
 .t-regular{background:#DBEAFE;color:#1E40AF}
 .t-contract{background:#F3E8FF;color:#6B21A8}
 .btn-gap{display:flex;gap:6px}
@@ -315,7 +315,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 /* ── HECTO GROUP PAGE ── */
 .hg-vision{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
 .hg-vision-card{background:linear-gradient(135deg,var(--primary-light),#fff);border:1px solid var(--primary-light);border-radius:12px;padding:20px 22px}
-.hg-vision-label{font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.hg-vision-label{font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
 .hg-vision-text{font-size:14px;line-height:1.7;color:#333}
 .hg-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
 .hg-stat{background:var(--light);border-radius:10px;padding:16px;text-align:center}
@@ -333,7 +333,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .hg-card-body{padding:14px 18px;display:flex;flex-direction:column;gap:8px}
 .hg-card-desc{font-size:13px;color:#555;margin-bottom:4px}
 .hg-card-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#444;line-height:1.6}
-.hg-badge{flex-shrink:0;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:2px}
+.hg-badge{flex-shrink:0;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:2px}
 .hg-badge-blue{background:#e8f0fe;color:#1a56db}
 .hg-badge-green{background:#e3f9e5;color:#1a7f37}
 .hg-badge-orange{background:#fff3e0;color:#e65100}
@@ -341,7 +341,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .hg-badge-purple{background:#f3e8fd;color:#7c3aed}
 .hg-badge-pink{background:#fce4ec;color:#c2185b}
 .hg-badge-red{background:#ffe8e8;color:#c62828}
-.hg-us-badge{background:var(--primary);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.hg-us-badge{background:var(--primary);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
 .hg-video-wrap{width:100%;max-width:560px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;position:relative}
 .hg-video-wrap iframe{width:100%;height:100%;border:none;display:block}
 .hg-video-wrap .vid-block{position:absolute;top:0;right:0;width:140px;height:100px;z-index:999;cursor:not-allowed;transform:translateZ(0)}
@@ -376,9 +376,9 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
   .t-wrap{font-size:12px}
   /* Wi-Fi 표: 스크롤 없이 한 화면에 보이도록 글자·여백 축소 */
   .wifi-tbl{font-size:11.5px;table-layout:fixed}
-  .wifi-tbl{font-size:11px}
+  .wifi-tbl{font-size:12px}
   .wifi-tbl th,.wifi-tbl td{padding:8px 3px;overflow-wrap:anywhere}
-  .wifi-tbl td[rowspan]{overflow-wrap:normal;word-break:keep-all;font-size:10.5px}
+  .wifi-tbl td[rowspan]{overflow-wrap:normal;word-break:keep-all;font-size:12px}
   .wifi-tbl th:nth-child(1){width:26%}.wifi-tbl th:nth-child(3){width:30%}
 }
 /* ── CMS EDITOR ── */
@@ -411,7 +411,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .survey-scale-opt{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex:1}
 .survey-scale-opt input{width:18px;height:18px;accent-color:var(--primary);cursor:pointer}
 .survey-scale-opt span{font-size:12px;color:var(--gray)}
-.survey-scale-labels{display:flex;justify-content:space-between;font-size:11px;color:#9CA3AF;margin-top:6px;max-width:420px}
+.survey-scale-labels{display:flex;justify-content:space-between;font-size:12px;color:#9CA3AF;margin-top:6px;max-width:420px}
 .survey-section-title{font-size:15px;font-weight:700;color:var(--primary);margin:26px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--primary-light)}
 .survey-section-title:first-child{margin-top:0}
 .survey-done-wrap{display:flex;align-items:center;justify-content:center;min-height:60vh;padding:24px}
@@ -436,7 +436,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .mission-row{display:grid;gap:8px;overflow-x:auto;padding-bottom:2px}
 .mission-row .onb-survey-card{padding:10px 6px}
 .mission-row .onb-survey-label{font-size:12px;margin-bottom:8px;white-space:nowrap}
-.mission-date{font-size:10.5px;color:var(--gray);margin-top:6px;white-space:nowrap}
+.mission-date{font-size:12px;color:var(--gray);margin-top:6px;white-space:nowrap}
 .dash-two-col{display:grid;grid-template-columns:3fr 2fr;gap:20px;margin-bottom:20px}
 .dash-two-col .content-block{margin-bottom:0;height:100%;box-sizing:border-box}
 @media(max-width:768px){.dash-two-col{grid-template-columns:1fr}.mission-row .onb-survey-label{white-space:normal}}
@@ -462,7 +462,12 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .chat-send{background:var(--primary);color:#fff;border:none;border-radius:10px;width:40px;flex-shrink:0;cursor:pointer;font-size:16px}
 .chat-send:disabled{opacity:.5;cursor:default}
 @media(max-width:768px){
-  .chat-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));height:46px;font-size:14px}
+  /* 휴대폰: 글을 가리지 않게 동그란 단추로 줄이고, 아래로 읽어 내려가는 동안은 숨긴다. 맨 아래 글은 단추 위로 올라오게 여백 */
+  .chat-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;justify-content:center;transition:transform .2s,opacity .2s}
+  .chat-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .chat-fab:hover{transform:none}
+  .chat-fab.fab-away{transform:translateY(90px);opacity:0;pointer-events:none}
+  .main{padding-bottom:88px!important}
   /* 휴대폰: 전체 화면 패널 — 주소창·키보드로 100vh가 어긋나므로 visualViewport 값(--chat-top/--chat-h)을 JS가 채움 */
   .chat-panel{left:0;right:0;top:var(--chat-top,0px);bottom:auto;width:100%;max-width:100%;height:var(--chat-h,100dvh);max-height:none;border-radius:0;box-shadow:none}
   body.chat-open{overflow:hidden;position:fixed;width:100%;left:0;right:0}
@@ -521,12 +526,12 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pm-rule{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 12px;border-radius:8px}
 .pm-rule span{font-weight:800;width:16px;text-align:center}.pm-rule span.pm-meta{width:auto;font-weight:400;text-align:left}.pm-rule b{font-weight:600;flex:1}.pm-rule em{font-style:normal;font-size:12px;white-space:nowrap}
 .pm-rule-ok{background:#ECFDF5;color:#047857}.pm-rule-bad{background:#FFF7ED;color:#B45309}
-.pm-kind{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.pm-kind{display:inline-block;font-size:12px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:4px;vertical-align:1px}
 .pm-kind-business{background:#EFF6FF;color:#1D4ED8}.pm-kind-ai{background:#F5F3FF;color:#6D28D9}
 .pm-parent{font-size:12.5px;color:var(--gray);margin:-4px 0 6px}
 .pm-org{font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--border)}
 .pm-org-desc{font-size:12px;color:var(--gray);margin-top:2px}
-.pm-lv{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:6px;background:#F3F4F6;color:#374151}
+.pm-lv{display:inline-block;font-size:12px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:6px;background:#F3F4F6;color:#374151}
 .pm-lv-company{background:#FFF0EB;color:#C2410C}.pm-lv-division{background:#EFF6FF;color:#1D4ED8}.pm-lv-team{background:#ECFDF5;color:#047857}
 /* 내 리뷰(평가) */
 .pr-conv-note{background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:10px 14px;font-size:13px;color:#9A3412;margin-bottom:14px}
@@ -534,7 +539,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pr-skill-chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#F3F4F6;color:#374151}
 .pr-skill-chip.pts{background:#FFF1E8;color:#C2410C}
 .pr-skill-note{font-size:12.5px;color:#4B5563;background:#F9FAFB;border-radius:8px;padding:7px 10px;margin:4px 0;line-height:1.5}
-.pr-dot{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:800;text-align:center;line-height:18px}
+.pr-dot{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--primary);color:#fff;font-size:12px;font-weight:800;text-align:center;line-height:18px}
 .pr-task{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px;border-bottom:1px solid #F1F2F4}
 .pr-task-l{display:flex;align-items:center;gap:12px}.pr-task-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pr-sep{margin:16px 0 4px;font-size:12.5px;font-weight:700;color:var(--gray)}
@@ -633,7 +638,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pm-dr-sub{font-size:12.5px;color:var(--gray);min-height:34px;padding-top:4px;padding-bottom:4px}
 .pm-dr-sub .pm-tt{padding-left:26px}
 .pm-dr-par{font-size:12px;color:var(--gray);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pm-bad{display:inline-block;font-size:11px;font-weight:800;color:#B91C1C;background:#FEF2F2;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pm-bad{display:inline-block;font-size:12px;font-weight:800;color:#B91C1C;background:#FEF2F2;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .pm-dr-body .pm-goal{border:0;background:#fff;padding:0;margin:0}
 @media(max-width:760px){.pm-dr-row{grid-template-columns:minmax(0,1fr) 56px 78px}.pm-dr-row>.c-par,.pm-dr-row>.c-mode{display:none}}
 /* 목표 목록 트리 표(레몬베이스 '목표' 화면 배치) */
@@ -651,7 +656,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pm-tt{display:flex;align-items:center;gap:6px;min-width:0}
 .pm-tt .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pm-tt .w{color:var(--gray);font-size:12px;white-space:nowrap}
-.pm-tw{width:18px;flex:0 0 18px;border:0;background:none;color:#9CA3AF;cursor:pointer;font-size:11px;padding:0;text-align:center;font-family:inherit}
+.pm-tw{width:18px;flex:0 0 18px;border:0;background:none;color:#9CA3AF;cursor:pointer;font-size:12px;padding:0;text-align:center;font-family:inherit}
 .pm-ic{flex:0 0 auto;color:#6B7280;font-size:13px}
 .pm-pc{display:flex;align-items:center;gap:8px}
 .pm-sbar{position:relative;flex:1;height:22px;border-radius:6px;background:#E5E7EB;overflow:hidden}
@@ -682,7 +687,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pm-cm{font-size:13px;background:#F9FAFB;border-radius:8px;padding:8px 12px;margin-bottom:6px;line-height:1.55}
 .pm-cm-head{font-size:12px;color:var(--gray);margin-bottom:2px;display:flex;gap:6px;align-items:center}
 .pm-cm-body{white-space:pre-wrap}
-.pm-lock{font-size:11px;font-weight:700;color:#6D28D9;background:#F5F3FF;border-radius:999px;padding:1px 7px}
+.pm-lock{font-size:12px;font-weight:700;color:#6D28D9;background:#F5F3FF;border-radius:999px;padding:1px 7px}
 .pm-chart{width:100%;height:90px;display:block}
 .pm-info{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13.5px}
 .pm-info b{display:block;margin-bottom:4px}
@@ -706,7 +711,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pm-bar-lg{height:10px}.pm-bar-lg>div{background:linear-gradient(90deg,#6EE7B7,#22D3EE)}
 .pm-info-i{color:var(--gray);cursor:help;font-size:13px}
 .pm-chartbox{border:1px solid var(--border);border-radius:10px;padding:8px 6px 2px;margin-bottom:16px}
-.pm-chart{width:100%;height:auto;display:block}.pm-ax{font-size:11px;fill:#9CA3AF;font-family:inherit}
+.pm-chart{width:100%;height:auto;display:block}.pm-ax{font-size:12px;fill:#9CA3AF;font-family:inherit}
 .pm-sec-lbl{font-size:13px;font-weight:700;color:#374151;margin:4px 0 6px}
 .pm-mcard{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13.5px}
 .pm-mcard-r{display:flex;align-items:center;gap:10px;min-width:170px}.pm-mcard-r .pm-bar{min-width:100px}
@@ -722,7 +727,7 @@ table.info-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pm-tabs button.on{background:#F3F4F6;color:var(--dark)}
 .pm-feed{border-bottom:1px solid #F3F4F6;padding:12px 0;font-size:13.5px}
 .pm-feed-h{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.pm-av{width:26px;height:26px;border-radius:50%;background:#FFE4D5;color:#C2410C;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.pm-av{width:26px;height:26px;border-radius:50%;background:#FFE4D5;color:#C2410C;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .pm-feed-s{margin-bottom:4px;line-height:1.6}
 .pm-feed-b{line-height:1.65;color:#374151}.pm-feed-b ul,.pm-feed-b ol,.pm-tip ul,.pm-tip ol{margin:4px 0;padding-left:20px}.pm-feed-b p{margin:0}
 .pm-hist-ul{margin:2px 0 4px;padding-left:18px;font-size:12.5px;line-height:1.7;color:#374151}
@@ -847,7 +852,7 @@ body{background:#fff;color:#1A2128}
   .tb-avatar-lg{width:40px;height:40px;font-size:13px;flex:none}
   .tb-me-id{min-width:0}
   .tb-me-name{font-size:15px;font-weight:700;color:#1A2128}
-  .tb-me-tag{font-size:11px;font-weight:600;color:#FF6114;background:#FFF3EC;border-radius:4px;padding:2px 6px;margin-left:4px;vertical-align:1px}
+  .tb-me-tag{font-size:12px;font-weight:600;color:#FF6114;background:#FFF3EC;border-radius:4px;padding:2px 6px;margin-left:4px;vertical-align:1px}
   .tb-me-mail{font-size:13px;color:#6B7684;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tb-me-item{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 10px;border:0;background:none;border-radius:6px;font-size:14.5px;font-weight:500;color:#4C5967;cursor:pointer;font-family:inherit;text-align:left}
   .tb-me-item:hover{background:#F5F6F8;color:#1A2128}
@@ -892,7 +897,7 @@ body{background:#fff;color:#1A2128}
 .lb-list .pm-tw{width:16px;flex:0 0 16px;color:#6B7684;display:inline-flex;align-items:center;justify-content:center}
 .lb-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:#9AA3AD}
 .lb-list .pm-ic{color:#4C5967;display:inline-flex}
-.lb-list .pm-av{width:28px;height:28px;background:#FF7A3D;color:#fff;font-size:10.5px}
+.lb-list .pm-av{width:28px;height:28px;background:#FF7A3D;color:#fff;font-size:12px}
 .lb-ap{display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;color:#fff;background:#D1D5DB}
 .lb-ap-ok{background:#22A45D}.lb-ap-wait{background:#F5B70A}
 .lb-chip{display:inline-block;padding:2px 6px;border-radius:4px;font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}
@@ -932,7 +937,7 @@ body.impersonating .lb-panel{top:38px}
 .lb-panel .pm-props span{display:block;font-size:13px;color:#6B7684;margin-bottom:6px}
 .lb-panel .pm-props b{font-weight:400;color:#1A2128}
 .lb-person{display:inline-flex;align-items:center;gap:6px;font-weight:600!important}
-.lb-person .pm-av{width:24px;height:24px;font-size:9.5px;font-style:normal;background:#FF7A3D;color:#fff}
+.lb-person .pm-av{width:24px;height:24px;font-size:12px;font-style:normal;background:#FF7A3D;color:#fff}
 .lb-panel .pm-tabs{gap:6px;margin:4px 0 8px}
 .lb-panel .pm-tabs button{font-size:14px;font-weight:600;padding:6px 12px;border-radius:6px;color:#6B7684}
 .lb-panel .pm-tabs button.on{background:#F1F3F5;color:#1A2128}
@@ -946,7 +951,7 @@ body.impersonating .lb-panel{top:38px}
 .oob-card:hover{border-color:#C5CAD1;background:#FAFBFC}
 .oob-card div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.oob-card b{font-size:14px;color:#1A2128}.oob-card div span{font-size:13px;color:#6B7684}
 .oob-card em{font-style:normal;font-size:12px;font-weight:600;color:#C2410C;background:#FFF3EC;border-radius:4px;padding:2px 6px}
-.oob-av{display:inline-flex;flex:none;width:28px;height:28px;border-radius:50%;background:#FF7A3D;color:#fff;font-size:10.5px;font-weight:700;align-items:center;justify-content:center}
+.oob-av{display:inline-flex;flex:none;width:28px;height:28px;border-radius:50%;background:#FF7A3D;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center}
 .oob-tbl{margin-bottom:24px}
 .oob-tr{display:grid;grid-template-columns:minmax(130px,1.1fr) 1fr .7fr 1.7fr 1.1fr 70px 108px;gap:12px;align-items:center;padding:0 16px;min-height:56px;border-bottom:1px solid #EEF0F2;font-size:14px;color:#1A2128;cursor:pointer}
 .oob-tr:hover{background:#F9FAFB}
@@ -1170,6 +1175,7 @@ body:has(.oob) .chat-fab{display:none}
 .pc-err{color:#dc2626;font-size:13px;min-height:18px;margin-bottom:8px}
 @media(max-width:560px){#pc-overlay{padding:0}#pc-page{border-radius:0;min-height:100%;padding:28px 20px}}
 </style>
+<script src="dlg.js"></script>
 <script>
 const PrivacyConsent = (() => {
   const VERSION = '2026-11-20';
@@ -1333,7 +1339,7 @@ async function gateRequest(url, init){
     : new Response(JSON.stringify({ message: '다시 로그인해야 이 데이터를 볼 수 있습니다', code: 'DBGATE401' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
   if (res.status === 401 && !_gateExpiredShown){ // 로그인이 만료된 경우 한 번만 안내
     _gateExpiredShown = true;
-    setTimeout(() => alert('로그인이 만료됐습니다. 다시 로그인해주세요.'), 0);
+    setTimeout(() => hubAlert('로그인이 만료됐습니다. 다시 로그인해주세요.'), 0);
   }
   return res;
 }
@@ -1381,7 +1387,7 @@ async function goLeaderMode(btn){
   const { ok, data } = await portalCall({ action: 'handoff_to_hub', token: DB.getToken() });
   if(!ok || !data.handoffToken){
     if(btn){ btn.disabled = false; btn.textContent = '리더용'; }
-    alert(data.error || '리더용 화면으로 이동하지 못했습니다');
+    hubAlert(data.error || '리더용 화면으로 이동하지 못했습니다');
     if(data.expired) logout();
     return;
   }
@@ -1639,6 +1645,13 @@ function mountChatWidget(){
   fab.title = '궁금한 점 물어보기';
   fab.onclick = toggleChatPanel;
   document.body.appendChild(fab);
+  let lastY = scrollY;
+  addEventListener('scroll', () => { // 휴대폰에서만 효과(CSS)
+    const y = scrollY, end = innerHeight + y >= document.documentElement.scrollHeight - 40;
+    if(Math.abs(y - lastY) < 8 && !end) return;
+    fab.classList.toggle('fab-away', y > lastY && y > 80 && !end); lastY = y;
+  }, { passive:true });
+  fab.addEventListener('focus', () => fab.classList.remove('fab-away'));
 
   const panel = document.createElement('div');
   panel.id = 'chat-panel';
@@ -2280,14 +2293,14 @@ function faRemove(slot, k){
 }
 async function faOpen(kind, id){
   const { ok, data } = await (kind === 'oo' ? ooCall : pmCall)({ action:'file_url', fileId:id });
-  if(!ok){ alert(data.error || '파일을 열지 못했습니다.'); return; }
+  if(!ok){ hubAlert(data.error || '파일을 열지 못했습니다.'); return; }
   const a = document.createElement('a'); a.href = data.url; a.download = data.name || ''; a.rel = 'noopener';
   document.body.appendChild(a); a.click(); a.remove();
 }
 async function faDelSaved(kind, id){
-  if(!confirm('이 파일을 삭제할까요? 삭제하면 되돌릴 수 없습니다.')) return;
+  if(!await hubConfirm('이 파일을 삭제할까요? 삭제하면 되돌릴 수 없습니다.')) return;
   const { ok, data } = await (kind === 'oo' ? ooCall : pmCall)({ action:'file_delete', fileId:id });
-  if(!ok){ alert(data.error || '삭제하지 못했습니다.'); return; }
+  if(!ok){ hubAlert(data.error || '삭제하지 못했습니다.'); return; }
   if(kind === 'oo') await ooLoadBoard(); else await pmRefresh();
 }
 
@@ -2527,10 +2540,10 @@ function pmContribMode(i, ti, on){ // ti=null이면 KPI 지표, 아니면 'tasks
   g['_c_' + (ti || 'metrics')] = on; render();
 }
 function pmAddTask(i){ const g = _pmDraft?.[i]; if(!g || g.tasks.length >= 10) return; g.tasks.push(pmBlankTask()); render(); }
-function pmDelTask(i, ti){
+async function pmDelTask(i, ti){
   const t = _pmDraft?.[i]?.tasks?.[ti]; if(!t) return;
   const hasCk = t.id && (_pmSheet?.checkins||[]).some(k=>k.goal_id===t.id);
-  if((t.title || t.criteria) && !confirm(`핵심 과제 '${t.title || ti+1}'를 지울까요?${hasCk ? '\n이 과제의 체크인 기록과 코멘트도 함께 지워집니다.' : ''}`)) return;
+  if((t.title || t.criteria) && !await hubConfirm(`핵심 과제 '${t.title || ti+1}'를 지울까요?${hasCk ? '\n이 과제의 체크인 기록과 코멘트도 함께 지워집니다.' : ''}`)) return;
   _pmDraft[i].tasks.splice(ti,1); render();
 }
 function pmSetT(i, ti, key, val){ const t = _pmDraft?.[i]?.tasks?.[ti]; if(!t) return; t[key] = val; if(key === 'progress_mode') { render(); return; } pmRefreshRules(); }
@@ -2542,11 +2555,11 @@ function pmAddGoal(){
   _pmEd = _pmDraft.length - 1; _pmDrY = 0;
   render();
 }
-function pmDelGoal(i){
+async function pmDelGoal(i){
   const g = _pmDraft?.[i];
   if(!g) return;
   const hasCk = g.id && (_pmSheet?.checkins||[]).some(k=>k.goal_id===g.id);
-  if((g.title || g.criteria || (g.tasks||[]).length) && !confirm(`${i+1}번 목표를 지울까요?${(g.tasks||[]).length ? ' 핵심 과제도 함께 지워집니다.' : ''}${hasCk ? '\n이 목표의 체크인 기록과 코멘트도 함께 지워집니다.' : ''}`)) return;
+  if((g.title || g.criteria || (g.tasks||[]).length) && !await hubConfirm(`${i+1}번 목표를 지울까요?${(g.tasks||[]).length ? ' 핵심 과제도 함께 지워집니다.' : ''}${hasCk ? '\n이 목표의 체크인 기록과 코멘트도 함께 지워집니다.' : ''}`)) return;
   _pmDraft.splice(i,1); _pmEd = null;
   render();
 }
@@ -2567,7 +2580,7 @@ async function pmSave(submit){
     goals = goals.filter(g=>g.title||g.weight||g.metrics.length||g.criteria||g.tasks.length);
     const bad = pmRules(c, _pmDraft||[]).filter(r=>!r.ok);
     if(bad.length){ pmNotify('error', `제출 전에 확인해 주세요: ${bad.map(r=>r.label).join(' · ')}`); render(); return; }
-    if(!confirm('제출하면 리더가 승인·반려하기 전까지 고칠 수 없습니다. 제출할까요?')) return;
+    if(!await hubConfirm('제출하면 리더가 승인·반려하기 전까지 고칠 수 없습니다. 제출할까요?')) return;
   }
   _pmBusy = true;
   const { ok, data } = await pmCall({ action: submit ? 'submit' : 'save_draft', cycleId: c.id, goals });
@@ -2663,10 +2676,17 @@ function pmInitCheckin(id){
 function pmStartCheckin(id, email){ pmOpenPanel(id, 'checkin', email); setTimeout(()=>document.getElementById('pm-ck-first')?.focus(), 0); }
 function pmCancelCheckin(){ if(_pmPanel) _pmPanel.mode = 'view'; _pmCk = null; delete _fa.ck; render(); }
 function pmCkState(s){ if(_pmCk){ _pmCk.state = s; _pmCk.stateOpen = false; render(); } }
-function pmRte(cmd){
+// 안내창이 뜨면 본문에서 고른 글자가 풀리므로 기억했다가 되돌린 뒤 링크를 건다
+async function rteLink(ed){
+  const s = getSelection(), r = s.rangeCount ? s.getRangeAt(0).cloneRange() : null;
+  const u = await hubPrompt('링크 주소를 입력해 주세요', 'https://');
+  ed.focus(); if(r){ s.removeAllRanges(); s.addRange(r); }
+  if(u && /^https?:\/\/\S+\.\S+/i.test(u.trim())) document.execCommand('createLink', false, u.trim());
+}
+async function pmRte(cmd){
   const ed = document.getElementById('pm-rte'); if(!ed) return;
   ed.focus();
-  if(cmd === 'link'){ const u = prompt('링크 주소(https://...)'); if(u && /^https?:\/\//i.test(u)) document.execCommand('createLink', false, u); }
+  if(cmd === 'link') await rteLink(ed);
   else document.execCommand(cmd, false, null);
   if(_pmCk) _pmCk.note = ed.innerHTML;
 }
@@ -2705,7 +2725,7 @@ async function pmAddComment(id){
   await pmRefresh();
 }
 async function pmDelComment(cid){
-  if(_pmBusy || !confirm('코멘트를 지울까요?')) return;
+  if(_pmBusy || !await hubConfirm('코멘트를 지울까요?')) return;
   _pmBusy = true;
   const { ok, data } = await pmCall({ action:'comment_delete', id:cid });
   _pmBusy = false;
@@ -2725,7 +2745,7 @@ async function pmSendChange(){
   const bad = pmRules(c, _pmDraft||[]).filter(r=>!r.ok);
   if(bad.length){ pmNotify('error', `요청 전에 확인해 주세요: ${bad.map(r=>r.label).join(' · ')}`); render(); return; }
   if(String(_pmChange.reason||'').trim().length < 2){ pmNotify('error', '변경 사유를 적어 주세요.'); render(); return; }
-  if(!confirm('변경 요청을 보낼까요? 리더가 승인하면 목표가 바뀌고, 그전까지는 지금 목표가 유지됩니다.')) return;
+  if(!await hubConfirm('변경 요청을 보낼까요? 리더가 승인하면 목표가 바뀌고, 그전까지는 지금 목표가 유지됩니다.')) return;
   _pmBusy = true;
   const goals = pmPayload().filter(g=>g.title||g.weight||g.metrics.length||g.criteria||g.tasks.length);
   const { ok, data } = await pmCall({ action:'change_request', cycleId:c.id, goals, reason:_pmChange.reason });
@@ -2735,7 +2755,7 @@ async function pmSendChange(){
   _pmChange = null; _pmSheet = null; render();
 }
 async function pmCancelRequest(){
-  if(_pmBusy || !_pmSheet?.cycle || !confirm('변경 요청을 취소할까요?')) return;
+  if(_pmBusy || !_pmSheet?.cycle || !await hubConfirm('변경 요청을 취소할까요?')) return;
   _pmBusy = true;
   const { ok, data } = await pmCall({ action:'change_cancel', cycleId:_pmSheet.cycle.id });
   _pmBusy = false;
@@ -3159,7 +3179,7 @@ function pmPanelHtml(d){
 
 async function pmRecall(){
   if(_pmBusy || !_pmSheet?.cycle) return;
-  if(!confirm('제출을 취소하고 다시 고칠까요? 리더 승인 요청도 함께 취소됩니다.')) return;
+  if(!await hubConfirm('제출을 취소하고 다시 고칠까요? 리더 승인 요청도 함께 취소됩니다.')) return;
   _pmBusy = true;
   const { ok, data } = await pmCall({ action: 'recall', cycleId: _pmSheet.cycle.id });
   _pmBusy = false;
@@ -3530,7 +3550,7 @@ async function prPeerOpen(cid, email){
   _prPeer = { loading: true }; render();
   const { ok, data } = await prCall({ action: 'peer_candidates', cycleId: cid, reviewee: email });
   if(!_prPeer) return;
-  if(!ok){ _prPeer = null; render(); alert(data.error || '불러오지 못했습니다.'); return; }
+  if(!ok){ _prPeer = null; render(); hubAlert(data.error || '불러오지 못했습니다.'); return; }
   _prPeer = { cycleId: cid, email, d: data, sel: data.picked.filter(p => p.status !== 'rejected').map(p => p.email), q: '', notice: null };
   render();
 }
@@ -3566,12 +3586,12 @@ async function prPeerDecide(peer, approve){
   const x = _prPeer;
   let reason;
   if(!approve){
-    reason = prompt(`${prPeerName(peer)}님을 반려하는 이유를 적어 주세요. 본인에게 전달됩니다.`);
+    reason = await hubPrompt(`${prPeerName(peer)}님을 반려하는 이유를 적어 주세요. 본인에게 전달됩니다.`);
     if(reason == null) return;
-    if(!reason.trim()){ alert('이유를 적어 주세요.'); return; }
+    if(!reason.trim()){ hubAlert('이유를 적어 주세요.'); return; }
   }
   const { ok, data } = await prCall({ action: 'peer_decide', cycleId: x.cycleId, reviewee: x.email, peer, approve, reason });
-  if(!ok){ alert(data.error || '저장하지 못했습니다.'); return; }
+  if(!ok){ hubAlert(data.error || '저장하지 못했습니다.'); return; }
   _prMe = null; _prList = null;
   await prPeerOpen(x.cycleId, x.email);
 }
@@ -3647,7 +3667,7 @@ async function prOpenReview(cid, email, kind){
   if(_prBusy) return;
   _prRv = { loading: true, cycleId: cid, email, kind }; render();
   const { ok, data } = await prCall({ action: 'review_get', cycleId: cid, email, kind });
-  if(!ok){ _prRv = null; render(); alert(data.error || '리뷰를 불러오지 못했습니다.'); return; }
+  if(!ok){ _prRv = null; render(); hubAlert(data.error || '리뷰를 불러오지 못했습니다.'); return; }
   const rv = data.review;
   const conv = prIsConv(data.cycle);
   const exByKey = {}; (rv.extras || []).forEach(x => { exByKey[x.key] = x; });
@@ -3669,7 +3689,7 @@ async function prOpenResult(){
   if(_prRes) return;
   _prRes = { loading: true }; render();
   const { ok, data } = await prCall({ action: 'review_get', cycleId: _prCycleId, kind: 'self' });
-  if(!ok){ _prRes = null; render(); alert(data.error || '결과를 불러오지 못했습니다.'); return; }
+  if(!ok){ _prRes = null; render(); hubAlert(data.error || '결과를 불러오지 못했습니다.'); return; }
   _prRes = { self: data.review, cycle: data.cycle, result: _prList?.result || {} }; render();
 }
 function prResClose(){ _prRes = null; render(); }
@@ -3690,15 +3710,15 @@ async function prTeamResOpen(cid, email){
   _prTeam = { loading: true }; render();
   const { ok, data } = await prCall({ action: 'leader_result', cycleId: cid, email });
   if(!_prTeam) return;
-  if(!ok){ _prTeam = null; render(); alert(data.error || '불러오지 못했습니다.'); return; }
+  if(!ok){ _prTeam = null; render(); hubAlert(data.error || '불러오지 못했습니다.'); return; }
   _prTeam = { email, name: data.name, d: data }; render();
 }
 function prTeamClose(){ _prTeam = null; render(); }
 async function prTeamShare(cid, email){
   const x = (_prList?.leader_results || []).find(v => v.email === email);
-  if(!confirm(`${x?.name || email}님에게 평가 결과를 공유할까요? 공유하면 되돌릴 수 없고, 본인에게 알림이 갑니다.`)) return;
+  if(!await hubConfirm(`${x?.name || email}님에게 평가 결과를 공유할까요? 공유하면 되돌릴 수 없고, 본인에게 알림이 갑니다.`)) return;
   const { ok, data } = await prCall({ action: 'result_share', cycleId: cid, email });
-  if(!ok){ alert(data.error || '공유하지 못했습니다.'); return; }
+  if(!ok){ hubAlert(data.error || '공유하지 못했습니다.'); return; }
   _prTeam = null; _prList = null; render();
 }
 function prTeamResModalHtml(){
@@ -3747,8 +3767,8 @@ function prResOverlayHtml(){
       <div class="pr-toc"><button onclick="prResGo('res-final')">최종 결과</button><button onclick="prResGo('res-self')">셀프</button>${has('d1_comment') ? `<button onclick="prResGo('res-d1')">하향 1차</button>` : ''}${has('d2_comment') ? `<button onclick="prResGo('res-d2')">하향 2차</button>` : ''}${r.peers ? `<button onclick="prResGo('res-peer')">동료 의견</button>` : ''}</div></aside>
   </div></div>`;
 }
-function prRvClose(){
-  if(_prRv && !_prRv.loading && prRvEditable() && prRvDirty() && !confirm('저장하지 않은 내용이 있습니다. 닫을까요?')) return;
+async function prRvClose(){
+  if(_prRv && !_prRv.loading && prRvEditable() && prRvDirty() && !await hubConfirm('저장하지 않은 내용이 있습니다. 닫을까요?')) return;
   _prRv = null; _prRvY = 0; if(_convTok) _convPage = null; render();
 }
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && _prRv && !_prRv.loading && state.page === 'reviews' && !document.querySelector('.pm-drawer')) prRvClose(); });
@@ -3821,16 +3841,16 @@ function prRvAdd(){
   prRerender();
   setTimeout(() => { const c = document.querySelector('.cvs-body') || document.querySelector('.pr-c'); if(c) c.scrollTop = c.scrollHeight; }, 0);
 }
-function prRvDel(i){ if(!confirm('이 성과 항목을 삭제할까요?')) return; _prRv.items.splice(i, 1); prRerender(); }
+async function prRvDel(i){ if(!await hubConfirm('이 성과 항목을 삭제할까요?')) return; _prRv.items.splice(i, 1); prRerender(); }
 function prRvCompGrade(key, g){ const c = _prRv.comps.find(x => x.key === key); if(c){ c.grade = c.grade === g ? null : g; prRerender(); } }
 function prRvCompText(key, v){ const c = _prRv.comps.find(x => x.key === key); if(c){ c.comment = v; prRefreshRules(); } }
 function prRvOverall(v){ _prRv.overall = v; }
 function prSkillGrade(key, g){ const x = (_prRv.extras || []).find(y => y.key === key); if(x){ x.grade = x.grade === g ? null : g; prRerender(); } }
 function prSkillComment(key, v){ const x = (_prRv.extras || []).find(y => y.key === key); if(x) x.comment = v; }
-function prRte(i, cmd){
+async function prRte(i, cmd){
   const ed = document.getElementById('pr-rte-' + i); if(!ed) return;
   ed.focus();
-  if(cmd === 'link'){ const u = prompt('링크 주소(https://...)'); if(u && /^https?:\/\//i.test(u)) document.execCommand('createLink', false, u); }
+  if(cmd === 'link') await rteLink(ed);
   else document.execCommand(cmd, false, null);
   _prRv.items[i].detail_html = ed.innerHTML; prRefreshRules();
 }
@@ -3995,9 +4015,9 @@ function prDownGrade(ref, g){ const x = _prRv.items.find(y => y.ref === ref); if
 function prDownComment(ref, v){ const x = _prRv.items.find(y => y.ref === ref); if(x) x.comment = v; }
 async function prRvReturn(){
   const d = _prRv?.d; if(!d || !d.canReturn || _prBusy) return;
-  const reason = prompt(`${d.target.name}님의 본인평가를 돌려보냅니다. 수정이 필요한 이유를 적어 주세요(본인에게 보입니다)`);
+  const reason = await hubPrompt(`${d.target.name}님의 본인평가를 돌려보냅니다. 수정이 필요한 이유를 적어 주세요(본인에게 보입니다)`);
   if(reason == null) return;
-  if(!reason.trim()){ alert('사유를 입력해 주세요.'); return; }
+  if(!reason.trim()){ hubAlert('사유를 입력해 주세요.'); return; }
   _prBusy = true;
   const { ok, data } = await prCall({ action: 'review_return', cycleId: _prRv.cycleId, email: _prRv.email, reason: reason.trim() });
   _prBusy = false;
@@ -4150,7 +4170,7 @@ async function prRvSave(submit){
     _prRv.attempt = true;
     const r = prRvRules();
     if(!r.ok){ _prRv.notice = { type: 'error', text: '제출 전 점검에서 빠진 항목이 있습니다. 빨간 표시를 채워 주세요.' }; prRerender(); (document.querySelector('.cvs-body') || document.querySelector('.pr-c'))?.scrollTo({ top: 0 }); return; }
-    if(!confirm('제출하면 수정할 수 없습니다. 제출할까요?')) return;
+    if(!await hubConfirm('제출하면 수정할 수 없습니다. 제출할까요?')) return;
   }
   _prBusy = true; prRerender();
   const { ok, data } = await prCall({ action: 'review_save', cycleId: _prRv.cycleId, email: _prRv.email, kind: _prRv.kind, items: _prRv.items, comps: _prRv.comps, overall: _prRv.overall, extras: _prRv.extras || [], strength: _prRv.strength, improve: _prRv.improve, submit });
@@ -4260,10 +4280,10 @@ async function ooAddAg(text){
 async function ooToggleAg(id, done){ const d = await ooDo({ action:'agenda_update', id, done }); await ooLoadBoard(); }
 async function ooEditAg(id){
   const a = (_oo.board?.meeting?.agenda || []).find(x => x.id === id); if(!a) return;
-  const t = prompt('어젠다를 수정합니다', a.text); if(t == null || !t.trim() || t.trim() === a.text) return;
+  const t = await hubPrompt('어젠다를 수정합니다', a.text); if(t == null || !t.trim() || t.trim() === a.text) return;
   const d = await ooDo({ action:'agenda_update', id, text:t.trim() }); if(d) await ooLoadBoard();
 }
-async function ooDelAg(id){ if(!confirm('이 어젠다를 삭제할까요? 코멘트도 함께 삭제됩니다.')) return; const d = await ooDo({ action:'agenda_delete', id }); if(d) await ooLoadBoard(); }
+async function ooDelAg(id){ if(!await hubConfirm('이 어젠다를 삭제할까요? 코멘트도 함께 삭제됩니다.')) return; const d = await ooDo({ action:'agenda_delete', id }); if(d) await ooLoadBoard(); }
 function ooToggleCm(id){ _oo.open[id] = !_oo.open[id]; render(); if(_oo.open[id]) setTimeout(() => document.getElementById('oo-cm-' + id)?.focus(), 0); }
 async function ooAddCm(id){
   const el = document.getElementById('oo-cm-' + id), t = (el?.value || '').trim(); if(!t) return;
@@ -4305,19 +4325,19 @@ _faReady.oomemo = ooMemoAttach;
 async function ooPing(){ const d = await ooDo({ action:'ping', meetingId:_oo.meetingId }); if(d){ ooMsg('success', d.sent ? '상대에게 확인을 요청했습니다.' : '오늘은 이미 확인을 요청했습니다.'); render(); } }
 async function ooSetStatus(status){
   _oo.menu = false;
-  if(status === 'canceled' && !confirm('이 미팅을 취소할까요? 어젠다와 메모는 그대로 남습니다.')){ render(); return; }
+  if(status === 'canceled' && !await hubConfirm('이 미팅을 취소할까요? 어젠다와 메모는 그대로 남습니다.')){ render(); return; }
   const d = await ooDo({ action:'meeting_update', meetingId:_oo.meetingId, status }); if(d){ await ooLoadBoard(); ooLoadMe(); }
 }
 async function ooDelMeeting(){
   _oo.menu = false;
   const m = _oo.board?.meeting; if(!m) return;
-  if(!confirm(`${ooYmdDow(m.meet_on)} 미팅을 삭제할까요?\n이 미팅의 어젠다·코멘트·메모·파일이 함께 지워지고 되돌릴 수 없습니다.\n기록을 남기려면 '이 미팅 취소'를 쓰세요.`)){ render(); return; }
+  if(!await hubConfirm(`${ooYmdDow(m.meet_on)} 미팅을 삭제할까요?\n이 미팅의 어젠다·코멘트·메모·파일이 함께 지워지고 되돌릴 수 없습니다.\n기록을 남기려면 '이 미팅 취소'를 쓰세요.`)){ render(); return; }
   const d = await ooDo({ action:'meeting_delete', meetingId:m.id }); if(!d) return;
   _oo.meetingId = null; _oo.board = null; _oo.bkey = ''; ooMsg('success', '미팅을 삭제했습니다.'); render(); await ooLoadBoard(); ooLoadMe();
 }
 async function ooArchive(){
   _oo.menu = false;
-  if(!confirm('이 1:1을 삭제할까요?\n목록에서 사라지고 반복 일정도 멈춥니다. 어젠다·메모는 남아 있어, 같은 상대로 다시 만들면 되살아납니다.')){ render(); return; }
+  if(!await hubConfirm('이 1:1을 삭제할까요?\n목록에서 사라지고 반복 일정도 멈춥니다. 어젠다·메모는 남아 있어, 같은 상대로 다시 만들면 되살아납니다.')){ render(); return; }
   const d = await ooDo({ action:'pair_update', pairId:_oo.pairId, archived:true }); if(!d) return;
   _oo.pairId = null; _oo.board = null; _oo.bkey = ''; _oo.meetingId = null; _oo.view = 'list'; ooLoadMe();
 }
@@ -4519,7 +4539,7 @@ async function ooRowSave(){
 }
 async function ooRowDel(id){
   const p = (_oo.me?.pairs || []).find(x => x.id === id); if(!p) return;
-  if(!confirm(`${p.other.name}님과의 1:1을 삭제할까요?\n목록에서 사라지고 반복 일정도 멈춥니다. 어젠다·메모는 남아 있어, 같은 상대로 다시 만들면 되살아납니다.`)) return;
+  if(!await hubConfirm(`${p.other.name}님과의 1:1을 삭제할까요?\n목록에서 사라지고 반복 일정도 멈춥니다. 어젠다·메모는 남아 있어, 같은 상대로 다시 만들면 되살아납니다.`)) return;
   const d = await ooDo({ action:'pair_update', pairId:id, archived:true }); if(!d) return;
   ooMsg('success', '1:1을 삭제했습니다.'); render(); ooLoadMe();
 }
@@ -5332,7 +5352,7 @@ function missionStepNum(n, completed){
 function missionDoneTag(n, completed){
   const key = MISSION_STEP_KEYS[n];
   return (key && completed.has(key))
-    ? '<span style="margin-left:8px;font-size:11px;font-weight:700;color:#16A34A;background:#DCFCE7;padding:2px 8px;border-radius:999px;vertical-align:middle">완료</span>'
+    ? '<span style="margin-left:8px;font-size:12px;font-weight:700;color:#16A34A;background:#DCFCE7;padding:2px 8px;border-radius:999px;vertical-align:middle">완료</span>'
     : '';
 }
 
@@ -5780,37 +5800,37 @@ function renderMaternity(){
       <tr>
         <td><strong>🤰 출산전후휴가</strong></td>
         <td>90일 (미숙아 100일 / 다태아 120일) · 출산 후 45일 이상 배정 필수<br>
-        <span style="font-size:11px;color:var(--gray)">통상임금 100% 지급 · 고용보험에서 지원</span></td>
+        <span style="font-size:12px;color:var(--gray)">통상임금 100% 지급 · 고용보험에서 지원</span></td>
       </tr>
       <tr>
         <td><strong>👨‍👩‍👧 배우자 출산휴가</strong></td>
         <td>20일 (유급) · 배우자 출산일로부터 120일 이내 사용<br>
-        <span style="font-size:11px;color:var(--gray)">3회까지 분할 사용 가능</span></td>
+        <span style="font-size:12px;color:var(--gray)">3회까지 분할 사용 가능</span></td>
       </tr>
       <tr>
         <td><strong>👶 육아휴직</strong></td>
         <td>만 8세 이하 또는 초등학교 2학년 이하 자녀 · 기본 1년<br>
-        <span style="font-size:11px;color:var(--gray)">부모 모두 3개월 이상 사용 시 최대 1년 6개월 / 3회 분할 가능</span></td>
+        <span style="font-size:12px;color:var(--gray)">부모 모두 3개월 이상 사용 시 최대 1년 6개월 / 3회 분할 가능</span></td>
       </tr>
       <tr>
         <td><strong>⏱️ 육아기 근로시간 단축</strong></td>
         <td>만 12세 이하 또는 초등학교 6학년 이하 자녀 · 주 15~35시간<br>
-        <span style="font-size:11px;color:var(--gray)">기본 1년, 육아휴직 미사용 기간 2배 가산 시 최대 3년</span></td>
+        <span style="font-size:12px;color:var(--gray)">기본 1년, 육아휴직 미사용 기간 2배 가산 시 최대 3년</span></td>
       </tr>
       <tr>
         <td><strong>🏥 임신기 근로시간 단축</strong></td>
         <td>임신 12주 이내 또는 32주 이후 · 1일 2시간 단축<br>
-        <span style="font-size:11px;color:var(--gray)">급여 삭감 없음</span></td>
+        <span style="font-size:12px;color:var(--gray)">급여 삭감 없음</span></td>
       </tr>
       <tr>
         <td><strong>💊 난임치료휴가</strong></td>
         <td>연간 6일 이내 · 최초 2일 유급<br>
-        <span style="font-size:11px;color:var(--gray)">난임치료 사실은 회사가 비밀 유지 의무</span></td>
+        <span style="font-size:12px;color:var(--gray)">난임치료 사실은 회사가 비밀 유지 의무</span></td>
       </tr>
       <tr>
         <td><strong>😢 유산·사산 휴가</strong></td>
         <td>임신 기간에 따라 5일~90일<br>
-        <span style="font-size:11px;color:var(--gray)">11주 이내 5일 / 12~15주 10일 / 16~21주 30일 / 22~27주 60일 / 28주 이상 90일</span></td>
+        <span style="font-size:12px;color:var(--gray)">11주 이내 5일 / 12~15주 10일 / 16~21주 30일 / 22~27주 60일 / 28주 이상 90일</span></td>
       </tr>
     </tbody>
   </table>
@@ -6011,9 +6031,9 @@ function renderBizTrip(){
     <thead>
       <tr>
         <th rowspan="2">구분</th>
-        <th rowspan="2">숙박비<br><span style="font-weight:400;font-size:11px">(1박 기준/실비)</span></th>
-        <th rowspan="2">일비<br><span style="font-weight:400;font-size:11px">(1일 기준)</span></th>
-        <th rowspan="2">식비<br><span style="font-weight:400;font-size:11px">(1식 기준/실비)</span></th>
+        <th rowspan="2">숙박비<br><span style="font-weight:400;font-size:12px">(1박 기준/실비)</span></th>
+        <th rowspan="2">일비<br><span style="font-weight:400;font-size:12px">(1일 기준)</span></th>
+        <th rowspan="2">식비<br><span style="font-weight:400;font-size:12px">(1식 기준/실비)</span></th>
         <th colspan="2">교통비</th>
       </tr>
       <tr><th>철도</th><th>버스</th></tr>
@@ -6021,7 +6041,7 @@ function renderBizTrip(){
     <tbody>
       <tr>
         <td><strong>임원</strong></td>
-        <td>15만원 한도<br><span style="font-size:11px;color:var(--gray)">(휴일 20만원)</span></td>
+        <td>15만원 한도<br><span style="font-size:12px;color:var(--gray)">(휴일 20만원)</span></td>
         <td>5만원</td>
         <td>15,000원 한도</td>
         <td>KTX 특실</td>
@@ -6029,7 +6049,7 @@ function renderBizTrip(){
       </tr>
       <tr>
         <td><strong>수석(팀장) 이하</strong></td>
-        <td>7만원 한도<br><span style="font-size:11px;color:var(--gray)">(휴일 9만원)</span></td>
+        <td>7만원 한도<br><span style="font-size:12px;color:var(--gray)">(휴일 9만원)</span></td>
         <td>3만원</td>
         <td>13,000원 한도</td>
         <td>KTX 일반실</td>
@@ -6370,7 +6390,7 @@ function bindPageActions(){
     (def.openQuestions||[]).forEach(o=>{ comments[o.id] = fd.get(o.id) || ''; });
 
     if(existingId){
-      const ok = confirm('이미 제출한 응답이 있습니다. 새로 입력한 내용으로 기존 응답을 덮어쓰시겠습니까?');
+      const ok = await hubConfirm('이미 제출한 응답이 있습니다. 새로 입력한 내용으로 기존 응답을 덮어쓰시겠습니까?');
       if(!ok) return;
     }
 
@@ -6386,7 +6406,7 @@ function bindPageActions(){
     }catch(err){
       console.error('[Supabase] survey submit error:', err);
       btn.disabled = false; btn.textContent = '제출하기';
-      alert('제출 중 오류가 발생했습니다. 다시 시도해 주세요.');
+      hubAlert('제출 중 오류가 발생했습니다. 다시 시도해 주세요.');
     }
   });
 
@@ -6396,9 +6416,9 @@ function bindPageActions(){
   });
   document.querySelectorAll('[data-cms-reset]').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
-      if(!confirm(`⚠️ "${btn.dataset.cmsLabel}" 페이지를 기본값으로 초기화하시겠습니까?`)) return;
+      if(!await hubConfirm(`⚠️ "${btn.dataset.cmsLabel}" 페이지를 기본값으로 초기화하시겠습니까?`)) return;
       const ok = await resetPageContent(btn.dataset.cmsReset);
-      if(ok){ nav('admin-content'); } else { alert('초기화 중 오류가 발생했습니다.'); }
+      if(ok){ nav('admin-content'); } else { hubAlert('초기화 중 오류가 발생했습니다.'); }
     });
   });
 
@@ -6423,15 +6443,15 @@ function bindPageActions(){
       setTimeout(()=>nav('admin-content'), 800);
     } else {
       btn.disabled = false; btn.textContent = '💾 저장하기';
-      alert('저장 중 오류가 발생했습니다. 다시 시도해 주세요.');
+      hubAlert('저장 중 오류가 발생했습니다. 다시 시도해 주세요.');
     }
   });
   document.getElementById('cms-reset-edit')?.addEventListener('click', async ()=>{
     const key   = document.getElementById('cms-reset-edit').dataset.key;
     const label = document.getElementById('cms-reset-edit').dataset.label;
-    if(!confirm(`⚠️ "${label}" 페이지를 기본값으로 초기화하시겠습니까?`)) return;
+    if(!await hubConfirm(`⚠️ "${label}" 페이지를 기본값으로 초기화하시겠습니까?`)) return;
     const ok = await resetPageContent(key);
-    if(ok){ nav('admin-content'); } else { alert('초기화 중 오류가 발생했습니다.'); }
+    if(ok){ nav('admin-content'); } else { hubAlert('초기화 중 오류가 발생했습니다.'); }
   });
 
   document.querySelectorAll('[data-action]').forEach(btn=>{
@@ -6447,11 +6467,11 @@ function bindPageActions(){
         }
         if(action==='reject') await DB.adminAction('admin_set_status', { id, status: 'rejected' });
         if(action==='delete-user'){
-          if(!confirm(`⚠️ ${name}님의 계정을 삭제하시겠습니까?\n\n삭제 후에는 복구할 수 없습니다.`)) return;
+          if(!await hubConfirm(`⚠️ ${name}님의 계정을 삭제하시겠습니까?\n\n삭제 후에는 복구할 수 없습니다.`)) return;
           await DB.adminAction('admin_delete', { id });
         }
       } catch(e){
-        alert(e.message);
+        hubAlert(e.message);
       }
       await DB.loadUsers();
       render();
@@ -6575,7 +6595,7 @@ function renderAdminContentEdit(){
   <div class="cms-pane">
     <div class="cms-pane-head">
       <span>👁️ 미리보기</span>
-      <button class="btn btn-sm btn-ghost" id="cms-refresh" style="font-size:11px;padding:3px 10px">🔄 새로고침</button>
+      <button class="btn btn-sm btn-ghost" id="cms-refresh" style="font-size:12px;padding:3px 10px">🔄 새로고침</button>
     </div>
     <div class="cms-preview-area" id="cms-preview">${currentHtml}</div>
   </div>
