@@ -4933,7 +4933,7 @@ function mondayOnOrAfter_(dateStr){ const d=new Date(dateStr+'T00:00:00'); const
 let _missionStatus = null;
 
 async function loadMissionStatus(user){
-  const {data: emp} = await supa.from('employees').select('id,join_date,type').eq('email', user.email).maybeSingle();
+  const {data: emp} = await supa.from('employees').select('id,join_date,group_join_date,type').eq('email', user.email).maybeSingle();
   if(!emp || !emp.join_date || emp.join_date < MISSION_LIVE_FROM){ _missionStatus = {none:true, completed:new Set(), steps:[]}; render(); return; }
 
   const keys = MISSION_DEFS.map(m=>m.key);
@@ -4945,7 +4945,7 @@ async function loadMissionStatus(user){
   const doneMap = Object.fromEntries((rows||[]).filter(r=>r.completed_at).map(r=>[r.mission_key, r.completed_at]));
   const today = todayKstStr();
 
-  const steps = MISSION_DEFS.filter(m => !m.regularOnly || emp.type === '정규직').map(m => {
+  const steps = MISSION_DEFS.filter(m => emp.group_join_date ? m.key === 'mission_week1' : !m.regularOnly || emp.type === '정규직').map(m => {
     const sentAt = sentMap[m.key] || null;
     const completedAt = doneMap[m.key] || null;
     const due = m.due(emp.join_date);
@@ -4956,7 +4956,7 @@ async function loadMissionStatus(user){
     return { key:m.key, label:m.label, status, due, completedAt };
   });
   const completed = new Set(steps.filter(s=>s.status==='done').map(s=>s.key));
-  _missionStatus = { employeeId: emp.id, completed, steps };
+  _missionStatus = { employeeId: emp.id, completed, steps, transfer: !!emp.group_join_date }; // 계열사 전적자는 1주차 README만
   render();
 }
 
@@ -5004,8 +5004,8 @@ function renderMissionProgressBanner(user){
 let _dashSurveyStatus = null;
 
 async function loadDashSurveyStatus(user){
-  const {data: emp} = await supa.from('employees').select('id').eq('email', user.email).maybeSingle();
-  if(!emp){ _dashSurveyStatus = {none:true}; render(); return; }
+  const {data: emp} = await supa.from('employees').select('id,group_join_date').eq('email', user.email).maybeSingle();
+  if(!emp || emp.group_join_date){ _dashSurveyStatus = {none:true}; render(); return; }
   const {data: sched} = await supa.from('onboarding_schedule').select('day30_date,day30_sent_at,day60_date,day60_sent_at,day90_date,day90_sent_at').eq('employee_id', emp.id).maybeSingle();
   const {data: resp} = await supa.from('survey_responses').select('survey_type').eq('employee_id', emp.id).in('survey_type', ['onboarding_30','onboarding_60','onboarding_90']);
   const submitted = new Set((resp||[]).map(r=>r.survey_type));
@@ -5357,8 +5357,8 @@ function missionDoneTag(n, completed){
 }
 
 function renderMission(user){
-  const isRegular = user.employeeType==='regular';
   if(_missionStatus === null) loadMissionStatus(user);
+  const isRegular = user.employeeType==='regular' && !_missionStatus?.transfer;
   const completed = _missionStatus?.completed || new Set();
 
   // 계약직에게는 정규직 전용 프로그램(2주차 이후)의 존재 자체를 노출하지 않음
