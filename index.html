@@ -1737,10 +1737,12 @@ const PAGE_META = [
 ];
 
 function nav(page, sub=null, replace=false){
+  const moved = state?.page !== page;
   state = {page, sub};
   if (replace) history.replaceState(state, '', location.pathname);
   else history.pushState(state, '', location.pathname);
   render();
+  if (moved) window.scrollTo(0, 0); // 홈 아래쪽 카드를 눌러도 다음 페이지는 맨 위부터
 }
 // 본문·CMS 콘텐츠의 onclick="navigate('points')" 등 링크용 별칭(nav와 동일)
 function navigate(page){ nav(page); }
