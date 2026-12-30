@@ -113,7 +113,7 @@ ${error ? `<p class="err">${esc(error)}</p>` : ''}
 font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f6f6f6;color:#222}
 .box{background:#fff;padding:36px 32px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);max-width:420px;margin:16px;text-align:center}
 h1{font-size:20px;margin:0 0 12px}h2{font-size:16px;margin:0 0 8px}p{font-size:14px;line-height:1.6;color:#555;margin:0}
-code{display:inline-block;margin-top:14px;padding:4px 10px;background:#f1f1f1;border-radius:6px;font-size:13px;color:#333}
+code{font-family:inherit;display:inline-block;margin-top:14px;padding:4px 10px;background:#f1f1f1;border-radius:6px;font-size:13px;color:#333}
 .reg{margin-top:24px;padding-top:20px;border-top:1px solid #eee}.sub{font-size:13px;color:#777;margin-top:8px}
 .err{font-size:13px;color:#d32f2f;margin-top:10px}
 input,button{font-family:inherit}
